@@ -47,6 +47,20 @@ namespace Server
                 ConfigReader.Load(assembly);
                 Config.LoadVersion();
 
+                string envDbProvider = Environment.GetEnvironmentVariable("ZIRCON_DB_PROVIDER");
+                if (!string.IsNullOrWhiteSpace(envDbProvider))
+                    Config.DatabaseProvider = envDbProvider.Trim();
+
+                string envPgConn = Environment.GetEnvironmentVariable("ZIRCON_PG_CONNECTION");
+                if (!string.IsNullOrWhiteSpace(envPgConn))
+                    Config.PostgresConnectionString = envPgConn.Trim();
+
+                string envFlushMs = Environment.GetEnvironmentVariable("ZIRCON_PG_FLUSH_MS");
+                if (!string.IsNullOrWhiteSpace(envFlushMs) && int.TryParse(envFlushMs, out int parsedFlushMs) && parsedFlushMs > 0)
+                    Config.PostgresFlushIntervalMs = parsedFlushMs;
+
+                logger.LogInformation("Database provider configured: {DatabaseProvider}", Config.DatabaseProvider);
+
                 try
                 {
                     if (!string.IsNullOrEmpty(Config.EncryptionKey))

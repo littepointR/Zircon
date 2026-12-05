@@ -46,7 +46,22 @@ namespace MirDB
         [IgnoreProperty]
         protected internal bool IsModified { get; private set; }
 
+        [IgnoreProperty]
+        internal bool IsPersisted { get; set; }
+
         internal bool MigrationApplied { get; private set; }
+
+        internal void MarkCleanPersisted()
+        {
+            IsModified = false;
+            IsPersisted = true;
+            MigrationApplied = false;
+        }
+
+        internal void MarkLoadedPersisted()
+        {
+            IsPersisted = true;
+        }
 
         private MemoryStream SaveMemoryStream;
         private BinaryWriter SaveBinaryWriter;
@@ -172,6 +187,7 @@ namespace MirDB
         {
             IsModified = true;
             IsLoaded = true;
+            Collection?.MarkDirty(this);
         }
         protected internal virtual void OnLoaded()
         {
@@ -319,8 +335,11 @@ namespace MirDB
         public event PropertyChangedEventHandler PropertyChanged;
         protected internal virtual void OnChanged(object oldValue, object newValue, string propertyName)
         {
-            if (Collection.Session.Relationships == null)
+            if (!IsDeleted && Collection.Session.Relationships == null)
+            {
                 IsModified = true;
+                Collection.MarkDirty(this);
+            }
 
             if (oldValue is DBObject || newValue is DBObject)
             {

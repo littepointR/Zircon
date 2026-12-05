@@ -8,11 +8,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
 	<SupportedOSPlatformAttribute>windows</SupportedOSPlatformAttribute>
-   <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
   </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="System.Runtime.Serialization.Formatters" Version="11.0.0" />
-  </ItemGroup>
   <PropertyGroup>  
    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>  
 </PropertyGroup> 
@@ -44,7 +40,9 @@
     <ProjectReference Include="..\RenderingCore\RenderingCore.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Zircon.ico" />
+    <Content Include="Zircon.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="NLayer" Version="3.0.1" />

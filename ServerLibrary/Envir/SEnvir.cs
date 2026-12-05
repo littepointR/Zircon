@@ -24,6 +24,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Web;
+using Zircon.Persistence.Postgres;
 using C = Library.Network.ClientPackets;
 using G = Library.Network.GeneralPackets;
 using S = Library.Network.ServerPackets;
@@ -223,9 +224,15 @@ namespace Server.Envir
 
         public static bool Started { get; set; }
         private static volatile bool _stopRequested;
+        private static volatile int _immediateSaveRequested;
         public static bool NetworkStarted { get; set; }
         public static bool Saving { get; private set; }
         public static Thread EnvirThread { get; private set; }
+
+        public static void RequestImmediateSave()
+        {
+            Interlocked.Exchange(ref _immediateSaveRequested, 1);
+        }
 
         public static DateTime Now, StartTime, LastWarTime;
 
@@ -460,10 +467,23 @@ namespace Server.Envir
         {
             Random = new Random();
 
-            Session = new Session(SessionMode.Users)
+            if (string.Equals(Config.DatabaseProvider, "PostgreSQL", StringComparison.OrdinalIgnoreCase))
             {
-                BackUpDelay = 60,
-            };
+                PostgresSessionBackend pgBackend = new PostgresSessionBackend(Config.PostgresConnectionString);
+                Session = new Session(SessionMode.Users, pgBackend)
+                {
+                    BackUpDelay = 60,
+                };
+                Log("Database Provider: PostgreSQL");
+            }
+            else
+            {
+                Session = new Session(SessionMode.Users)
+                {
+                    BackUpDelay = 60,
+                };
+                Log("Database Provider: MirDB");
+            }
 
             Session.Initialize(
                 Assembly.GetAssembly(typeof(ItemInfo)), // returns assembly LibraryCore
@@ -1401,6 +1421,7 @@ namespace Server.Envir
         {
             Now = Time.Now;
             DateTime DBTime = Now + Config.DBSaveDelay;
+            DateTime nextPgFlush = Now.AddMilliseconds(Math.Max(100, Config.PostgresFlushIntervalMs));
 
             StartEnvir();
             StartNetwork();
@@ -1507,9 +1528,20 @@ namespace Server.Envir
                         }
                     }
 
+                    if (Session?.Backend != null && Session.Backend.SupportsIncrementalDeltas)
+                    {
+                        bool immediateRequested = Interlocked.Exchange(ref _immediateSaveRequested, 0) != 0;
+                        if (immediateRequested || Now >= nextPgFlush)
+                        {
+                            nextPgFlush = Time.Now.AddMilliseconds(Math.Max(100, Config.PostgresFlushIntervalMs));
+                            if (Session.HasPendingUserChanges())
+                                Session.FlushUserDeltaAsync();
+                        }
+                    }
+
                     if (Now >= nextCount)
                     {
-                        if (Now >= DBTime && !Saving)
+                        if ((Session?.Backend == null || !Session.Backend.SupportsIncrementalDeltas) && Now >= DBTime && !Saving)
                         {
                             DBTime = Time.Now + Config.DBSaveDelay;
                             saveTime = Time.Now;
@@ -1674,11 +1706,26 @@ namespace Server.Envir
             WebServer.StopWebServer();
             StopNetwork();
 
-            while (Saving) Thread.Sleep(1);
-            if (Session != null)
-                Session.BackUpDelay = 0;
-            Save();
-            while (Saving) Thread.Sleep(1);
+            if (Session?.Backend != null && Session.Backend.SupportsIncrementalDeltas)
+            {
+                try
+                {
+                    Session.FlushAndWait();
+                }
+                catch (Exception ex)
+                {
+                    Log($"Error flushing database on shutdown: {ex.Message}");
+                }
+                Session.Dispose();
+            }
+            else
+            {
+                while (Saving) Thread.Sleep(1);
+                if (Session != null)
+                    Session.BackUpDelay = 0;
+                Save();
+                while (Saving) Thread.Sleep(1);
+            }
 
             StopEnvir();
         }
@@ -1829,12 +1876,29 @@ namespace Server.Envir
                 }
 
                 SEnvir.Log($"[Game Gold Purchase] Character: {character.CharacterName}, Amount: {payment.GameGoldAmount}.");
+                RequestImmediateSave();
             }
         }
 
         private static void Save()
         {
             if (Session == null) return;
+
+            if (Session.Backend != null && Session.Backend.SupportsIncrementalDeltas)
+            {
+                Saving = true;
+                try
+                {
+                    Session.FlushAndWait();
+                    WebServer.Save();
+                    WebServer.CommitChanges(null);
+                }
+                finally
+                {
+                    Saving = false;
+                }
+                return;
+            }
 
             Saving = true;
             Session.Save(false);
@@ -3595,6 +3659,7 @@ namespace Server.Envir
             con.Enqueue(new S.NewAccount { Result = NewAccountResult.Success });
 
             Log($"[Account Created] Account: {account.EMailAddress}, IP Address: {con.IPAddress}, Security: {p.CheckSum}");
+            RequestImmediateSave();
         }
 
         private static bool IsServerMachineIPAddress(string ipAddress)
@@ -4015,6 +4080,7 @@ namespace Server.Envir
             });
 
             Log($"[Character Created] Character: {p.CharacterName}, IP Address: {con.IPAddress}, Security: {p.CheckSum}");
+            RequestImmediateSave();
         }
         public static void DeleteCharacter(C.DeleteCharacter p, SConnection con)
         {
@@ -4038,6 +4104,7 @@ namespace Server.Envir
                 con.Enqueue(new S.DeleteCharacter { Result = DeleteCharacterResult.Success, DeletedIndex = character.Index });
 
                 Log($"[Character Deleted] Character: {character.CharacterName}, IP Address: {con.IPAddress}, Security: {p.CheckSum}");
+                RequestImmediateSave();
                 return;
             }
 

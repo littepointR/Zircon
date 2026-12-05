@@ -1,8 +1,10 @@
 ﻿using Library.MirDB;
+using Library.Persistence;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 
 namespace MirDB
@@ -10,6 +12,7 @@ namespace MirDB
     public sealed class DBCollection<T> : ADBCollection where T : DBObject, new()
     {
         public int Index { get; set; }
+        public override int HighWaterIndex { get => Index; set => Index = value; }
 
         public T this[int index] => Binding[index];
         public override int Count => Binding.Count;
@@ -20,6 +23,8 @@ namespace MirDB
         private bool VersionValid;
         private bool CollectionChanged;
         private List<T> SaveList;
+        private readonly HashSet<T> DirtyObjects = new HashSet<T>();
+        private readonly HashSet<int> PendingDeletes = new HashSet<int>();
 
 
         public DBCollection(Session session)
@@ -96,6 +101,8 @@ namespace MirDB
         internal override void Load(byte[] data, DBMapping mapping)
         {
             VersionValid = mapping.IsMatch(Mapping);
+            DirtyObjects.Clear();
+            PendingDeletes.Clear();
 
             using (MemoryStream mStream = new MemoryStream(data))
             using (BinaryReader reader = new BinaryReader(mStream))
@@ -111,6 +118,7 @@ namespace MirDB
 
                     ob.RawData = reader.ReadBytes(reader.ReadInt32());
                     ob.Load(mapping);
+                    ob.MarkLoadedPersisted();
                 }
 
             }
@@ -119,13 +127,166 @@ namespace MirDB
         {
             if (ReadOnly) return false;
 
-            if (!VersionValid || CollectionChanged) return true;
+            if (!VersionValid || CollectionChanged || DirtyObjects.Count > 0 || PendingDeletes.Count > 0) return true;
 
             foreach (T ob in Binding)
                 if (!ob.IsTemporary && ob.IsModified)
                     return true;
 
             return false;
+        }
+
+        public override void LoadFromRows(int highWaterIndex, IEnumerable<(int Index, object[] Values)> rows, Session session)
+        {
+            DirtyObjects.Clear();
+            PendingDeletes.Clear();
+
+            int maxIndex = highWaterIndex;
+            foreach ((int rowIndex, object[] values) in rows.OrderBy(r => r.Index))
+            {
+                if (rowIndex > maxIndex)
+                    maxIndex = rowIndex;
+
+                T ob = new T
+                {
+                    Index = rowIndex,
+                    Collection = this,
+                };
+
+                for (int i = 0; i < Mapping.Properties.Count && i < values.Length; i++)
+                {
+                    DBValue dbValue = Mapping.Properties[i];
+                    if (dbValue.Property == null) continue;
+                    if (string.Equals(dbValue.PropertyName, nameof(DBObject.Index), StringComparison.Ordinal)) continue;
+
+                    object val = values[i];
+
+                    if (dbValue.Property.PropertyType.IsSubclassOf(typeof(DBObject)))
+                    {
+                        int targetIndex = val is int idx ? idx : (val is long lIdx ? (int)lIdx : 0);
+                        if (targetIndex > 0)
+                            session.RegisterRelationship(ob, dbValue.Property, targetIndex);
+                        continue;
+                    }
+
+                    if (dbValue.Property.PropertyType.IsEnum)
+                    {
+                        if (val != null)
+                            dbValue.Property.SetValue(ob, Enum.ToObject(dbValue.Property.PropertyType, val));
+                        continue;
+                    }
+
+                    if (val != null)
+                    {
+                        if (dbValue.Property.PropertyType.IsInstanceOfType(val))
+                            dbValue.Property.SetValue(ob, val);
+                        else
+                            dbValue.Property.SetValue(ob, Convert.ChangeType(val, dbValue.PropertyType));
+                    }
+                }
+
+                ob.MarkLoadedPersisted();
+                Binding.Add(ob);
+            }
+
+            Index = maxIndex;
+            VersionValid = true;
+            CollectionChanged = false;
+        }
+
+        public override TableDelta CaptureDelta(bool fullSnapshot = false, bool resetDirtyState = true)
+        {
+            if (!fullSnapshot && ReadOnly) return null;
+
+            IEnumerable<T> candidates = fullSnapshot
+                ? Binding.Where(x => !x.IsTemporary && !x.IsDeleted)
+                : DirtyObjects.Where(x => !x.IsTemporary && !x.IsDeleted);
+
+            List<RowSnapshot> upserts = new List<RowSnapshot>();
+            foreach (T ob in candidates)
+            {
+                object[] values = new object[Mapping.Properties.Count];
+                for (int i = 0; i < Mapping.Properties.Count; i++)
+                {
+                    DBValue dbValue = Mapping.Properties[i];
+                    object raw = dbValue.Property.GetValue(ob);
+
+                    if (dbValue.Property.PropertyType.IsSubclassOf(typeof(DBObject)))
+                    {
+                        values[i] = ((DBObject)raw)?.Index ?? 0;
+                    }
+                    else if (dbValue.Property.PropertyType.IsEnum)
+                    {
+                        values[i] = raw == null
+                            ? Activator.CreateInstance(dbValue.PropertyType)
+                            : Convert.ChangeType(raw, dbValue.PropertyType);
+                    }
+                    else
+                    {
+                        values[i] = ValueCloneHelper.CloneMutableValue(raw);
+                    }
+                }
+
+                upserts.Add(new RowSnapshot(ob.Index, values));
+            }
+
+            List<int> deletes = fullSnapshot ? new List<int>() : PendingDeletes.ToList();
+
+            if (resetDirtyState)
+            {
+                if (fullSnapshot)
+                {
+                    foreach (T ob in Binding)
+                        if (!ob.IsTemporary && !ob.IsDeleted)
+                            ob.MarkCleanPersisted();
+                }
+                else
+                {
+                    foreach (T ob in DirtyObjects)
+                        if (!ob.IsTemporary && !ob.IsDeleted)
+                            ob.MarkCleanPersisted();
+                }
+
+                DirtyObjects.Clear();
+                PendingDeletes.Clear();
+                CollectionChanged = false;
+                VersionValid = true;
+            }
+
+            if (!fullSnapshot && upserts.Count == 0 && deletes.Count == 0)
+                return null;
+
+            return new TableDelta(Type, IsSystemData, Index, upserts, deletes);
+        }
+
+        public override void ClearDirtyTracking()
+        {
+            DirtyObjects.Clear();
+            PendingDeletes.Clear();
+            CollectionChanged = false;
+            VersionValid = true;
+        }
+
+        internal override void MarkDirty(DBObject ob)
+        {
+            if (ReadOnly || ob == null || ob.IsTemporary || ob.IsDeleted) return;
+
+            if (ob is T typed)
+                DirtyObjects.Add(typed);
+        }
+
+        internal override void MarkFastDeleted(DBObject ob)
+        {
+            if (ReadOnly || ob == null) return;
+
+            if (ob is T typed)
+                DirtyObjects.Remove(typed);
+
+            if (ob.IsPersisted)
+            {
+                PendingDeletes.Add(ob.Index);
+                ob.IsPersisted = false;
+            }
         }
 
         internal override bool HasMigrations()
@@ -182,14 +343,14 @@ namespace MirDB
 
         internal override void Delete(DBObject ob)
         {
-            /* for (int i = Binding.Count - 1; i >= 0; i--)
-             {
-                 if (Binding[i] != ob) continue;
+            if (ob is T typed)
+                DirtyObjects.Remove(typed);
 
-                 Binding.RemoveAt(i);
-                 break;
-             }*/
-
+            if (ob.IsPersisted)
+            {
+                PendingDeletes.Add(ob.Index);
+                ob.IsPersisted = false;
+            }
 
             int index = FastFind(ob.Index);
 

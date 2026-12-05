@@ -1024,6 +1024,7 @@ namespace Server.Models
 
             Connection = null;
             Character = null;
+            SEnvir.RequestImmediateSave();
         }
 
         protected override void OnSpawned()
@@ -3665,6 +3666,7 @@ namespace Server.Models
             GainItem(item);
 
             Enqueue(new S.MailItemDelete { Index = p.Index, Slot = p.Slot, ObserverPacket = true });
+            SEnvir.RequestImmediateSave();
         }
         public void MailDelete(int index)
         {
@@ -3686,6 +3688,7 @@ namespace Server.Models
             mail.Delete();
 
             Enqueue(new S.MailDelete { Index = index, ObserverPacket = true });
+            SEnvir.RequestImmediateSave();
         }
         public void MailSend(C.MailSend p)
         {
@@ -3863,6 +3866,7 @@ namespace Server.Models
                 });
 
             LogMilestone(MilestoneType.MailSend, 1);
+            SEnvir.RequestImmediateSave();
         }
 
         #endregion
@@ -4010,6 +4014,7 @@ namespace Server.Models
 
             Enqueue(new S.MarketPlaceConsign { Consignments = new List<ClientMarketPlaceInfo> { auction.ToClientInfo(Character.Account) }, ObserverPacket = false });
             Connection.ReceiveChatWithObservers(con => con.Language.ConsignComplete, MessageType.System);
+            SEnvir.RequestImmediateSave();
         }
         public void MarketPlaceCancelConsign(C.MarketPlaceCancelConsign p)
         {
@@ -4071,6 +4076,7 @@ namespace Server.Models
                 info.Delete();
 
             Enqueue(new S.MarketPlaceConsignChanged { Index = info.Index, Count = info.Item?.Count ?? 0, ObserverPacket = false, });
+            SEnvir.RequestImmediateSave();
         }
 
         public void MarketPlaceBuy(C.MarketPlaceBuy p)
@@ -4258,6 +4264,8 @@ namespace Server.Models
 
             if (info.Item == null)
                 info.Delete();
+
+            SEnvir.RequestImmediateSave();
         }
 
         public void MarketPlaceStoreBuy(C.MarketPlaceStoreBuy p)
@@ -10183,6 +10191,7 @@ namespace Server.Models
             TradePartner.Connection.ReceiveChatWithObservers(con => con.Language.TradeComplete, MessageType.System);
 
             TradeClose();
+            SEnvir.RequestImmediateSave();
         }
 
         #endregion

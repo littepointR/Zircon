@@ -10,7 +10,10 @@ Arrow means **references**, not data flow. These are the actual `ProjectReferenc
 Client ----------> LibraryCore, RenderingCore
 Server ----------> LibraryCore, ServerLibrary, PluginCore, RenderingCore
 ServerCore ------> LibraryCore, ServerLibrary
-ServerLibrary ---> LibraryCore
+ServerLibrary ---> LibraryCore, Zircon.Persistence.Postgres
+Zircon.Persistence.Postgres -> LibraryCore
+MirDbToPostgres -> LibraryCore, ServerLibrary, Zircon.Persistence.Postgres
+Zircon.UnitTests -> LibraryCore, ServerLibrary, Zircon.Persistence.Postgres
 PluginCore ------> LibraryCore
 PluginStandalone -> PluginCore
 LibraryEditor ---> RenderingCore
@@ -30,6 +33,7 @@ Launcher compiles linked `LibraryCore/ConfigReader.cs` and `LibraryCore/Time.cs`
 | LibraryCore / library | `LibraryCore/Globals.cs` transfer structures and registries; `SystemModels` definitions; `Network`; `MirDB`; `Enum.cs`, `Stat.cs`, `FrameSet.cs`, `ConfigReader.cs` | Client, Server, ServerCore, ServerLibrary, PluginCore, PatchManager |
 | ServerLibrary / library | `Envir/SEnvir.cs`, `SConnection.cs`; `Models` simulation, `Models/Magics`, `Models/Monsters`; `DBModels`; configuration/commands/events | Server, ServerCore |
 | Server / WinExe | `Program.Main → SMain`; `Views` edits system and user data, diagnostics, map viewing; `Helpers` supports content operations | Operator application |
+| Zircon.Persistence.Postgres / library | `PostgresSessionBackend`, `PostgresSchemaManager`, `PostgresTypeMapper`, `PostgresNaming` (`Npgsql 11.0.0` schema/write-behind provider) | ServerLibrary, MirDbToPostgres, Zircon.UnitTests |
 | ServerCore / Exe | `Program.Main` loads configuration/encryption, starts SEnvir and handles console cancellation | Console host |
 | Client / WinExe (`Zircon`) | `Program.Main → TargetForm`, graphics initialization/message loop; `Envir`, `Models`, `Scenes`, `Controls`, `UserModels` | Player application |
 | RenderingCore / library | `Rendering/IRenderingPipeline.cs`, `RenderingPipelineManager.cs`, backend directories; `Library/MirLibrary.cs`, `LibraryFormat` | Client, Server, LibraryEditor, RenderingCacheChecks |
@@ -50,7 +54,8 @@ Launcher compiles linked `LibraryCore/ConfigReader.cs` and `LibraryCore/Time.cs`
 * `Tools/LabelRenderingChecks/LabelRenderingChecks.csproj`: Windows executable referencing Client; `Program.Main` initializes client controls and a rendering session for label checks. It is outside the main solution.
 * `Tests/GroundLootChecks/GroundLootChecks.csproj`: standalone linked-source checks for ground loot/render helpers; its README describes execution/scope.
 * `Tests/ItemPacketChecks/ItemPacketChecks.csproj`: standalone item transaction checks using ServerLibrary and disposable MirDB data; its README describes execution/scope.
-* `Tests/Zircon.UnitTests/Zircon.UnitTests.csproj`: xUnit suite covering all 389 explicit `PacketOpcode` mappings, `MemoryPack` round-trips, `System.IO.Pipelines` framing/security/TLS 1.3 loopback transport, and `SConnection` strong-typed dispatch completeness.
+* `Tests/Zircon.UnitTests/Zircon.UnitTests.csproj`: xUnit suite covering all 389 explicit `PacketOpcode` mappings, `MemoryPack` round-trips, `System.IO.Pipelines` framing/security/TLS 1.3 loopback transport, `SConnection` strong-typed dispatch completeness, PostgreSQL 115-table schema/write-behind persistence, `SystemSnapshotCodec` SHA-256 verification, and `BinaryFormatter` removal checks.
+* `Tools/MirDbToPostgres/MirDbToPostgres.csproj`: CLI tool migrating legacy `System.db` and `Users.db` into PostgreSQL with 100% field-level parity verification and `System.snapshot` export. See [DATABASE.md](DATABASE.md).
 * `Tools/convert_audio_to_ogg.cmd`: audio conversion utility.
 * `SharedRendering` is not a project in the current solution/reference graph. Start graphics work in RenderingCore; do not select a similarly named output directory as authority.
 * `ServerLibrary.Tests`, `BuildChecks`, `.build`, `tmp`, `artifacts` are not additional projects in the main solution. Temporary/generated content is not a canonical runtime extension point.

@@ -1,4 +1,5 @@
-﻿using MirDB;
+﻿using Library.Persistence;
+using MirDB;
 using System;
 using System.Collections.Generic;
 
@@ -7,6 +8,12 @@ namespace Library.MirDB
     public abstract class ADBCollection
     {
         public abstract int Count { get; }
+
+        public Type EntityType => Type;
+        public bool IsSystemCollection => IsSystemData;
+        public bool IsReadOnlyCollection => ReadOnly;
+        public DBMapping EntityMapping => Mapping;
+        public abstract int HighWaterIndex { get; set; }
 
         internal DBMapping Mapping { get; set; }
 
@@ -33,5 +40,17 @@ namespace Library.MirDB
         internal abstract void OnLoaded();
 
         internal abstract IEnumerable<DBObject> GetObjects();
+
+        public IEnumerable<DBObject> EnumerateObjects() => GetObjects();
+
+        public abstract void LoadFromRows(int highWaterIndex, IEnumerable<(int Index, object[] Values)> rows, Session session);
+
+        public abstract TableDelta CaptureDelta(bool fullSnapshot = false, bool resetDirtyState = true);
+
+        public abstract void ClearDirtyTracking();
+
+        internal abstract void MarkDirty(DBObject ob);
+
+        internal abstract void MarkFastDeleted(DBObject ob);
     }
 }

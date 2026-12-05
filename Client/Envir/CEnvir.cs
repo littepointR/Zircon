@@ -384,12 +384,15 @@ namespace Client.Envir
             {
                 try
                 {
-                    Session = new MirDB.Session(SessionMode.Users, @".\Data\") { BackUp = false };
+                    ClientSessionBackend clientBackend = new ClientSessionBackend(@".\Data\", Config.Language);
+                    Session = new MirDB.Session(SessionMode.Users, clientBackend) { BackUp = false };
 
                     Session.Initialize(
                         Assembly.GetAssembly(typeof(ItemInfo)),
                         Assembly.GetAssembly(typeof(WindowSetting))
                     );
+
+                    clientBackend.ApplyActiveLocale(Session.GetAllCollections());
 
                     ClientSystemDatabaseVersion = Session.SystemDatabaseVersion;
                     ClientSystemDatabaseExists = Session.SystemDatabaseExists;

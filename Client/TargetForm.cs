@@ -46,7 +46,10 @@ namespace Client
 
             ClientSize = new Size(1024, 768);
 
-            Icon = Properties.Resources.Zircon;
+            string iconPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Zircon.ico");
+            Icon = File.Exists(iconPath)
+                ? new Icon(iconPath)
+                : Icon.ExtractAssociatedIcon(Application.ExecutablePath);
 
             FormBorderStyle = (Config.FullScreen || Config.Borderless) ? FormBorderStyle.None : FormBorderStyle.FixedSingle;
 

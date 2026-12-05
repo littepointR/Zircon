@@ -7,6 +7,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\LibraryCore\LibraryCore.csproj" />
+    <ProjectReference Include="..\Zircon.Persistence.Postgres\Zircon.Persistence.Postgres.csproj" />
   </ItemGroup>
 
 

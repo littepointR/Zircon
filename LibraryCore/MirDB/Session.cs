@@ -1,5 +1,7 @@
 ﻿using Library.MirDB;
+using Library.Persistence;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
@@ -12,7 +14,7 @@ using Library.SystemModels;
 
 namespace MirDB
 {
-    public sealed class Session
+    public sealed class Session : IDisposable
     {
         public const string Extension = @".db";
         public const string TempExtension = @".TMP";
@@ -22,6 +24,7 @@ namespace MirDB
 
         public string Root { get; }
         public SessionMode Mode { get; }
+        public ISessionStorageBackend Backend { get; }
 
         public bool BackUp { get; set; } = true;
         public int BackUpDelay { get; set; }
@@ -80,11 +83,51 @@ namespace MirDB
             Mode = mode;
         }
 
+        public Session(SessionMode mode, ISessionStorageBackend backend)
+        {
+            Backend = backend ?? throw new ArgumentNullException(nameof(backend));
+            Mode = mode;
+            Root = AppDomain.CurrentDomain.BaseDirectory;
+            BackupRoot = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Backup") + Path.DirectorySeparatorChar;
+        }
+
+        public IReadOnlyDictionary<Type, ADBCollection> GetAllCollections() => Collections;
+
+        public void RegisterRelationship(DBObject targetObject, PropertyInfo property, int targetIndex)
+        {
+            if (targetIndex <= 0 || Relationships == null) return;
+
+            Type targetType = property.PropertyType;
+
+            if (!Relationships.TryGetValue(targetType, out DBRelationship relationship))
+            {
+                lock (Relationships)
+                    if (!Relationships.TryGetValue(targetType, out relationship))
+                        Relationships[targetType] = relationship = new DBRelationship(targetType);
+            }
+
+            if (!relationship.LinkTargets.TryGetValue(targetIndex, out DBRelationshipTargets targets))
+            {
+                lock (relationship)
+                    if (!relationship.LinkTargets.TryGetValue(targetIndex, out targets))
+                        relationship.LinkTargets[targetIndex] = targets = new DBRelationshipTargets();
+            }
+
+            if (!targets.PropertyTargets.TryGetValue(property, out ConcurrentQueue<DBObject> list))
+            {
+                lock (targets)
+                    if (!targets.PropertyTargets.TryGetValue(property, out list))
+                        targets.PropertyTargets[property] = list = new ConcurrentQueue<DBObject>();
+            }
+
+            list.Enqueue(targetObject);
+        }
+
         public void Initialize(params Assembly[] assemblies)
         {
             Assemblies = assemblies;
 
-            if (!Directory.Exists(Root))
+            if (Backend == null && !Directory.Exists(Root))
                 Directory.CreateDirectory(Root);
 
             Collections = new Dictionary<Type, ADBCollection>();
@@ -101,6 +144,33 @@ namespace MirDB
                 if (!type.IsSubclassOf(typeof(DBObject))) continue;
 
                 Collections[type] = (ADBCollection)Activator.CreateInstance(collectionType.MakeGenericType(type), this);
+            }
+
+            if (Backend != null)
+            {
+                Backend.Initialize(this, Collections);
+                SystemDatabaseExists = Backend.LoadSystem(this, Collections);
+
+                if ((Mode & SessionMode.Users) == SessionMode.Users)
+                    Backend.LoadUsers(this, Collections);
+
+                Parallel.ForEach(Relationships, x => x.Value.ConsumeKeys(this));
+                Relationships = null;
+
+                foreach (KeyValuePair<Type, ADBCollection> pair in Collections)
+                    pair.Value.OnLoaded();
+
+                SystemDatabaseVersion = GetSystemDatabaseInfo()?.Version;
+
+                if (string.IsNullOrWhiteSpace(SystemDatabaseVersion) && (Mode & SessionMode.System) == SessionMode.System)
+                {
+                    BumpSystemVersion();
+                    TableDelta versionDelta = Collections[typeof(SystemDatabaseInfo)].CaptureDelta(fullSnapshot: false, resetDirtyState: true);
+                    if (versionDelta != null)
+                        Backend.EnqueueCommit(new PersistenceBatch(new[] { versionDelta }, Array.Empty<TableDelta>(), true), waitForCompletion: true);
+                }
+
+                return;
             }
 
             InitializeSystem();
@@ -230,6 +300,12 @@ namespace MirDB
 
         public void Save(bool commit)
         {
+            if (Backend != null)
+            {
+                PersistToBackend(waitForCompletion: commit, includeSystem: true, includeUsers: true);
+                return;
+            }
+
             bool systemChanged = HasSystemChanges();
             bool usersChanged = HasUserChanges();
             bool versionAlreadyPending = SystemVersionPending;
@@ -253,6 +329,12 @@ namespace MirDB
         }
         public void Commit()
         {
+            if (Backend != null)
+            {
+                PersistToBackend(waitForCompletion: true, includeSystem: true, includeUsers: true);
+                return;
+            }
+
             if ((Mode & SessionMode.System) == SessionMode.System && string.IsNullOrWhiteSpace(SystemDatabaseVersion))
             {
                 BumpSystemVersion();
@@ -273,6 +355,33 @@ namespace MirDB
         private void SaveSystem(bool systemChanged)
         {
             if ((Mode & SessionMode.System) != SessionMode.System || !systemChanged) return;
+
+            if (Backend != null)
+            {
+                Backend.Initialize(this, Collections);
+                SystemDatabaseExists = Backend.LoadSystem(this, Collections);
+
+                if ((Mode & SessionMode.Users) == SessionMode.Users)
+                    Backend.LoadUsers(this, Collections);
+
+                Parallel.ForEach(Relationships, x => x.Value.ConsumeKeys(this));
+                Relationships = null;
+
+                foreach (KeyValuePair<Type, ADBCollection> pair in Collections)
+                    pair.Value.OnLoaded();
+
+                SystemDatabaseVersion = GetSystemDatabaseInfo()?.Version;
+
+                if (string.IsNullOrWhiteSpace(SystemDatabaseVersion) && (Mode & SessionMode.System) == SessionMode.System)
+                {
+                    BumpSystemVersion();
+                    TableDelta versionDelta = Collections[typeof(SystemDatabaseInfo)].CaptureDelta(fullSnapshot: false, resetDirtyState: true);
+                    if (versionDelta != null)
+                        Backend.EnqueueCommit(new PersistenceBatch(new[] { versionDelta }, Array.Empty<TableDelta>(), true), waitForCompletion: true);
+                }
+
+                return;
+            }
 
             if (!Directory.Exists(Root))
                 Directory.CreateDirectory(Root);
@@ -312,6 +421,33 @@ namespace MirDB
         private void SaveUsers(bool usersChanged)
         {
             if ((Mode & SessionMode.Users) != SessionMode.Users || !usersChanged) return;
+
+            if (Backend != null)
+            {
+                Backend.Initialize(this, Collections);
+                SystemDatabaseExists = Backend.LoadSystem(this, Collections);
+
+                if ((Mode & SessionMode.Users) == SessionMode.Users)
+                    Backend.LoadUsers(this, Collections);
+
+                Parallel.ForEach(Relationships, x => x.Value.ConsumeKeys(this));
+                Relationships = null;
+
+                foreach (KeyValuePair<Type, ADBCollection> pair in Collections)
+                    pair.Value.OnLoaded();
+
+                SystemDatabaseVersion = GetSystemDatabaseInfo()?.Version;
+
+                if (string.IsNullOrWhiteSpace(SystemDatabaseVersion) && (Mode & SessionMode.System) == SessionMode.System)
+                {
+                    BumpSystemVersion();
+                    TableDelta versionDelta = Collections[typeof(SystemDatabaseInfo)].CaptureDelta(fullSnapshot: false, resetDirtyState: true);
+                    if (versionDelta != null)
+                        Backend.EnqueueCommit(new PersistenceBatch(new[] { versionDelta }, Array.Empty<TableDelta>(), true), waitForCompletion: true);
+                }
+
+                return;
+            }
 
             if (!Directory.Exists(Root))
                 Directory.CreateDirectory(Root);
@@ -468,8 +604,78 @@ namespace MirDB
             return false;
         }
 
+        public bool HasPendingUserChanges() => HasUserChanges();
+
+        public void FlushUserDeltaAsync()
+        {
+            if (Backend == null) return;
+            PersistToBackend(waitForCompletion: false, includeSystem: false, includeUsers: true);
+        }
+
+        public void FlushAndWait()
+        {
+            if (Backend == null) return;
+            PersistToBackend(waitForCompletion: true, includeSystem: true, includeUsers: true);
+            Backend.FlushAndWait();
+        }
+
+        private void PersistToBackend(bool waitForCompletion, bool includeSystem, bool includeUsers)
+        {
+            bool systemChanged = includeSystem && HasSystemChanges();
+            bool usersChanged = includeUsers && HasUserChanges();
+            bool bumpedVersion = false;
+
+            if (includeSystem && (Mode & SessionMode.System) == SessionMode.System &&
+                (systemChanged || string.IsNullOrWhiteSpace(SystemDatabaseVersion)))
+            {
+                BumpSystemVersion();
+                bumpedVersion = true;
+            }
+
+            List<TableDelta> systemDeltas = new List<TableDelta>();
+            List<TableDelta> userDeltas = new List<TableDelta>();
+
+            bool fullSnapshot = !Backend.SupportsIncrementalDeltas;
+
+            foreach (ADBCollection collection in Collections.Values)
+            {
+                if (collection.IsReadOnlyCollection) continue;
+
+                if (collection.IsSystemCollection)
+                {
+                    if (!includeSystem || (!systemChanged && !bumpedVersion)) continue;
+                    TableDelta delta = collection.CaptureDelta(fullSnapshot, resetDirtyState: true);
+                    if (delta != null)
+                        systemDeltas.Add(delta);
+                }
+                else
+                {
+                    if (!includeUsers || !usersChanged) continue;
+                    TableDelta delta = collection.CaptureDelta(fullSnapshot, resetDirtyState: true);
+                    if (delta != null)
+                        userDeltas.Add(delta);
+                }
+            }
+
+            PersistenceBatch batch = new PersistenceBatch(systemDeltas, userDeltas, bumpedVersion);
+            if (!batch.IsEmpty)
+                Backend.EnqueueCommit(batch, waitForCompletion);
+        }
+
+        public void Dispose()
+        {
+            Backend?.Dispose();
+        }
+
         public string RefreshSystemVersion()
         {
+            if (Backend != null)
+            {
+                SystemDatabaseVersion = Backend.ReadSystemVersion(this);
+                SystemDatabaseExists = !string.IsNullOrWhiteSpace(SystemDatabaseVersion);
+                return SystemDatabaseVersion;
+            }
+
             SystemDatabaseExists = File.Exists(SystemPath);
             SystemDatabaseVersion = ReadSystemVersionFromFile();
 
@@ -565,6 +771,9 @@ namespace MirDB
 
                 if (property.PropertyType.IsSubclassOf(typeof(DBObject)))
                 {
+                    if (!property.CanWrite || property.GetCustomAttribute<IgnorePropertyAttribute>() != null)
+                        continue;
+
                     if (link != null && link.Aggregate)
                     {
                         DBObject tempOb = (DBObject)property.GetValue(ob);
@@ -599,6 +808,7 @@ namespace MirDB
             ob.IsTemporary = true;
 
             ob.OnDeleted();
+            Collections[ob.ThisType].MarkFastDeleted(ob);
         }
     }
 }

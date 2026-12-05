@@ -39,6 +39,11 @@ namespace Server.Envir
         public static bool EncryptionEnabled { get; set; } = false;
         public static string EncryptionKey { get; set; } = string.Empty;
 
+        [ConfigSection("Database")]
+        public static string DatabaseProvider { get; set; } = "MirDB";
+        public static string PostgresConnectionString { get; set; } = "Host=127.0.0.1;Port=5432;Database=zircon;Username=zircon;Password=zircon_dev_pass";
+        public static int PostgresFlushIntervalMs { get; set; } = 1000;
+
         [ConfigSection("Control")]
         public static bool AllowLogin { get; set; } = true;
         public static bool AllowNewAccount { get; set; } = true;
