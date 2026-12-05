@@ -4143,7 +4143,7 @@ namespace Client.Scenes
         {
             if (User == null) return;
 
-            MainPanel.ClassLabel.Text = User.Class.ToString();
+            MainPanel.ClassLabel.Text = CEnvir.Language.GetClassName(User.Class);
 
             foreach (NPCGoodsCell cell in NPCGoodsBox.Cells)
                 cell.UpdateColours();

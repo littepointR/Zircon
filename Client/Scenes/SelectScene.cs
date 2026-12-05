@@ -834,7 +834,7 @@ namespace Client.Scenes
                         break;
                 }
 
-                SelectedClassLabel.Text = SelectedClass.ToString();
+                SelectedClassLabel.Text = CEnvir.Language.GetClassName(SelectedClass);
             }
 
             #endregion
@@ -886,7 +886,7 @@ namespace Client.Scenes
                         break;
 
                 }
-                SelectedGenderLabel.Text = SelectedGender.ToString();
+                SelectedGenderLabel.Text = CEnvir.Language.GetGenderName(SelectedGender);
             }
 
             #endregion
@@ -1053,7 +1053,7 @@ namespace Client.Scenes
                     DrawFormat = TextFormatFlags.HorizontalCenter,
                     Size = new Size(80, 15),
                     Parent = panel,
-                    Text = CEnvir.Language.NewCharacterSelectedClassLabel,
+                    Text = CEnvir.Language.GetClassName(SelectedClass),
                     BackColour = Constants.WindowBackColour,
                     Border = true,
                     BorderColour = Constants.PrimaryColour
@@ -1111,7 +1111,7 @@ namespace Client.Scenes
                     DrawFormat = TextFormatFlags.HorizontalCenter,
                     Size = new Size(80, 15),
                     Parent = panel,
-                    Text = CEnvir.Language.NewCharacterSelectedGenderLabel,
+                    Text = CEnvir.Language.GetGenderName(SelectedGender),
                     BackColour = Constants.WindowBackColour,
                     Border = true,
                     BorderColour = Constants.PrimaryColour
@@ -1634,7 +1634,7 @@ namespace Client.Scenes
                 Visible = true;
                 ClassIcon.Index = 27 + (int)SelectInfo.Class;
                 NameLabel.Text = SelectInfo.CharacterName;
-                ClassLabel.Text = SelectInfo.Class.ToString();
+                ClassLabel.Text = CEnvir.Language.GetClassName(SelectInfo.Class);
                 LevelLabel.Text = SelectInfo.Level.ToString();
                 LocationLabel.Text = Globals.MapInfoList.Binding.FirstOrDefault(x => x.Index == SelectInfo.Location)?.Description ?? "New Character";
             }

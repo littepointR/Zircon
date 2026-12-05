@@ -80,7 +80,7 @@ namespace Client.Scenes.Views
                     break;
             }
 
-            SelectedClassLabel.Text = SelectedClass.ToString();
+            SelectedClassLabel.Text = CEnvir.Language.GetClassName(SelectedClass);
         }
 
         #endregion
@@ -132,7 +132,7 @@ namespace Client.Scenes.Views
                     break;
 
             }
-            SelectedGenderLabel.Text = SelectedGender.ToString();
+            SelectedGenderLabel.Text = CEnvir.Language.GetGenderName(SelectedGender);
         }
 
         #endregion
@@ -340,7 +340,7 @@ namespace Client.Scenes.Views
                 DrawFormat = TextFormatFlags.HorizontalCenter,
                 Size = new Size(80, 15),
                 Parent = panel,
-                Text = "Warrior",
+                Text = CEnvir.Language.GetClassName(SelectedClass),
                 BackColour = Constants.WindowBackColour,
                 Border = true,
                 BorderColour = Constants.PrimaryColour
@@ -398,7 +398,7 @@ namespace Client.Scenes.Views
                 DrawFormat = TextFormatFlags.HorizontalCenter,
                 Size = new Size(80, 15),
                 Parent = panel,
-                Text = "Male",
+                Text = CEnvir.Language.GetGenderName(SelectedGender),
                 BackColour = Constants.WindowBackColour,
                 Border = true,
                 BorderColour = Constants.PrimaryColour

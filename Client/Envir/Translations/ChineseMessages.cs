@@ -345,6 +345,12 @@ namespace Client.Envir.Translations
         public override string NewCharacterSelectedClassLabel { get; set; } = "战士";
         public override string NewCharacterSelectGenderLabel { get; set; } = "性别选择";
         public override string NewCharacterSelectedGenderLabel { get; set; } = "男";
+        public override string ClassWarrior { get; set; } = "战士";
+        public override string ClassWizard { get; set; } = "法师";
+        public override string ClassTaoist { get; set; } = "道士";
+        public override string ClassAssassin { get; set; } = "刺客";
+        public override string GenderMale { get; set; } = "男";
+        public override string GenderFemale { get; set; } = "女";
         public override string NewCharacterCustomizationLabel { get; set; } = "自定义";
         public override string NewCharacterHairTypeLabel { get; set; } = "发型类型:";
         public override string NewCharacterHairColorLabel { get; set; } = "发型颜色:";

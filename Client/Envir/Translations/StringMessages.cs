@@ -344,6 +344,12 @@ namespace Client.Envir.Translations
         public abstract string NewCharacterSelectedClassLabel { get; set; }
         public abstract string NewCharacterSelectGenderLabel { get; set; }
         public abstract string NewCharacterSelectedGenderLabel { get; set; }
+        public abstract string ClassWarrior { get; set; }
+        public abstract string ClassWizard { get; set; }
+        public abstract string ClassTaoist { get; set; }
+        public abstract string ClassAssassin { get; set; }
+        public abstract string GenderMale { get; set; }
+        public abstract string GenderFemale { get; set; }
         public abstract string NewCharacterCustomizationLabel { get; set; }
         public abstract string NewCharacterHairTypeLabel { get; set; }
         public abstract string NewCharacterHairColorLabel { get; set; }
@@ -892,5 +898,21 @@ namespace Client.Envir.Translations
         public abstract string CraftingFailedLabel { get; set; }
         public abstract string CraftingCancelledLabel { get; set; }
         public abstract string CraftingRetryButtonLabel { get; set; }
+
+        public string GetClassName(MirClass mirClass) => mirClass switch
+        {
+            MirClass.Warrior => ClassWarrior,
+            MirClass.Wizard => ClassWizard,
+            MirClass.Taoist => ClassTaoist,
+            MirClass.Assassin => ClassAssassin,
+            _ => mirClass.ToString()
+        };
+
+        public string GetGenderName(MirGender gender) => gender switch
+        {
+            MirGender.Male => GenderMale,
+            MirGender.Female => GenderFemale,
+            _ => gender.ToString()
+        };
     }
 }

@@ -346,6 +346,12 @@ namespace Client.Envir.Translations
         public override string NewCharacterSelectedClassLabel { get; set; } = "Warrior";
         public override string NewCharacterSelectGenderLabel { get; set; } = "Select Gender";
         public override string NewCharacterSelectedGenderLabel { get; set; } = "Male";
+        public override string ClassWarrior { get; set; } = "Warrior";
+        public override string ClassWizard { get; set; } = "Wizard";
+        public override string ClassTaoist { get; set; } = "Taoist";
+        public override string ClassAssassin { get; set; } = "Assassin";
+        public override string GenderMale { get; set; } = "Male";
+        public override string GenderFemale { get; set; } = "Female";
         public override string NewCharacterCustomizationLabel { get; set; } = "Customization";
         public override string NewCharacterHairTypeLabel { get; set; } = "Hair Type:";
         public override string NewCharacterHairColorLabel { get; set; } = "Hair Colour:";
