@@ -13,7 +13,7 @@ internal static class Program
     [STAThread]
     private static void Main(string[] args)
     {
-        Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
+        PlatformDpi.EnablePerMonitorV2();
         ConfigReader.ConfigObjects[typeof(EnglishMessages)] = new EnglishMessages();
         ConfigReader.ConfigObjects[typeof(ChineseMessages)] = new ChineseMessages();
         Config.WindowScalePercent = Config.UIScalePercent = 100;

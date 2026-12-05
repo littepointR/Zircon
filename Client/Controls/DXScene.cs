@@ -1,10 +1,9 @@
-﻿using Client.Envir;
+using Client.Envir;
 using Shared.Rendering;
 using Client.Scenes.Views;
 using Library;
 using System;
 using System.Drawing;
-using System.Windows.Forms;
 
 //Cleaned
 namespace Client.Controls

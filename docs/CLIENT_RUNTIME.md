@@ -2,7 +2,7 @@
 
 ## Entry, globals and loop
 
-`Client/Program.cs` loads configuration, constructs `TargetForm`, populates `CEnvir.LibraryList` from `LibraryCore/Libraries.cs`, initializes the rendering pipeline with fallback, and runs `CEnvir.GameLoop` through the pipeline message loop. Shutdown unloads client resources and shuts down rendering.
+`Client/Program.cs` enables Per-Monitor V2 DPI awareness via `PlatformDpi.EnablePerMonitorV2()`, loads configuration, constructs `TargetForm` (wrapping cross-platform `SilkWindowHost` / `IRenderSurfaceHost`), populates `CEnvir.LibraryList` from `LibraryCore/Libraries.cs`, initializes the rendering pipeline with fallback, and runs `CEnvir.GameLoop` through `SilkWindowHost.RunLoop`. UI labels (`DXLabel`), text boxes (`DXTextBox` / pure managed `MirTextBox`), and PNG screenshots rasterize via `SkiaSharp` (`SkiaTextRenderer`) with zero WinForms or GDI+ dependencies. Shutdown unloads client resources and shuts down rendering.
 
 `CEnvir` owns Target, Connection, Now/input modifier state, loaded libraries, client Session, preferences, storage arrays, language and database readiness/version fields. `LoadDatabase` runs background loading; inspect Loaded/Loading gates before using Globals collections. `GameScene.Game` identifies the live game scene; `DXControl.ActiveScene` also covers LoginScene and SelectScene. Client MapObject static target/user accessors point into the active GameScene; they are not server state.
 

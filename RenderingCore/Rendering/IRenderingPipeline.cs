@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Numerics;
-using System.Windows.Forms;
 
 namespace Shared.Rendering
 {
@@ -12,7 +11,7 @@ namespace Shared.Rendering
 
         void Initialize(RenderingPipelineContext context);
 
-        void RunMessageLoop(Form form, Action loop);
+        void RunMessageLoop(IRenderSurfaceHost host, Action loop);
 
         bool RenderFrame(Action drawScene);
 
@@ -40,8 +39,6 @@ namespace Shared.Rendering
         Size MeasureText(string text, Font font, Size proposedSize, TextFormatFlags format);
 
         float GetHorizontalDpi();
-
-        void ConfigureGraphics(Graphics graphics);
 
         Color ConvertHslToRgb(float h, float s, float l);
 
@@ -145,6 +142,13 @@ namespace Shared.Rendering
         TextureFilterMode GetTextureFilter();
 
         void SetTextureFilter(TextureFilterMode mode);
+
+        bool TryCaptureBackBuffer(out byte[] bgraPixels, out Size size)
+        {
+            bgraPixels = Array.Empty<byte>();
+            size = Size.Empty;
+            return false;
+        }
 
         void Shutdown();
     }

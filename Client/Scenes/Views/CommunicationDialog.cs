@@ -8,7 +8,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Runtime.InteropServices;
-using System.Windows.Forms;
 using C = Library.Network.ClientPackets;
 
 namespace Client.Scenes.Views
@@ -1175,22 +1174,15 @@ namespace Client.Scenes.Views
 
         private int GetSendMessageCurrentLine()
         {
-            return SendMessage(SendMessageBox.TextBox.Handle, EM_GETFIRSTVISIBLELINE, 0, 0);
+            return SendMessageBox.TextBox.FirstVisibleLine;
         }
-
-        const int EM_GETFIRSTVISIBLELINE = 0x00CE;
-        const int EM_LINESCROLL = 0x00B6;
-
-        [DllImport("user32.dll")]
-        static extern int SendMessage(IntPtr hWnd, int wMsg, int wParam, int lParam);
 
         private void SetSendMessageLineIndex(int lineIndex)
         {
             int line = GetSendMessageCurrentLine();
             if (line == lineIndex) return;
 
-            SendMessage(SendMessageBox.TextBox.Handle, EM_LINESCROLL, 0, lineIndex - GetSendMessageCurrentLine());
-            SendMessageBox.DisposeTexture();
+            SendMessageBox.TextBox.ScrollLines(lineIndex - line);
         }
 
         private void ReceivedScrollBar_ValueChanged(object sender, EventArgs e)

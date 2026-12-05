@@ -4,23 +4,29 @@ using System.Drawing;
 using System.Linq;
 using System.Numerics;
 using System.Runtime.InteropServices;
-using System.Windows.Forms;
 
 namespace Shared.Rendering
 {
     public static partial class RenderingPipelineManager
     {
-        private const string DefaultPipelineId = RenderingPipelineIds.SilkDXD3D11;
-        private static readonly Dictionary<string, Func<IRenderingPipeline>> PipelineFactories = new(StringComparer.OrdinalIgnoreCase)
+        private static readonly string DefaultPipelineId = OperatingSystem.IsWindows()
+            ? RenderingPipelineIds.SilkDXD3D11
+            : RenderingPipelineIds.SilkVulkan;
+        private static readonly Dictionary<string, Func<IRenderingPipeline>> PipelineFactories = CreateDefaultFactories();
+
+        private static Dictionary<string, Func<IRenderingPipeline>> CreateDefaultFactories()
         {
-            { RenderingPipelineIds.SilkDXD3D11, () => new SilkD3D11.SilkD3D11RenderingPipeline() },
-            { RenderingPipelineIds.SilkVulkan, () => new SilkVulkan.SilkVulkanRenderingPipeline() }
-        };
+            Dictionary<string, Func<IRenderingPipeline>> factories = new(StringComparer.OrdinalIgnoreCase);
+            if (OperatingSystem.IsWindows())
+                factories[RenderingPipelineIds.SilkDXD3D11] = () => new SilkD3D11.SilkD3D11RenderingPipeline();
+
+            factories[RenderingPipelineIds.SilkVulkan] = () => new SilkVulkan.SilkVulkanRenderingPipeline();
+            return factories;
+        }
 
         private static IRenderingPipeline _activePipeline;
         private static RenderingPipelineContext _context;
         private static PipelineSession _activeSession;
-        private static readonly Graphics FallbackGraphics;
         private static readonly List<ITextureCacheItem> FallbackControlCache = new();
         private static readonly List<ITextureCacheItem> FallbackTextureCache = new();
         private static readonly List<ISoundCacheItem> FallbackSoundCache = new();
@@ -32,7 +38,6 @@ namespace Shared.Rendering
         private static float _fallbackLineWidth = 1F;
         private static TextureFilterMode _fallbackTextureFilter = TextureFilterMode.Point;
         private static readonly Dictionary<PipelineSession, RenderTexture> SolidFillTextures = new();
-        private static readonly object GraphicsLock = new();
         private static string _pendingPipelineId;
         internal static bool DrawingDpiText { get; private set; }
         private static bool DrawingBorderBackground { get; set; }
@@ -177,15 +182,9 @@ namespace Shared.Rendering
             return aligned;
         }
         internal static RenderingHostSettings HostSettings => Settings;
-        internal static Control RenderTarget => _context?.RenderTarget;
+        internal static IRenderSurfaceHost RenderTarget => _context?.RenderTarget;
         private static RenderingHostSettings Settings => _context?.Settings ?? DefaultSettings;
         private static readonly RenderingHostSettings DefaultSettings = new();
-
-        static RenderingPipelineManager()
-        {
-            FallbackGraphics = Graphics.FromHwnd(IntPtr.Zero);
-            ConfigureFallbackGraphics(FallbackGraphics);
-        }
 
         public sealed class PipelineSession : IDisposable
         {
@@ -256,16 +255,7 @@ namespace Shared.Rendering
         public static bool IsDefaultPipelineOnly => PipelineFactories.Count == 1 && PipelineFactories.ContainsKey(DefaultPipelineId);
         public static IReadOnlyList<DisplayMonitorInfo> GetDisplayMonitors()
         {
-            Screen[] screens = Screen.AllScreens;
-            List<DisplayMonitorInfo> monitors = new(screens.Length);
-
-            for (int i = 0; i < screens.Length; i++)
-            {
-                Screen screen = screens[i];
-                monitors.Add(new DisplayMonitorInfo(i, screen.DeviceName, screen.Primary, screen.Bounds));
-            }
-
-            return monitors;
+            return PlatformMonitors.GetMonitors(_context?.RenderTarget);
         }
 
         public static int GetSelectedMonitorIndex()
@@ -303,29 +293,14 @@ namespace Shared.Rendering
             return monitors[index];
         }
 
-        public static Screen GetSelectedScreen()
-        {
-            Screen[] screens = Screen.AllScreens;
-
-            if (screens.Length == 0)
-                return Screen.PrimaryScreen;
-
-            int index = GetSelectedMonitorIndex();
-
-            if (index < 0 || index >= screens.Length)
-                index = 0;
-
-            return screens[index];
-        }
-
         public static Rectangle GetSelectedMonitorDisplayBounds()
         {
-            return GetMonitorDisplayBounds(GetSelectedScreen());
+            return GetMonitorDisplayBounds(GetSelectedMonitor());
         }
 
-        public static Rectangle GetMonitorDisplayBounds(Screen screen)
+        public static Rectangle GetMonitorDisplayBounds(DisplayMonitorInfo monitor)
         {
-            return DisplayModeManager.GetBounds(screen);
+            return DisplayModeManager.GetBounds(monitor);
         }
 
         public static Rectangle GetMonitorDisplayBounds(string deviceName, Rectangle fallbackBounds)
@@ -549,18 +524,28 @@ namespace Shared.Rendering
                 SetActiveSession(null);
         }
 
-        public static void RunMessageLoop(Form form, Action loop)
+        public static void RunMessageLoop(IRenderSurfaceHost host, Action loop)
         {
             if (_activePipeline == null)
                 throw new InvalidOperationException("No rendering pipeline has been initialized.");
 
-            if (form == null)
-                throw new ArgumentNullException(nameof(form));
+            if (host == null)
+                throw new ArgumentNullException(nameof(host));
 
             if (loop == null)
                 throw new ArgumentNullException(nameof(loop));
 
-            _activePipeline.RunMessageLoop(form, loop);
+            _activePipeline.RunMessageLoop(host, loop);
+        }
+
+        public static bool TryCaptureBackBuffer(out byte[] bgraPixels, out Size size)
+        {
+            if (_activePipeline != null)
+                return _activePipeline.TryCaptureBackBuffer(out bgraPixels, out size);
+
+            bgraPixels = Array.Empty<byte>();
+            size = Size.Empty;
+            return false;
         }
 
         public static bool RenderFrame(Action drawScene)
@@ -639,10 +624,7 @@ namespace Shared.Rendering
             if (_activePipeline != null)
                 return _activePipeline.MeasureText(text, pixelFont);
 
-            lock (GraphicsLock)
-            {
-                return TextRenderer.MeasureText(FallbackGraphics, text, pixelFont);
-            }
+            return SkiaTextRenderer.MeasureText(text, pixelFont);
         }
 
         public static Size MeasureText(string text, Font font, Size proposedSize, TextFormatFlags format)
@@ -651,41 +633,19 @@ namespace Shared.Rendering
             if (_activePipeline != null)
                 return _activePipeline.MeasureText(text, pixelFont, proposedSize, format);
 
-            lock (GraphicsLock)
-            {
-                return TextRenderer.MeasureText(FallbackGraphics, text, pixelFont, proposedSize, format);
-            }
+            return SkiaTextRenderer.MeasureText(text, pixelFont, proposedSize, format);
         }
 
-        // GDI TextRenderer uses the screen DC's DPI for point fonts, not Bitmap.SetResolution.
-        // Keep layout at 96 DPI and scale the raster font explicitly for the destination texture.
         public static Font CreatePixelFont(Font font, float scale = 1F) =>
-            new Font(font.FontFamily, (font.Unit == GraphicsUnit.Pixel ? font.Size : font.SizeInPoints * 96F / 72F) * scale,
-                font.Style, GraphicsUnit.Pixel, font.GdiCharSet, font.GdiVerticalFont);
+            new Font(font?.FontFamily ?? new FontFamily("Tahoma"), (font?.SizeInPixels ?? 10.67F) * scale,
+                font?.Style ?? FontStyle.Regular, GraphicsUnit.Pixel);
 
         public static float GetHorizontalDpi()
         {
             if (_activePipeline != null)
                 return _activePipeline.GetHorizontalDpi();
 
-            lock (GraphicsLock)
-            {
-                return FallbackGraphics.DpiX;
-            }
-        }
-
-        public static void ConfigureGraphics(Graphics graphics)
-        {
-            if (graphics == null)
-                throw new ArgumentNullException(nameof(graphics));
-
-            if (_activePipeline != null)
-            {
-                _activePipeline.ConfigureGraphics(graphics);
-                return;
-            }
-
-            ConfigureFallbackGraphics(graphics);
+            return 96F;
         }
 
         public static Color ConvertHslToRgb(float h, float s, float l)
@@ -1360,17 +1320,6 @@ namespace Shared.Rendering
 
                 sound.DisposeSoundBuffer();
             }
-        }
-
-        private static void ConfigureFallbackGraphics(Graphics graphics)
-        {
-            graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-            graphics.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
-            graphics.CompositingQuality = System.Drawing.Drawing2D.CompositingQuality.HighQuality;
-            graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
-            graphics.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
-
-            graphics.TextContrast = 0;
         }
 
         private static Color ConvertHslToRgbFallback(float h, float s, float l)

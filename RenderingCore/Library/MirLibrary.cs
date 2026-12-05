@@ -3,7 +3,6 @@ using RenderingCore.LibraryFormat;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
 using System.IO.Compression;
 using System.Numerics;
@@ -1146,27 +1145,7 @@ namespace Shared.Rendering
 
         private static byte[] DecodePngBgra(byte[] buffer, out Size size)
         {
-            using (MemoryStream stream = new MemoryStream(buffer))
-            using (Bitmap bitmap = new Bitmap(stream))
-            {
-                size = bitmap.Size;
-                BitmapData data = bitmap.LockBits(new Rectangle(Point.Empty, bitmap.Size), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
-
-                try
-                {
-                    byte[] pixels = new byte[bitmap.Width * bitmap.Height * 4];
-                    for (int y = 0; y < bitmap.Height; y++)
-                    {
-                        Marshal.Copy(IntPtr.Add(data.Scan0, y * data.Stride), pixels, y * bitmap.Width * 4, bitmap.Width * 4);
-                    }
-
-                    return pixels;
-                }
-                finally
-                {
-                    bitmap.UnlockBits(data);
-                }
-            }
+            return SkiaTextRenderer.DecodeBgra32(buffer, out size);
         }
 
         private static byte[] DecodeBc7Bgra(byte[] buffer, short width, short height, out Size size)
@@ -1782,27 +1761,7 @@ namespace Shared.Rendering
 
         private static byte[] DecodePngBgra(byte[] buffer, out Size size)
         {
-            using (MemoryStream stream = new MemoryStream(buffer))
-            using (Bitmap bitmap = new Bitmap(stream))
-            {
-                size = bitmap.Size;
-                BitmapData data = bitmap.LockBits(new Rectangle(Point.Empty, bitmap.Size), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
-
-                try
-                {
-                    byte[] pixels = new byte[bitmap.Width * bitmap.Height * 4];
-                    for (int y = 0; y < bitmap.Height; y++)
-                    {
-                        Marshal.Copy(IntPtr.Add(data.Scan0, y * data.Stride), pixels, y * bitmap.Width * 4, bitmap.Width * 4);
-                    }
-
-                    return pixels;
-                }
-                finally
-                {
-                    bitmap.UnlockBits(data);
-                }
-            }
+            return SkiaTextRenderer.DecodeBgra32(buffer, out size);
         }
 
         private static byte[] DecodeBc7Bgra(byte[] buffer, short width, short height, out Size size)

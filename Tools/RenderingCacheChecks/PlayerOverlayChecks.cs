@@ -6,15 +6,15 @@ internal static class PlayerOverlayChecks
 {
     public static int Run(bool vulkan, string mapLibraryPath = null)
     {
-        using Form form = new() { ShowInTaskbar = false, ClientSize = new Size(128, 128) };
+        using SilkWindowHost host = new() { ShowInTaskbar = false, ClientSize = new Size(128, 128) };
         Exception renderError = null;
         var settings = new RenderingHostSettings
         {
-            GameSize = form.ClientSize, GetActiveSceneSize = () => form.ClientSize,
+            GameSize = host.ClientSize, GetActiveSceneSize = () => host.ClientSize,
             VSync = false, SaveException = ex => renderError = ex
         };
         using var session = R.CreateSession(vulkan ? RenderingPipelineIds.SilkVulkan : RenderingPipelineIds.SilkDXD3D11,
-            new RenderingPipelineContext(form, settings));
+            new RenderingPipelineContext(host, settings));
         using MirLibrary mapLibrary = mapLibraryPath == null ? null : new MirLibrary(mapLibraryPath);
         mapLibrary?.ReadLibrary();
         // Use the real map-library draw path when content is supplied, including texture uploads.

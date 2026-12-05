@@ -1,11 +1,8 @@
 using Client.Envir;
 using Shared.Rendering;
 using System;
+using System.Collections.Generic;
 using System.Drawing;
-using System.Drawing.Imaging;
-using System.Runtime.InteropServices;
-using System.Windows.Forms;
-using Font = System.Drawing.Font;
 
 //Cleaned
 namespace Client.Controls
@@ -20,11 +17,6 @@ namespace Client.Controls
             set
             {
                 if (_ActiveTextBox == value) return;
-
-                /*
-                if (value == null)
-                    if (_ActiveTextBox != null && _ActiveTextBox.KeepFocus) return;
-                */
 
                 var oldValue = _ActiveTextBox;
                 _ActiveTextBox = value;
@@ -232,7 +224,8 @@ namespace Client.Controls
         {
             base.OnBackColourChanged(oValue, nValue);
 
-            TextBox.BackColor = BackColour;
+            if (TextBox != null)
+                TextBox.BackColor = BackColour;
         }
         public override void OnForeColourChanged(Color oValue, Color nValue)
         {
@@ -246,7 +239,7 @@ namespace Client.Controls
         {
             base.OnDisplayAreaChanged(oValue, nValue);
 
-            if (TextBox == null || !TextBox.Visible) return;
+            if (TextBox == null) return;
 
             SynchronizeNativeBounds();
         }
@@ -291,10 +284,8 @@ namespace Client.Controls
                 ForeColor = Color.White,
             };
 
-
             Border = true;
             BorderColour = Constants.PrimaryColour;
-
 
             Font = new Font(Config.FontName, CEnvir.FontSize(10F));
             Editable = true;
@@ -306,6 +297,9 @@ namespace Client.Controls
         private Font _nativeFont;
         private Font _nativeSourceFont;
         private float _nativeFontScale;
+        private DateTime _lastBlinkUtc = DateTime.UtcNow;
+        private bool _caretBlinkOn = true;
+        private bool _isDraggingSelection;
 
         private void UpdateNativeFont()
         {
@@ -322,30 +316,21 @@ namespace Client.Controls
 
         private void SynchronizeNativeBounds()
         {
-            if (TextBox == null || CEnvir.Target == null) return;
+            if (TextBox == null) return;
 
             UpdateNativeFont();
 
             Size logicalSize = SceneLayoutSize;
-            Size clientSize = CEnvir.Target.ClientSize;
+            Size clientSize = CEnvir.Target?.ClientSize ?? logicalSize;
 
-            float scaleX = logicalSize.Width > 0 ? clientSize.Width / (float)logicalSize.Width : 1F;
-            float scaleY = logicalSize.Height > 0 ? clientSize.Height / (float)logicalSize.Height : 1F;
+            float scaleX = logicalSize.Width > 0 && clientSize.Width > 0 ? clientSize.Width / (float)logicalSize.Width : 1F;
+            float scaleY = logicalSize.Height > 0 && clientSize.Height > 0 ? clientSize.Height / (float)logicalSize.Height : 1F;
 
-            bool insetBorder = Border && TextBox.Visible;
-            int borderInset = insetBorder ? Math.Max(1, (int)Math.Ceiling(BorderSize)) : 0;
-            int left = insetBorder
-                ? (int)Math.Floor(DisplayArea.Left * scaleX) + borderInset
-                : (int)Math.Round(DisplayArea.Left * scaleX);
-            int top = insetBorder
-                ? (int)Math.Floor(DisplayArea.Top * scaleY) + borderInset
-                : (int)Math.Round(DisplayArea.Top * scaleY);
-            int right = Border
-                ? (int)Math.Floor(DisplayArea.Right * scaleX) - borderInset
-                : (int)Math.Round(DisplayArea.Right * scaleX);
-            int bottom = Border
-                ? (int)Math.Floor(DisplayArea.Bottom * scaleY) - borderInset
-                : (int)Math.Round(DisplayArea.Bottom * scaleY);
+            int borderInset = Border ? Math.Max(1, (int)Math.Ceiling(BorderSize)) : 0;
+            int left = (int)Math.Round(DisplayArea.Left * scaleX) + borderInset;
+            int top = (int)Math.Round(DisplayArea.Top * scaleY) + borderInset;
+            int right = (int)Math.Round(DisplayArea.Right * scaleX) - borderInset;
+            int bottom = (int)Math.Round(DisplayArea.Bottom * scaleY) - borderInset;
 
             Rectangle bounds = Rectangle.FromLTRB(
                 left,
@@ -357,42 +342,58 @@ namespace Client.Controls
                 TextBox.Bounds = bounds;
         }
 
-        private int NativeMouseLocation(MouseEventArgs e)
+        private Point ToTextBoxLocalPoint(MouseEventArgs e)
         {
             Size logicalSize = SceneLayoutSize;
             Size clientSize = CEnvir.Target?.ClientSize ?? logicalSize;
-
-            float scaleX = logicalSize.Width > 0 ? clientSize.Width / (float)logicalSize.Width : 1F;
-            float scaleY = logicalSize.Height > 0 ? clientSize.Height / (float)logicalSize.Height : 1F;
+            float scaleX = logicalSize.Width > 0 && clientSize.Width > 0 ? clientSize.Width / (float)logicalSize.Width : 1F;
+            float scaleY = logicalSize.Height > 0 && clientSize.Height > 0 ? clientSize.Height / (float)logicalSize.Height : 1F;
 
             int x = (int)Math.Round(e.X * scaleX) - TextBox.Left;
             int y = (int)Math.Round(e.Y * scaleY) - TextBox.Top;
-
-            return (x & 0xffff) | (y & 0xffff) << 16;
+            return new Point(x, y);
         }
 
         protected override void CreateTexture()
         {
             SynchronizeNativeBounds();
-            if (!ControlTexture.IsValid || TextBox.Size != TextureSize)
+            Size targetSize = new(Math.Max(1, TextBox.Width), Math.Max(1, TextBox.Height));
+
+            if (!ControlTexture.IsValid || targetSize != TextureSize)
             {
                 DisposeTexture();
-                TextureSize = TextBox.Size;
+                TextureSize = targetSize;
                 _textBoxTextureHandle = RenderingPipelineManager.CreateTexture(TextureSize, RenderTextureFormat.A8R8G8B8, RenderTextureUsage.None, RenderTexturePool.Managed);
 
                 ControlTexture = _textBoxTextureHandle;
                 RenderingPipelineManager.RegisterControlCache(this);
             }
 
+            bool showCaret = ActiveTextBox == this && Editable && !ReadOnly && _caretBlinkOn;
             using (TextureLock textureLock = RenderingPipelineManager.LockTexture(_textBoxTextureHandle, TextureLockMode.Discard))
-            using (Bitmap image = new Bitmap(TextureSize.Width, TextureSize.Height, textureLock.Pitch, PixelFormat.Format32bppArgb, textureLock.DataPointer))
             {
-                TextBox.DrawToBitmap(image, new Rectangle(Point.Empty, TextureSize));
+                SkiaTextRenderer.RenderTextBox(
+                    textureLock,
+                    TextureSize.Width,
+                    TextureSize.Height,
+                    TextBox.GetDisplayText(),
+                    TextBox.Font ?? Font,
+                    TextBox.ForeColor,
+                    TextBox.BackColor,
+                    TextBox.SelectionStart,
+                    TextBox.SelectionLength,
+                    TextBox.CaretIndex,
+                    showCaret,
+                    TextBox.Multiline,
+                    TextBox.FirstVisibleLine,
+                    TextBox.HorizontalScrollPx,
+                    TextBox.SuggestionText);
             }
 
             TextureValid = true;
             ExpireTime = CEnvir.Now + Config.CacheDuration;
         }
+
         public override void DisposeTexture()
         {
             if (_textBoxTextureHandle.IsValid)
@@ -403,41 +404,50 @@ namespace Client.Controls
 
             base.DisposeTexture();
         }
+
         public virtual void OnActivated()
         {
-            if (TextBox.Visible != Editable)
-                TextBox.Visible = Editable;
-
+            TextBox.Visible = Editable;
+            _caretBlinkOn = true;
+            _lastBlinkUtc = DateTime.UtcNow;
             SynchronizeNativeBounds();
 
-            if (TextBox.Visible && CEnvir.Target.ActiveControl != TextBox)
+            if (CEnvir.Target != null && TextBox.Visible)
                 CEnvir.Target.ActiveControl = TextBox;
+
+            TextBox.RaiseGotFocus();
+            TextureValid = false;
+            InvalidateParentChildCache();
         }
+
         public virtual void OnDeactivated()
         {
-            if (TextBox.Visible)
-            {
-                TextureValid = false;
-                InvalidateParentChildCache();
-            }
-
             TextBox.Visible = false;
+            _caretBlinkOn = false;
             SynchronizeNativeBounds();
-            CEnvir.Target.ActiveControl = null;
+
+            if (CEnvir.Target != null && ReferenceEquals(CEnvir.Target.ActiveControl, TextBox))
+                CEnvir.Target.ActiveControl = null;
+
+            TextBox.RaiseLostFocus();
+            TextureValid = false;
+            InvalidateParentChildCache();
         }
 
         public override void OnMouseEnter()
         {
             base.OnMouseEnter();
 
-            if (IsEnabled && Editable)
+            if (CEnvir.Target != null && IsEnabled && Editable)
                 CEnvir.Target.Cursor = Cursors.IBeam;
         }
+
         public override void OnMouseLeave()
         {
             base.OnMouseLeave();
 
-            CEnvir.Target.Cursor = Cursors.Default;
+            if (CEnvir.Target != null)
+                CEnvir.Target.Cursor = Cursors.Default;
         }
 
         protected internal override void UpdateDisplayArea()
@@ -450,63 +460,59 @@ namespace Client.Controls
             DisplayArea = area;
         }
 
-
-        [DllImport("user32.dll")]
-        static extern IntPtr SendMessage(IntPtr hWnd, int Msg, int wParam, int lParam);
-
         public override void OnMouseDown(MouseEventArgs e)
         {
             base.OnMouseDown(e);
 
-            if (!TextBox.Visible) return;
+            if (CanFocus() && ActiveTextBox != this)
+                ActiveTextBox = this;
 
-            int location = NativeMouseLocation(e);
+            Point local = ToTextBoxLocalPoint(e);
+            if (e.Button == MouseButtons.Left)
+                _isDraggingSelection = true;
 
-            switch (e.Button)
-            {
-                case MouseButtons.Left:
-                    SendMessage(TextBox.Handle, 0x201, e.Clicks, location);
-                    break;
-                case MouseButtons.Right:
-                    SendMessage(TextBox.Handle, 0xA4, e.Clicks, location);
-                    break;
-            }
+            TextBox.HandleMouseDown(e, local);
+            ResetCaretBlink();
         }
+
         public override void OnMouseMove(MouseEventArgs e)
         {
             base.OnMouseMove(e);
 
-            if (CEnvir.Target.ActiveControl == TextBox) return;
-
-            int location = NativeMouseLocation(e);
-
-
-            SendMessage(TextBox.Handle, 0x200, e.Clicks, location);
+            Point local = ToTextBoxLocalPoint(e);
+            TextBox.HandleMouseMove(e, local, _isDraggingSelection && e.Button.HasFlag(MouseButtons.Left));
         }
+
         public override void OnMouseUp(MouseEventArgs e)
         {
             base.OnMouseUp(e);
 
-            if (!TextBox.Visible) return;
+            if (e.Button == MouseButtons.Left)
+                _isDraggingSelection = false;
 
+            Point local = ToTextBoxLocalPoint(e);
+            TextBox.HandleMouseUp(e, local);
+        }
 
-            int location = NativeMouseLocation(e);
+        public override void OnMouseWheel(MouseEventArgs e)
+        {
+            base.OnMouseWheel(e);
+            TextBox.HandleMouseWheel(e);
+        }
 
-            switch (e.Button)
-            {
-                case MouseButtons.Left:
-                    SendMessage(TextBox.Handle, 0x202, e.Clicks, location);
-                    break;
-                case MouseButtons.Right:
-                    SendMessage(TextBox.Handle, 0xA5, e.Clicks, location);
-                    break;
-            }
+        public void ResetCaretBlink()
+        {
+            _caretBlinkOn = true;
+            _lastBlinkUtc = DateTime.UtcNow;
+            TextureValid = false;
+            InvalidateParentChildCache();
         }
 
         public bool CanFocus()
         {
             return IsVisible && Editable && IsEnabled;
         }
+
         public void SetFocus()
         {
             if (!CanFocus())
@@ -515,8 +521,10 @@ namespace Client.Controls
             {
                 ActiveTextBox = this;
                 TextBox.SelectAll();
+                ResetCaretBlink();
             }
         }
+
         public void CheckFocus()
         {
             if (TextBox == null) return;
@@ -527,7 +535,6 @@ namespace Client.Controls
 
                 NeedFocus = false;
                 SetFocus();
-
             }
             else if (ActiveTextBox == this)
                 ActiveTextBox = null;
@@ -536,31 +543,37 @@ namespace Client.Controls
         protected override void DrawControl()
         {
             SynchronizeNativeBounds();
-            if (TextBox.Visible) return;
             if (!DrawTexture)
-            {
                 return;
+
+            if (ActiveTextBox == this && Editable && !ReadOnly)
+            {
+                DateTime utcNow = DateTime.UtcNow;
+                if ((utcNow - _lastBlinkUtc).TotalMilliseconds >= 500)
+                {
+                    _lastBlinkUtc = utcNow;
+                    _caretBlinkOn = !_caretBlinkOn;
+                    TextureValid = false;
+                }
             }
 
             if (!TextureValid)
-            {
                 CreateTexture();
-            }
 
             float oldOpacity = RenderingPipelineManager.GetOpacity();
-
-            RenderingPipelineManager.SetOpacity(Opacity);
+            float effectiveOpacity = ActiveTextBox == this ? Math.Max(Opacity, 0.95F) : Opacity;
+            RenderingPipelineManager.SetOpacity(effectiveOpacity);
 
             Rectangle clipped = Rectangle.Intersect(DisplayArea, ClipArea);
-            if (clipped.Width > 0 && clipped.Height > 0)
+            if (clipped.Width > 0 && clipped.Height > 0 && DisplayArea.Width > 0 && DisplayArea.Height > 0)
             {
                 float sx = TextureSize.Width / (float)DisplayArea.Width;
                 float sy = TextureSize.Height / (float)DisplayArea.Height;
                 Rectangle source = Rectangle.FromLTRB(
-                    (int)Math.Round((clipped.Left - DisplayArea.Left) * sx),
-                    (int)Math.Round((clipped.Top - DisplayArea.Top) * sy),
-                    (int)Math.Round((clipped.Right - DisplayArea.Left) * sx),
-                    (int)Math.Round((clipped.Bottom - DisplayArea.Top) * sy));
+                    Math.Clamp((int)Math.Round((clipped.Left - DisplayArea.Left) * sx), 0, TextureSize.Width),
+                    Math.Clamp((int)Math.Round((clipped.Top - DisplayArea.Top) * sy), 0, TextureSize.Height),
+                    Math.Clamp((int)Math.Round((clipped.Right - DisplayArea.Left) * sx), 0, TextureSize.Width),
+                    Math.Clamp((int)Math.Round((clipped.Bottom - DisplayArea.Top) * sy), 0, TextureSize.Height));
                 RenderingPipelineManager.DrawDpiText(ControlTexture, source, clipped, DisplayArea.Location, false,
                     IsEnabled ? Color.White : Color.FromArgb(75, 75, 75));
             }
@@ -613,11 +626,26 @@ namespace Client.Controls
         }
         #endregion
 
-        public class MirTextBox : TextBox
+        public class MirTextBox : IDisposable
         {
             #region Properties
             public DXTextBox Owner;
-            private string _SuggestionText = string.Empty;
+            private string _suggestionText = string.Empty;
+            private string _text = string.Empty;
+            private int _selectionAnchor;
+            private int _caretIndex;
+            private int _firstVisibleLine;
+            private int _horizontalScrollPx;
+            private int _maxLength;
+            private bool _multiline;
+            private bool _readOnly;
+            private bool _useSystemPasswordChar;
+            private char _passwordChar;
+            private Rectangle _bounds = new(0, 0, 100, 16);
+            private Font _font;
+            private Color _backColor = Color.Black;
+            private Color _foreColor = Color.White;
+            private bool _visible;
             #endregion
 
             public MirTextBox(DXTextBox owner)
@@ -625,86 +653,441 @@ namespace Client.Controls
                 Owner = owner;
             }
 
+            public IntPtr Handle => IntPtr.Zero;
+            public object Parent { get; set; }
+            public BorderStyle BorderStyle { get; set; }
+            public bool AutoSize { get; set; }
+            public bool AcceptsReturn { get; set; }
+            public bool AcceptsTab { get; set; }
+            public bool WordWrap { get; set; } = true;
+            public bool IsDisposed { get; private set; }
+
+            internal string SuggestionText => _suggestionText;
+            internal int CaretIndex => _caretIndex;
+            public int FirstVisibleLine => _firstVisibleLine;
+            internal int HorizontalScrollPx => _horizontalScrollPx;
+
+            public bool Visible
+            {
+                get => _visible;
+                set => _visible = value;
+            }
+
+            public Color BackColor
+            {
+                get => _backColor;
+                set
+                {
+                    if (_backColor == value) return;
+                    _backColor = value;
+                    Invalidate();
+                }
+            }
+
+            public Color ForeColor
+            {
+                get => _foreColor;
+                set
+                {
+                    if (_foreColor == value) return;
+                    _foreColor = value;
+                    Invalidate();
+                }
+            }
+
+            public Font Font
+            {
+                get => _font ?? Owner?.Font;
+                set
+                {
+                    if (_font == value) return;
+                    _font = value;
+                    Invalidate();
+                }
+            }
+
+            public Rectangle Bounds
+            {
+                get => _bounds;
+                set
+                {
+                    if (_bounds == value) return;
+                    bool sizeChanged = _bounds.Size != value.Size;
+                    _bounds = value;
+                    if (sizeChanged)
+                    {
+                        SizeChanged?.Invoke(this, EventArgs.Empty);
+                        if (Owner != null)
+                            Owner.TextureValid = false;
+                    }
+                }
+            }
+
+            public Point Location
+            {
+                get => _bounds.Location;
+                set => Bounds = new Rectangle(value, _bounds.Size);
+            }
+
+            public Size Size
+            {
+                get => _bounds.Size;
+                set => Bounds = new Rectangle(_bounds.Location, value);
+            }
+
+            public int Left => _bounds.Left;
+            public int Top => _bounds.Top;
+            public int Width => _bounds.Width;
+            public int Height => _bounds.Height;
+
+            public int PreferredHeight
+            {
+                get
+                {
+                    Font effective = Font ?? Owner?.Font;
+                    int lineH = SkiaTextRenderer.GetLineHeight(effective);
+                    return Math.Max(14, lineH + 4);
+                }
+            }
+
+            public int MaxLength
+            {
+                get => _maxLength;
+                set
+                {
+                    _maxLength = Math.Max(0, value);
+                    if (_maxLength > 0 && _text.Length > _maxLength)
+                        SetTextCore(_text.Substring(0, _maxLength), Math.Min(_caretIndex, _maxLength), Math.Min(_caretIndex, _maxLength));
+                }
+            }
+
+            public bool Multiline
+            {
+                get => _multiline;
+                set
+                {
+                    if (_multiline == value) return;
+                    _multiline = value;
+                    Invalidate();
+                }
+            }
+
+            public bool ReadOnly
+            {
+                get => _readOnly;
+                set
+                {
+                    if (_readOnly == value) return;
+                    _readOnly = value;
+                    Invalidate();
+                }
+            }
+
+            public bool UseSystemPasswordChar
+            {
+                get => _useSystemPasswordChar;
+                set
+                {
+                    if (_useSystemPasswordChar == value) return;
+                    _useSystemPasswordChar = value;
+                    Invalidate();
+                }
+            }
+
+            public char PasswordChar
+            {
+                get => _passwordChar;
+                set
+                {
+                    if (_passwordChar == value) return;
+                    _passwordChar = value;
+                    Invalidate();
+                }
+            }
+
+            public string Text
+            {
+                get => _text;
+                set
+                {
+                    string normalized = value ?? string.Empty;
+                    if (_maxLength > 0 && normalized.Length > _maxLength)
+                        normalized = normalized.Substring(0, _maxLength);
+
+                    if (_text == normalized)
+                        return;
+
+                    int endPos = normalized.Length;
+                    SetTextCore(normalized, endPos, endPos);
+                }
+            }
+
+            public int TextLength => _text.Length;
+
+            public int SelectionStart
+            {
+                get => Math.Min(_selectionAnchor, _caretIndex);
+                set
+                {
+                    int clamped = Math.Clamp(value, 0, _text.Length);
+                    _selectionAnchor = clamped;
+                    _caretIndex = clamped;
+                    EnsureCaretVisible();
+                    Invalidate();
+                }
+            }
+
+            public int SelectionLength
+            {
+                get => Math.Abs(_caretIndex - _selectionAnchor);
+                set
+                {
+                    int start = SelectionStart;
+                    int len = Math.Clamp(value, 0, _text.Length - start);
+                    _selectionAnchor = start;
+                    _caretIndex = start + len;
+                    EnsureCaretVisible();
+                    Invalidate();
+                }
+            }
+
+            public string SelectedText => SelectionLength > 0 ? _text.Substring(SelectionStart, SelectionLength) : string.Empty;
+
+            public string[] Lines => _text.Replace("\r\n", "\n").Split('\n');
+
+            public event EventHandler TextChanged;
+            public event EventHandler<KeyEventArgs> KeyDown;
+            public event EventHandler<KeyEventArgs> KeyUp;
+            public event EventHandler<KeyPressEventArgs> KeyPress;
+            public event EventHandler<PreviewKeyDownEventArgs> PreviewKeyDown;
+            public event EventHandler<MouseEventArgs> MouseDown;
+            public event EventHandler<MouseEventArgs> MouseMove;
+            public event EventHandler<MouseEventArgs> MouseUp;
+            public event EventHandler<MouseEventArgs> MouseClick;
+            public event EventHandler<MouseEventArgs> MouseWheel;
+            public event EventHandler GotFocus;
+            public event EventHandler LostFocus;
+            public event EventHandler SizeChanged;
+
             #region Methods
+
+            internal void RaiseGotFocus() => GotFocus?.Invoke(this, EventArgs.Empty);
+            internal void RaiseLostFocus() => LostFocus?.Invoke(this, EventArgs.Empty);
+
+            internal string GetDisplayText()
+            {
+                if (_useSystemPasswordChar || _passwordChar != '\0')
+                {
+                    char mask = _passwordChar != '\0' ? _passwordChar : '●';
+                    return new string(mask, _text.Length);
+                }
+
+                return _text;
+            }
+
+            public void Invalidate()
+            {
+                if (Owner == null) return;
+                Owner.TextureValid = false;
+                Owner.InvalidateParentChildCache();
+            }
 
             public void SetSuggestion(string value)
             {
                 value ??= string.Empty;
-                if (_SuggestionText == value) return;
+                if (_suggestionText == value) return;
 
-                _SuggestionText = value;
+                _suggestionText = value;
+                Invalidate();
+            }
+
+            public void Focus()
+            {
+                if (Owner != null)
+                    Owner.SetFocus();
+            }
+
+            public void SelectAll()
+            {
+                _selectionAnchor = 0;
+                _caretIndex = _text.Length;
+                EnsureCaretVisible();
+                Invalidate();
+            }
+
+            public void Select(int start, int length)
+            {
+                int clampedStart = Math.Clamp(start, 0, _text.Length);
+                int clampedLen = Math.Clamp(length, 0, _text.Length - clampedStart);
+                _selectionAnchor = clampedStart;
+                _caretIndex = clampedStart + clampedLen;
+                EnsureCaretVisible();
+                Invalidate();
+            }
+
+            public void Clear() => Text = string.Empty;
+
+            public void AppendText(string value)
+            {
+                if (string.IsNullOrEmpty(value))
+                    return;
+
+                string next = _text + value;
+                if (_maxLength > 0 && next.Length > _maxLength)
+                    next = next.Substring(0, _maxLength);
+                SetTextCore(next, next.Length, next.Length);
+            }
+
+            public int GetLineFromCharIndex(int index)
+            {
+                string display = GetDisplayText();
+                int clamped = Math.Clamp(index, 0, display.Length);
+                Font effective = Font ?? Owner?.Font;
+                float wrapWidth = _multiline ? Math.Max(1F, Width - 4F) : float.MaxValue;
+                List<SkiaTextRenderer.WrappedLineInfo> lines = SkiaTextRenderer.LayoutLines(
+                    display,
+                    effective,
+                    wrapWidth,
+                    _multiline ? TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix : TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix);
+
+                for (int i = 0; i < lines.Count; i++)
+                {
+                    SkiaTextRenderer.WrappedLineInfo info = lines[i];
+                    if (clamped <= info.StartIndex + info.Length)
+                        return i;
+                }
+
+                return Math.Max(0, lines.Count - 1);
+            }
+
+            public void ScrollLines(int deltaLines)
+            {
+                if (!_multiline)
+                    return;
+
+                int totalLines = GetTotalLineCount();
+                int visibleLines = Math.Max(1, Height / Math.Max(1, SkiaTextRenderer.GetLineHeight(Font ?? Owner?.Font)));
+                int maxFirst = Math.Max(0, totalLines - visibleLines);
+                int next = Math.Clamp(_firstVisibleLine + deltaLines, 0, maxFirst);
+                if (next == _firstVisibleLine)
+                    return;
+
+                _firstVisibleLine = next;
                 Invalidate();
             }
 
             public void NextTextBox()
             {
+                if (Owner?.Parent == null) return;
+
                 DXTextBox next = null;
                 bool found = false;
 
                 foreach (DXControl control in Owner.Parent.Controls)
                 {
-                    if (!(control is DXTextBox)) continue;
+                    if (control is not DXTextBox tb) continue;
 
                     if (!found)
                     {
                         if (control == Owner)
                             found = true;
-                        else if (next == null)
-                        {
-                            next = (DXTextBox)control;
-
-                            if (!next.CanFocus())
-                                next = null;
-                        }
+                        else if (next == null && tb.CanFocus())
+                            next = tb;
 
                         continue;
                     }
 
-                    next = (DXTextBox)control;
-                    break;
+                    if (tb.CanFocus())
+                    {
+                        next = tb;
+                        break;
+                    }
                 }
 
                 next?.SetFocus();
             }
+
             public void PreviousTextBox()
             {
+                if (Owner?.Parent == null) return;
+
                 DXTextBox previous = null;
                 bool found = false;
 
                 for (int i = Owner.Parent.Controls.Count - 1; i >= 0; i--)
                 {
                     DXControl control = Owner.Parent.Controls[i];
-                    if (!(control is DXTextBox)) continue;
+                    if (control is not DXTextBox tb) continue;
 
                     if (!found)
                     {
                         if (control == Owner)
                             found = true;
-                        else if (previous == null)
-                        {
-                            previous = (DXTextBox)control;
-                            if (!previous.CanFocus())
-                                previous = null;
-                        }
+                        else if (previous == null && tb.CanFocus())
+                            previous = tb;
 
                         continue;
                     }
 
-                    previous = (DXTextBox)control;
-                    break;
+                    if (tb.CanFocus())
+                    {
+                        previous = tb;
+                        break;
+                    }
                 }
 
                 previous?.SetFocus();
             }
 
-            protected override void OnMouseClick(MouseEventArgs e)
+            public void HandleMouseDown(MouseEventArgs e, Point localPoint)
             {
-                base.OnMouseClick(e);
+                MouseDown?.Invoke(this, e);
+
+                if (e.Button == MouseButtons.Left)
+                {
+                    int hit = SkiaTextRenderer.HitTestIndex(GetDisplayText(), Font ?? Owner?.Font, Width, _multiline, _firstVisibleLine, _horizontalScrollPx, localPoint);
+                    if (CEnvir.Shift)
+                    {
+                        _caretIndex = hit;
+                    }
+                    else
+                    {
+                        _selectionAnchor = hit;
+                        _caretIndex = hit;
+                    }
+
+                    EnsureCaretVisible();
+                    Invalidate();
+                }
+            }
+
+            public void HandleMouseMove(MouseEventArgs e, Point localPoint, bool draggingSelection)
+            {
+                MouseMove?.Invoke(this, e);
+
+                if (draggingSelection)
+                {
+                    int hit = SkiaTextRenderer.HitTestIndex(GetDisplayText(), Font ?? Owner?.Font, Width, _multiline, _firstVisibleLine, _horizontalScrollPx, localPoint);
+                    if (hit != _caretIndex)
+                    {
+                        _caretIndex = hit;
+                        EnsureCaretVisible();
+                        Invalidate();
+                    }
+                }
+            }
+
+            public void HandleMouseUp(MouseEventArgs e, Point localPoint)
+            {
+                MouseUp?.Invoke(this, e);
+                MouseClick?.Invoke(this, e);
 
                 if (Owner == null) return;
 
                 if (e.Button == Owner.Button && Owner.ClickTime.AddMilliseconds(SystemInformation.DoubleClickTime) >= CEnvir.Now)
+                {
                     SelectAll();
+                }
                 else
                 {
                     Owner.Button = e.Button;
@@ -712,23 +1095,40 @@ namespace Client.Controls
                 }
             }
 
-            protected override void OnKeyDown(KeyEventArgs e)
+            public void HandleMouseWheel(MouseEventArgs e)
             {
-                base.OnKeyDown(e);
+                MouseWheel?.Invoke(this, e);
+            }
 
-                if (Owner == null) return;
-                if (e.Handled) return;
+            public void HandleKeyDown(KeyEventArgs e)
+            {
+                PreviewKeyDownEventArgs previewArgs = new(e.KeyData);
+                if (e.KeyCode == Keys.Tab && AcceptsTab)
+                    previewArgs.IsInputKey = true;
 
-                CEnvir.Shift = e.Shift;
-                CEnvir.Alt = e.Alt;
-                CEnvir.Ctrl = e.Control;
+                PreviewKeyDown?.Invoke(this, previewArgs);
 
-                if (e.Alt && e.KeyCode == Keys.Enter)
+                if (e.KeyCode == Keys.Tab && !AcceptsTab && !previewArgs.IsInputKey && Owner?.Parent != null)
                 {
-                    RenderingPipelineManager.ToggleFullScreen();
+                    if (e.Shift)
+                        PreviousTextBox();
+                    else
+                        NextTextBox();
+
+                    e.Handled = true;
                     return;
                 }
 
+                KeyDown?.Invoke(this, e);
+                if (e.Handled)
+                    return;
+
+                bool handled = ProcessNavigationAndShortcut(e);
+                if (handled)
+                    e.Handled = true;
+
+                if (Owner == null) return;
+
                 switch (e.KeyCode)
                 {
                     case Keys.F1:
@@ -745,25 +1145,19 @@ namespace Client.Controls
                     case Keys.F12:
                     case Keys.Tab:
                     case Keys.Escape:
-
                         ActiveScene?.OnKeyDown(e);
-
-                        //Program.Target.CMain_KeyUp(Program.This, e); <-- Was KeyUp
                         break;
                 }
             }
-            protected override void OnKeyUp(KeyEventArgs e)
+
+            public void HandleKeyUp(KeyEventArgs e)
             {
-                base.OnKeyUp(e);
+                KeyUp?.Invoke(this, e);
 
                 if (Owner == null) return;
 
-                if (!string.IsNullOrEmpty(_SuggestionText))
+                if (!string.IsNullOrEmpty(_suggestionText))
                     Invalidate();
-
-                CEnvir.Shift = e.Shift;
-                CEnvir.Alt = e.Alt;
-                CEnvir.Ctrl = e.Control;
 
                 switch (e.KeyCode)
                 {
@@ -781,100 +1175,309 @@ namespace Client.Controls
                     case Keys.F12:
                     case Keys.Tab:
                     case Keys.Escape:
-
                         ActiveScene?.OnKeyUp(e);
-
-                        //Program.Target.CMain_KeyUp(Program.This, e);
                         break;
                 }
             }
-            protected override void OnPreviewKeyDown(PreviewKeyDownEventArgs e)
+
+            public void HandleKeyPress(KeyPressEventArgs e)
             {
-                base.OnPreviewKeyDown(e);
-
-                if (Owner?.Parent == null) return;
-
-                if (e.KeyCode != Keys.Tab || AcceptsTab) return;
-                if (e.IsInputKey) return;
-
-                e.IsInputKey = false;
-
-                if (e.Shift)
-                    PreviousTextBox();
-                else
-                    NextTextBox();
-            }
-            protected override void OnTextChanged(EventArgs e)
-            {
-                base.OnTextChanged(e);
-
-                if (Owner == null) return;
-
-                Owner.TextureValid = false;
-                Owner.InvalidateParentChildCache();
-            }
-
-            protected override void OnMouseUp(MouseEventArgs mevent)
-            {
-                base.OnMouseUp(mevent);
-
-                if (!string.IsNullOrEmpty(_SuggestionText))
-                    Invalidate();
-            }
-
-            protected override void WndProc(ref Message m)
-            {
-                base.WndProc(ref m);
-
-                const int WM_PAINT = 0x000F;
-                if (m.Msg != WM_PAINT || string.IsNullOrEmpty(_SuggestionText) ||
-                    SelectionLength != 0 || SelectionStart != TextLength) return;
-
-                const int EM_POSFROMCHAR = 0x00D6;
-                long position = SendMessage(Handle, EM_POSFROMCHAR, TextLength, 0).ToInt64();
-                int x = (short)(position & 0xFFFF);
-                int y = (short)((position >> 16) & 0xFFFF);
-
-                if ((x < 0 || y < 0) && TextLength > 0)
+                KeyPress?.Invoke(this, e);
+                if (e.Handled || _readOnly)
                 {
-                    position = SendMessage(Handle, EM_POSFROMCHAR, TextLength - 1, 0).ToInt64();
-                    x = (short)(position & 0xFFFF);
-                    y = (short)((position >> 16) & 0xFFFF);
-
-                    if (x >= 0 && y >= 0)
-                        x += TextRenderer.MeasureText(Text.Substring(TextLength - 1), Font, Size.Empty,
-                            TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix).Width;
+                    e.Handled = true;
+                    return;
                 }
 
-                if (x < 0 || y < 0) return;
-
-                using (Graphics graphics = CreateGraphics())
+                if (e.KeyChar == '\r' || e.KeyChar == '\n')
                 {
-                    TextRenderer.DrawText(graphics, _SuggestionText, Font, new Point(x + 1, y),
-                        Color.Gray, TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
-                }
-            }
-            protected override void OnSizeChanged(EventArgs e)
-            {
-                base.OnSizeChanged(e);
+                    if (_multiline && AcceptsReturn)
+                        ReplaceSelection("\r\n");
 
-                if (Owner == null) return;
-                Owner.TextureValid = false;
+                    e.Handled = true;
+                    return;
+                }
+
+                if (e.KeyChar == '\t')
+                {
+                    if (AcceptsTab)
+                        ReplaceSelection("\t");
+
+                    e.Handled = true;
+                    return;
+                }
+
+                if (e.KeyChar == '\b' || char.IsControl(e.KeyChar))
+                {
+                    e.Handled = true;
+                    return;
+                }
+
+                ReplaceSelection(e.KeyChar.ToString());
+                e.Handled = true;
+            }
+
+            private bool ProcessNavigationAndShortcut(KeyEventArgs e)
+            {
+                if (e.Control && !e.Alt)
+                {
+                    switch (e.KeyCode)
+                    {
+                        case Keys.A:
+                            SelectAll();
+                            return true;
+                        case Keys.C:
+                            if (!_useSystemPasswordChar && _passwordChar == '\0' && SelectionLength > 0)
+                                Clipboard.SetText(SelectedText);
+                            return true;
+                        case Keys.X:
+                            if (!_useSystemPasswordChar && _passwordChar == '\0' && !_readOnly && SelectionLength > 0)
+                            {
+                                Clipboard.SetText(SelectedText);
+                                ReplaceSelection(string.Empty);
+                            }
+                            return true;
+                        case Keys.V:
+                            if (!_readOnly)
+                            {
+                                string paste = Clipboard.GetText();
+                                if (!string.IsNullOrEmpty(paste))
+                                {
+                                    if (!_multiline)
+                                        paste = paste.Replace("\r", string.Empty).Replace("\n", string.Empty);
+
+                                    ReplaceSelection(paste);
+                                }
+                            }
+                            return true;
+                    }
+                }
+
+                switch (e.KeyCode)
+                {
+                    case Keys.Left:
+                        MoveCaret(e.Control ? FindWordBoundaryLeft(_caretIndex) : Math.Max(0, _caretIndex - 1), e.Shift);
+                        return true;
+                    case Keys.Right:
+                        MoveCaret(e.Control ? FindWordBoundaryRight(_caretIndex) : Math.Min(_text.Length, _caretIndex + 1), e.Shift);
+                        return true;
+                    case Keys.Home:
+                        MoveCaret(e.Control ? 0 : FindLineStart(_caretIndex), e.Shift);
+                        return true;
+                    case Keys.End:
+                        MoveCaret(e.Control ? _text.Length : FindLineEnd(_caretIndex), e.Shift);
+                        return true;
+                    case Keys.Up when _multiline:
+                        MoveCaretVertical(-1, e.Shift);
+                        return true;
+                    case Keys.Down when _multiline:
+                        MoveCaretVertical(1, e.Shift);
+                        return true;
+                    case Keys.Back:
+                        if (!_readOnly)
+                        {
+                            if (SelectionLength > 0)
+                                ReplaceSelection(string.Empty);
+                            else if (_caretIndex > 0)
+                            {
+                                int removeStart = _caretIndex > 1 && _text[_caretIndex - 1] == '\n' && _text[_caretIndex - 2] == '\r'
+                                    ? _caretIndex - 2
+                                    : _caretIndex - 1;
+                                string next = _text.Remove(removeStart, _caretIndex - removeStart);
+                                SetTextCore(next, removeStart, removeStart);
+                            }
+                        }
+                        return true;
+                    case Keys.Delete:
+                        if (!_readOnly)
+                        {
+                            if (SelectionLength > 0)
+                                ReplaceSelection(string.Empty);
+                            else if (_caretIndex < _text.Length)
+                            {
+                                int delLen = _caretIndex + 1 < _text.Length && _text[_caretIndex] == '\r' && _text[_caretIndex + 1] == '\n'
+                                    ? 2
+                                    : 1;
+                                string next = _text.Remove(_caretIndex, delLen);
+                                SetTextCore(next, _caretIndex, _caretIndex);
+                            }
+                        }
+                        return true;
+                    case Keys.Return:
+                        if (_multiline && AcceptsReturn && !_readOnly)
+                        {
+                            ReplaceSelection("\r\n");
+                            return true;
+                        }
+
+                        // Single-line Enter emits KeyPress('\r') for login/chat/search submit handlers.
+                        KeyPressEventArgs kp = new('\r');
+                        HandleKeyPress(kp);
+                        return kp.Handled;
+                    case Keys.Tab when AcceptsTab && !_readOnly:
+                        ReplaceSelection("\t");
+                        return true;
+                }
+
+                return false;
+            }
+
+            private void MoveCaret(int newIndex, bool extendSelection)
+            {
+                _caretIndex = Math.Clamp(newIndex, 0, _text.Length);
+                if (!extendSelection)
+                    _selectionAnchor = _caretIndex;
+
+                EnsureCaretVisible();
+                Owner?.ResetCaretBlink();
+                Invalidate();
+            }
+
+            private void MoveCaretVertical(int lineDelta, bool extendSelection)
+            {
+                int currentLine = GetLineFromCharIndex(_caretIndex);
+                string display = GetDisplayText();
+                Font effective = Font ?? Owner?.Font;
+                List<SkiaTextRenderer.WrappedLineInfo> lines = SkiaTextRenderer.LayoutLines(
+                    display,
+                    effective,
+                    Math.Max(1F, Width - 4F),
+                    TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix);
+
+                if (lines.Count == 0)
+                    return;
+
+                int targetLine = Math.Clamp(currentLine + lineDelta, 0, lines.Count - 1);
+                int col = Math.Max(0, _caretIndex - lines[currentLine].StartIndex);
+                int newCaret = Math.Min(lines[targetLine].StartIndex + col, lines[targetLine].StartIndex + lines[targetLine].Length);
+                MoveCaret(newCaret, extendSelection);
+            }
+
+            private int FindLineStart(int pos)
+            {
+                int prevNl = pos > 0 ? _text.LastIndexOf('\n', pos - 1) : -1;
+                return prevNl >= 0 ? prevNl + 1 : 0;
+            }
+
+            private int FindLineEnd(int pos)
+            {
+                int nextNl = _text.IndexOf('\n', pos);
+                if (nextNl < 0)
+                    return _text.Length;
+
+                return nextNl > 0 && _text[nextNl - 1] == '\r' ? nextNl - 1 : nextNl;
+            }
+
+            private int FindWordBoundaryLeft(int pos)
+            {
+                int i = Math.Max(0, pos - 1);
+                while (i > 0 && char.IsWhiteSpace(_text[i])) i--;
+                while (i > 0 && !char.IsWhiteSpace(_text[i - 1])) i--;
+                return i;
+            }
+
+            private int FindWordBoundaryRight(int pos)
+            {
+                int i = Math.Min(_text.Length, pos);
+                while (i < _text.Length && !char.IsWhiteSpace(_text[i])) i++;
+                while (i < _text.Length && char.IsWhiteSpace(_text[i])) i++;
+                return i;
+            }
+
+            private void ReplaceSelection(string insertion)
+            {
+                insertion ??= string.Empty;
+                int start = SelectionStart;
+                int len = SelectionLength;
+
+                if (_maxLength > 0)
+                {
+                    int available = Math.Max(0, _maxLength - (_text.Length - len));
+                    if (insertion.Length > available)
+                        insertion = insertion.Substring(0, available);
+                }
+
+                string next = _text.Remove(start, len).Insert(start, insertion);
+                int newCaret = start + insertion.Length;
+                SetTextCore(next, newCaret, newCaret);
+            }
+
+            private void SetTextCore(string newText, int newAnchor, int newCaret)
+            {
+                bool changed = _text != newText;
+                _text = newText;
+                _selectionAnchor = Math.Clamp(newAnchor, 0, _text.Length);
+                _caretIndex = Math.Clamp(newCaret, 0, _text.Length);
+                EnsureCaretVisible();
+
+                if (changed)
+                    TextChanged?.Invoke(this, EventArgs.Empty);
+
+                Owner?.ResetCaretBlink();
+                Invalidate();
+            }
+
+            private int GetTotalLineCount()
+            {
+                string display = GetDisplayText();
+                Font effective = Font ?? Owner?.Font;
+                float wrapWidth = _multiline ? Math.Max(1F, Width - 4F) : float.MaxValue;
+                return Math.Max(1, SkiaTextRenderer.LayoutLines(
+                    display,
+                    effective,
+                    wrapWidth,
+                    _multiline ? TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix : TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix).Count);
+            }
+
+            private void EnsureCaretVisible()
+            {
+                Font effective = Font ?? Owner?.Font;
+                if (_multiline)
+                {
+                    int line = GetLineFromCharIndex(_caretIndex);
+                    int visibleLines = Math.Max(1, Height / Math.Max(1, SkiaTextRenderer.GetLineHeight(effective)));
+                    if (line < _firstVisibleLine)
+                        _firstVisibleLine = line;
+                    else if (line >= _firstVisibleLine + visibleLines)
+                        _firstVisibleLine = line - visibleLines + 1;
+                    _horizontalScrollPx = 0;
+                    return;
+                }
+
+                _firstVisibleLine = 0;
+                int visibleWidth = Math.Max(10, Width - 6);
+                string display = GetDisplayText();
+                int prefixLen = Math.Clamp(_caretIndex, 0, display.Length);
+                int caretPx = (int)Math.Ceiling(SkiaTextRenderer.MeasureWidth(display.Substring(0, prefixLen), effective));
+                if (caretPx < _horizontalScrollPx)
+                    _horizontalScrollPx = Math.Max(0, caretPx - 8);
+                else if (caretPx > _horizontalScrollPx + visibleWidth)
+                    _horizontalScrollPx = Math.Max(0, caretPx - visibleWidth);
             }
 
             #endregion
 
             #region IDisposable
 
-            protected override void Dispose(bool disposing)
+            public void Dispose()
             {
-                base.Dispose(disposing);
-
-                if (disposing)
-                {
-                    _SuggestionText = null;
-                    Owner = null;
-                }
+                if (IsDisposed) return;
+                IsDisposed = true;
+                _suggestionText = null;
+                Owner = null;
+                TextChanged = null;
+                KeyDown = null;
+                KeyUp = null;
+                KeyPress = null;
+                PreviewKeyDown = null;
+                MouseDown = null;
+                MouseMove = null;
+                MouseUp = null;
+                MouseClick = null;
+                MouseWheel = null;
+                GotFocus = null;
+                LostFocus = null;
+                SizeChanged = null;
             }
 
             #endregion

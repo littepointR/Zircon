@@ -1,6 +1,6 @@
 # Project map
 
-Authority: `Zircon Server.sln`, each named project's `.csproj`, and its `Program.cs` where executable. Main projects target .NET 11 (C# 15); Windows applications/rendering/plugin contracts use `net11.0-windows8.0`, while LibraryCore, ServerLibrary and ServerCore use `net11.0`.
+Authority: `Zircon Server.sln`, each named project's `.csproj`, and its `Program.cs` where executable. All projects target `.NET 11` (C# 15): core runtime libraries, servers, web admin, `RenderingCore`, `Client`, and check tools target pure cross-platform `net11.0`, while legacy desktop tools (`LibraryEditor`, `ImageManager`, `Launcher`, `Patcher`, `PatchManager`, `PluginCore`, `PluginStandalone`) use `net11.0-windows8.0` native WinForms.
 
 ## Direct project dependencies
 
@@ -13,7 +13,7 @@ ServerCore ------> LibraryCore, ServerLibrary
 ServerLibrary ---> LibraryCore, Zircon.Persistence.Postgres
 Zircon.Persistence.Postgres -> LibraryCore
 MirDbToPostgres -> LibraryCore, ServerLibrary, Zircon.Persistence.Postgres
-Zircon.UnitTests -> LibraryCore, ServerLibrary, Zircon.Persistence.Postgres, ServerAdmin
+Zircon.UnitTests -> Client, LibraryCore, RenderingCore, ServerLibrary, Zircon.Persistence.Postgres, ServerAdmin
 PluginCore ------> LibraryCore
 PluginStandalone -> PluginCore
 LibraryEditor ---> RenderingCore
@@ -35,8 +35,8 @@ Launcher compiles linked `LibraryCore/ConfigReader.cs` and `LibraryCore/Time.cs`
 | ServerAdmin / Web (`.NET 11` Blazor) | `Program.cs`, `AdminDatabaseService`, `MapGridService`, `ServerConfigService`, Blazor UI (`/system`, `/localization`, `/users`, `/maps`, `/config`, `/diagnostics`), REST + `/hubs/admin` SignalR | Operator web console ([ADMIN_WEB.md](ADMIN_WEB.md)) |
 | Zircon.Persistence.Postgres / library | `PostgresSessionBackend`, `PostgresSchemaManager`, `PostgresTypeMapper`, `PostgresNaming` (`Npgsql 11.0.0` schema/write-behind provider) | ServerLibrary, ServerAdmin, MirDbToPostgres, Zircon.UnitTests |
 | ServerCore / Exe | `Program.Main` + `ZirconServerHostedService` + `RuntimeObservabilityHttpService` (`AddZirconWorldHost` + `OpenTelemetry.Extensions.Hosting`, `/healthz`, `/telemetry.json`, `/metrics`) | Console host |
-| Client / WinExe (`Zircon`) | `Program.Main → TargetForm`, graphics initialization/message loop; `Envir`, `Models`, `Scenes`, `Controls`, `UserModels` | Player application |
-| RenderingCore / library | `Rendering/IRenderingPipeline.cs`, `RenderingPipelineManager.cs`, backend directories; `Library/MirLibrary.cs`, `LibraryFormat` | Client, LibraryEditor, RenderingCacheChecks |
+| Client / App (`Zircon`, `net11.0`) | `Program.Main → TargetForm` (`SilkWindowHost`), graphics initialization/message loop, `SkiaTextRenderer`, managed `MirTextBox`; `Envir`, `Models`, `Scenes`, `Controls`, `UserModels` | Player application |
+| RenderingCore / library (`net11.0`) | `Platform/*` (`IRenderSurfaceHost`, `SilkWindowHost`, `UiPrimitives`, `PlatformDpi`), `Rendering/*` (`IRenderingPipeline`, `RenderingPipelineManager`, `SkiaTextRenderer`, `SilkD3D11`, `SilkVulkan`), `Library/MirLibrary.cs`, `LibraryFormat` | Client, LibraryEditor, RenderingCacheChecks, Zircon.UnitTests |
 | LibraryEditor / WinExe | `Program.Main → LMain`; `Mir3Library.cs`, legacy readers, conversion/save option dialogs | Asset editor |
 | ImageManager / WinExe | `Program.Main → IMain`; batch WTL conversion and image-folder packing | Independent conversion application |
 | PluginCore / library | `PluginLoader`, `IPluginStart`, `AbstractStart`, `AbstractPlugin`, `Types`, `Events`, `GridActions`, `Helpers/RibbonHelper` (WinForms `ToolStripMenuItem` helpers) | PluginStandalone |
@@ -50,11 +50,11 @@ Launcher compiles linked `LibraryCore/ConfigReader.cs` and `LibraryCore/Time.cs`
 ## Supporting folders and checks
 
 * `Components`: ManagedSquish and native Squish binaries; no project file. Inspect actual assembly references before changing an asset codec dependency.
-* `Tools/RenderingCacheChecks/RenderingCacheChecks.csproj`: standalone graphics/cache check executable, outside the main solution's project list.
-* `Tools/LabelRenderingChecks/LabelRenderingChecks.csproj`: Windows executable referencing Client; `Program.Main` initializes client controls and a rendering session for label checks. It is outside the main solution.
+* `Tools/RenderingCacheChecks/RenderingCacheChecks.csproj`: standalone `net11.0` graphics/cache check executable (`SilkWindowHost`), outside the main solution's project list.
+* `Tools/LabelRenderingChecks/LabelRenderingChecks.csproj`: standalone `net11.0` executable referencing Client; `Program.Main` initializes `TargetForm` (`SilkWindowHost`) and a rendering session for Skia label checks. It is outside the main solution.
 * `Tests/GroundLootChecks/GroundLootChecks.csproj`: standalone linked-source checks for ground loot/render helpers; its README describes execution/scope.
 * `Tests/ItemPacketChecks/ItemPacketChecks.csproj`: standalone item transaction checks using ServerLibrary and disposable MirDB data; its README describes execution/scope.
-* `Tests/Zircon.UnitTests/Zircon.UnitTests.csproj`: xUnit suite covering all 389 explicit `PacketOpcode` mappings, `MemoryPack` round-trips, `System.IO.Pipelines` framing/security/TLS 1.3 loopback transport, `SConnection` strong-typed dispatch completeness, PostgreSQL 115-table schema/write-behind persistence, `SystemSnapshotCodec` SHA-256 verification, `ServerAdmin` services, zero-DevExpress/`BinaryFormatter` removal checks, multi-world `ServerWorldHost` DI isolation, `MapSpatialIndex` AOI equivalence/speedup, 16-map / 1,024-player shard concurrency stress, `EconomyService` atomic swap conservation, and `OpenTelemetry` metrics/traces.
+* `Tests/Zircon.UnitTests/Zircon.UnitTests.csproj`: xUnit suite covering all 389 explicit `PacketOpcode` mappings, `MemoryPack` round-trips, `System.IO.Pipelines` framing/security/TLS 1.3 loopback transport, `SConnection` strong-typed dispatch completeness, PostgreSQL 115-table schema/write-behind persistence, `SystemSnapshotCodec` SHA-256 verification, `ServerAdmin` services, zero-DevExpress/`BinaryFormatter`/WinForms/GDI+ removal checks, multi-world `ServerWorldHost` DI isolation, `MapSpatialIndex` AOI equivalence/speedup, 16-map / 1,024-player shard concurrency stress, `EconomyService` atomic swap conservation, `OpenTelemetry` metrics/traces, `SkiaTextRenderer` Chinese/outline/gradient rasterization, and pure managed `MirTextBox` editing.
 * `Tools/MirDbToPostgres/MirDbToPostgres.csproj`: CLI tool migrating legacy `System.db` and `Users.db` into PostgreSQL with 100% field-level parity verification and `System.snapshot` export. See [DATABASE.md](DATABASE.md).
 * `Tools/convert_audio_to_ogg.cmd`: audio conversion utility.
 * `SharedRendering` is not a project in the current solution/reference graph. Start graphics work in RenderingCore; do not select a similarly named output directory as authority.

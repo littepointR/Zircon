@@ -3,19 +3,23 @@ using Client.Envir;
 using Client.Models;
 using Client.Scenes;
 using Library;
+using Shared.Rendering;
+using Silk.NET.Core.Contexts;
 using System;
+using System.Collections.Generic;
+using System.ComponentModel;
 using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
-using System.Runtime.InteropServices;
-using System.Windows.Forms;
-using Font = System.Drawing.Font;
 
 namespace Client
 {
-    public sealed class TargetForm : Form
+    public sealed class TargetForm : IRenderSurfaceHost
     {
+        private readonly SilkWindowHost _host = new();
+
         public bool Resizing { get; private set; }
+
+        public DXTextBox.MirTextBox ActiveControl { get; set; }
 
         public float WindowScale
         {
@@ -26,7 +30,7 @@ namespace Client
 
                 return Config.WindowScalePercent is >= 100 and <= 300
                     ? Config.WindowScalePercent / 100F
-                    : Math.Max(1F, DeviceDpi / 96F);
+                    : Math.Max(1F, _host.ContentScale);
             }
         }
 
@@ -36,31 +40,215 @@ namespace Client
 
         public float TextRasterScale => WindowScale * UIScale;
 
-        public TargetForm()
+        public string Text
         {
-            Text = Globals.ClientName;
-            AutoScaleMode = AutoScaleMode.None;
-            BackColor = Color.Black;
-
-            AutoScaleDimensions = new SizeF(96F, 96F);
-
-            ClientSize = new Size(1024, 768);
-
-            string iconPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Zircon.ico");
-            Icon = File.Exists(iconPath)
-                ? new Icon(iconPath)
-                : Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-
-            FormBorderStyle = (Config.FullScreen || Config.Borderless) ? FormBorderStyle.None : FormBorderStyle.FixedSingle;
-
-            MaximizeBox = false;
+            get => _host.Title;
+            set => _host.Title = value;
         }
 
-        internal void RecreateRenderTarget()
+        public string Title
         {
-            // A Vulkan FIFO presentation surface can outlive its swapchain on the
-            // HWND. DirectX's blt swapchain needs a fresh HWND to become visible.
-            RecreateHandle();
+            get => _host.Title;
+            set => _host.Title = value;
+        }
+
+        public Size ClientSize
+        {
+            get => _host.ClientSize;
+            set => _host.ClientSize = value;
+        }
+
+        public Rectangle DisplayRectangle => new(Point.Empty, ClientSize);
+
+        public Size FramebufferSize => _host.FramebufferSize;
+
+        public Point Position
+        {
+            get => _host.Position;
+            set => _host.Position = value;
+        }
+
+        public Rectangle Bounds
+        {
+            get => _host.Bounds;
+            set => _host.Bounds = value;
+        }
+
+        public bool ShowInTaskbar
+        {
+            get => _host.ShowInTaskbar;
+            set => _host.ShowInTaskbar = value;
+        }
+
+        public bool IsVisible
+        {
+            get => _host.IsVisible;
+            set => _host.IsVisible = value;
+        }
+
+        public bool IsBorderless
+        {
+            get => _host.IsBorderless;
+            set => _host.IsBorderless = value;
+        }
+
+        public bool IsFullScreen
+        {
+            get => _host.IsFullScreen;
+            set => _host.IsFullScreen = value;
+        }
+
+        public bool TopMost
+        {
+            get => _host.TopMost;
+            set => _host.TopMost = value;
+        }
+
+        public bool IsFocused => _host.IsFocused;
+        public bool IsDisposed => _host.IsDisposed;
+        public float ContentScale => _host.ContentScale;
+        public IntPtr NativeWin32Handle => _host.NativeWin32Handle;
+        public IVkSurface VkSurface => _host.VkSurface;
+
+        public MirCursor Cursor
+        {
+            get => _host.Cursor;
+            set => _host.Cursor = value;
+        }
+
+        public event EventHandler Activated
+        {
+            add => _host.Activated += value;
+            remove => _host.Activated -= value;
+        }
+
+        public event EventHandler Deactivated
+        {
+            add => _host.Deactivated += value;
+            remove => _host.Deactivated -= value;
+        }
+
+        public event EventHandler<CancelEventArgs> Closing
+        {
+            add => _host.Closing += value;
+            remove => _host.Closing -= value;
+        }
+
+        public event EventHandler<Size> Resized
+        {
+            add => _host.Resized += value;
+            remove => _host.Resized -= value;
+        }
+
+        public event EventHandler<float> DpiChanged
+        {
+            add => _host.DpiChanged += value;
+            remove => _host.DpiChanged -= value;
+        }
+
+        public event EventHandler<MouseEventArgs> MouseMove
+        {
+            add => _host.MouseMove += value;
+            remove => _host.MouseMove -= value;
+        }
+
+        public event EventHandler<MouseEventArgs> MouseDown
+        {
+            add => _host.MouseDown += value;
+            remove => _host.MouseDown -= value;
+        }
+
+        public event EventHandler<MouseEventArgs> MouseUp
+        {
+            add => _host.MouseUp += value;
+            remove => _host.MouseUp -= value;
+        }
+
+        public event EventHandler<MouseEventArgs> MouseClick
+        {
+            add => _host.MouseClick += value;
+            remove => _host.MouseClick -= value;
+        }
+
+        public event EventHandler<MouseEventArgs> MouseDoubleClick
+        {
+            add => _host.MouseDoubleClick += value;
+            remove => _host.MouseDoubleClick -= value;
+        }
+
+        public event EventHandler<MouseEventArgs> MouseWheel
+        {
+            add => _host.MouseWheel += value;
+            remove => _host.MouseWheel -= value;
+        }
+
+        public event EventHandler<KeyEventArgs> KeyDown
+        {
+            add => _host.KeyDown += value;
+            remove => _host.KeyDown -= value;
+        }
+
+        public event EventHandler<KeyEventArgs> KeyUp
+        {
+            add => _host.KeyUp += value;
+            remove => _host.KeyUp -= value;
+        }
+
+        public event EventHandler<KeyPressEventArgs> KeyPress
+        {
+            add => _host.KeyPress += value;
+            remove => _host.KeyPress -= value;
+        }
+
+        public TargetForm()
+        {
+            _host.Title = Globals.ClientName;
+            _host.ClientSize = new Size(1024, 768);
+            _host.IsBorderless = Config.Borderless;
+            _host.IsFullScreen = Config.FullScreen;
+
+            string iconPath = Path.Combine(AppContext.BaseDirectory, "Zircon.ico");
+            if (File.Exists(iconPath))
+                _host.SetWindowIcon(iconPath);
+
+            _host.Activated += OnHostActivated;
+            _host.Deactivated += OnHostDeactivated;
+            _host.Closing += OnHostClosing;
+            _host.DpiChanged += OnHostDpiChanged;
+            _host.MouseMove += OnHostMouseMove;
+            _host.MouseDown += OnHostMouseDown;
+            _host.MouseUp += OnHostMouseUp;
+            _host.MouseClick += OnHostMouseClick;
+            _host.MouseWheel += OnHostMouseWheel;
+            _host.KeyDown += OnHostKeyDown;
+            _host.KeyUp += OnHostKeyUp;
+            _host.KeyPress += OnHostKeyPress;
+        }
+
+        public void EnsureCreated() => _host.EnsureCreated();
+        public void Show() => _host.Show();
+        public void Close() => _host.Close();
+        public void PumpEvents() => _host.PumpEvents();
+        public void RunLoop(Action onShown, Action onTick) => _host.RunLoop(onShown, onTick);
+        public void SetWindowIcon(string filePath) => _host.SetWindowIcon(filePath);
+        public void SetCursorClipped(bool clipped) => _host.SetCursorClipped(clipped);
+        public string GetClipboardText() => _host.GetClipboardText();
+        public void SetClipboardText(string text) => _host.SetClipboardText(text);
+        public IReadOnlyList<DisplayMonitorInfo> GetMonitors() => _host.GetMonitors();
+        public void RecreateNativeWindow() => _host.RecreateNativeWindow();
+
+        internal void RecreateRenderTarget() => _host.RecreateNativeWindow();
+
+        public void SuspendLayout()
+        {
+        }
+
+        public void ResumeLayout()
+        {
+        }
+
+        public void Invalidate()
+        {
         }
 
         public void SetLogicalClientSize(Size size)
@@ -87,64 +275,38 @@ namespace Client
             Invalidate();
         }
 
-        protected override void OnDpiChanged(DpiChangedEventArgs e)
-        {
-            base.OnDpiChanged(e);
-
-            if (!Config.FullScreen && !Config.Borderless)
-                SetLogicalClientSize(DXControl.ActiveScene?.Size ?? Config.GameSize);
-
-            Program.InvalidateUiRenderCaches();
-        }
-
-        public static float GetMonitorScale(Screen screen)
+        public static float GetMonitorScale(DisplayMonitorInfo monitor)
         {
             if (Config.FullScreen || Config.Borderless)
                 return 1F;
 
             if (Config.WindowScalePercent is >= 100 and <= 300)
                 return Config.WindowScalePercent / 100F;
-            if (screen == null)
+
+            if (monitor == null)
                 return 1F;
 
             TargetForm target = CEnvir.Target;
-            if (target?.IsHandleCreated == true &&
-                string.Equals(Screen.FromControl(target).DeviceName, screen.DeviceName, StringComparison.OrdinalIgnoreCase))
+            if (target != null && monitor.Bounds.Contains(target.Position.X + target.ClientSize.Width / 2, target.Position.Y + target.ClientSize.Height / 2))
             {
-                try
-                {
-                    uint windowDpi = GetDpiForWindow(target.Handle);
-                    if (windowDpi > 0)
-                        return windowDpi / 96F;
-                }
-                catch (EntryPointNotFoundException)
-                {
-                }
+                if (target.ContentScale > 0F)
+                    return target.ContentScale;
             }
 
-            try
-            {
-                Point centre = new Point(screen.Bounds.Left + screen.Bounds.Width / 2, screen.Bounds.Top + screen.Bounds.Height / 2);
-                IntPtr monitor = MonitorFromPoint(centre, 2);
+            return PlatformDpi.GetMonitorScale(monitor);
+        }
 
-                if (monitor != IntPtr.Zero && GetDpiForMonitor(monitor, 0, out uint dpiX, out _) == 0 && dpiX > 0)
-                    return dpiX / 96F;
-            }
-            catch (EntryPointNotFoundException)
-            {
-            }
-            catch (DllNotFoundException)
-            {
-            }
-
-            return 1F;
+        public void Center()
+        {
+            RenderingPipelineManager.CenterOnSelectedMonitor();
         }
 
         private MouseEventArgs ToLogicalMouseEventArgs(MouseEventArgs e)
         {
             Size logicalSize = DXControl.ActiveScene?.Size ?? Config.GameSize;
-            float scaleX = ClientSize.Width > 0 ? logicalSize.Width / (float)ClientSize.Width : 1F / WindowScale;
-            float scaleY = ClientSize.Height > 0 ? logicalSize.Height / (float)ClientSize.Height : 1F / WindowScale;
+            Size clientSize = ClientSize;
+            float scaleX = clientSize.Width > 0 ? logicalSize.Width / (float)clientSize.Width : 1F / WindowScale;
+            float scaleY = clientSize.Height > 0 ? logicalSize.Height / (float)clientSize.Height : 1F / WindowScale;
 
             return new MouseEventArgs(
                 e.Button,
@@ -154,30 +316,21 @@ namespace Client
                 e.Delta);
         }
 
-        protected override bool IsInputKey(Keys keyData)
+        private void OnHostDpiChanged(object sender, float scale)
         {
-            if ((keyData & Keys.F10) == Keys.F10)
-            {
-                return true;
-            }
+            if (!Config.FullScreen && !Config.Borderless)
+                SetLogicalClientSize(DXControl.ActiveScene?.Size ?? Config.GameSize);
 
-            if ((keyData & Keys.Alt) == Keys.Alt)
-            {
-                return true;
-            }
-
-            return base.IsInputKey(keyData);
+            Program.InvalidateUiRenderCaches();
         }
 
-        protected override void OnActivated(EventArgs e)
+        private void OnHostActivated(object sender, EventArgs e)
         {
-            base.OnActivated(e);
             DXSoundManager.SetWindowFocused(true);
         }
 
-        protected override void OnDeactivate(EventArgs e)
+        private void OnHostDeactivated(object sender, EventArgs e)
         {
-            base.OnDeactivate(e);
             DXSoundManager.SetWindowFocused(false);
 
             if (GameScene.Game != null)
@@ -188,12 +341,9 @@ namespace Client
             CEnvir.Ctrl = false;
         }
 
-        protected override void OnMouseMove(MouseEventArgs e)
+        private void OnHostMouseMove(object sender, MouseEventArgs e)
         {
-            if (Config.ClipMouse && Focused)
-                Cursor.Clip = RectangleToScreen(ClientRectangle);
-            else
-                Cursor.Clip = Rectangle.Empty;
+            _host.SetCursorClipped(Config.ClipMouse && _host.IsFocused);
 
             e = ToLogicalMouseEventArgs(e);
             if (DXControl.ActiveScene is GameScene game)
@@ -210,9 +360,10 @@ namespace Client
             }
         }
 
-        protected override void OnMouseDown(MouseEventArgs e)
+        private void OnHostMouseDown(object sender, MouseEventArgs e)
         {
-            if (GameScene.Game != null && e.Button == MouseButtons.Right && (GameScene.Game.SelectedCell != null || GameScene.Game.CurrencyPickedUp != null))
+            if (GameScene.Game != null && e.Button == MouseButtons.Right &&
+                (GameScene.Game.SelectedCell != null || GameScene.Game.CurrencyPickedUp != null))
             {
                 GameScene.Game.SelectedCell = null;
                 GameScene.Game.CurrencyPickedUp = null;
@@ -232,9 +383,8 @@ namespace Client
             }
         }
 
-        protected override void OnMouseUp(MouseEventArgs e)
+        private void OnHostMouseUp(object sender, MouseEventArgs e)
         {
-
             if (GameScene.Game != null)
                 GameScene.Game.MapControl.MapButtons &= ~e.Button;
 
@@ -251,7 +401,7 @@ namespace Client
             }
         }
 
-        protected override void OnMouseClick(MouseEventArgs e)
+        private void OnHostMouseClick(object sender, MouseEventArgs e)
         {
             try
             {
@@ -266,22 +416,7 @@ namespace Client
             }
         }
 
-        protected override void OnMouseDoubleClick(MouseEventArgs e)
-        {
-            try
-            {
-                e = ToLogicalMouseEventArgs(e);
-                if (DXControl.ActiveScene is GameScene game)
-                    e = game.ToUIMouseEventArgs(e);
-                DXControl.ActiveScene?.OnMouseClick(e);
-            }
-            catch (Exception ex)
-            {
-                CEnvir.SaveException(ex);
-            }
-        }
-
-        protected override void OnMouseWheel(MouseEventArgs e)
+        private void OnHostMouseWheel(object sender, MouseEventArgs e)
         {
             try
             {
@@ -296,10 +431,8 @@ namespace Client
             }
         }
 
-        protected override void OnKeyDown(KeyEventArgs e)
+        private void OnHostKeyDown(object sender, KeyEventArgs e)
         {
-            base.OnKeyDown(e);
-
             CEnvir.Shift = e.Shift;
             CEnvir.Alt = e.Alt;
             CEnvir.Ctrl = e.Control;
@@ -312,6 +445,14 @@ namespace Client
                     return;
                 }
 
+                DXTextBox activeTextBox = DXTextBox.ActiveTextBox;
+                if (activeTextBox != null && activeTextBox.CanFocus() && activeTextBox.TextBox != null)
+                {
+                    activeTextBox.TextBox.HandleKeyDown(e);
+                    if (e.Handled)
+                        return;
+                }
+
                 DXControl.ActiveScene?.OnKeyDown(e);
                 e.Handled = true;
             }
@@ -321,7 +462,7 @@ namespace Client
             }
         }
 
-        protected override void OnKeyUp(KeyEventArgs e)
+        private void OnHostKeyUp(object sender, KeyEventArgs e)
         {
             CEnvir.Shift = e.Shift;
             CEnvir.Alt = e.Alt;
@@ -332,6 +473,14 @@ namespace Client
 
             try
             {
+                DXTextBox activeTextBox = DXTextBox.ActiveTextBox;
+                if (activeTextBox != null && activeTextBox.CanFocus() && activeTextBox.TextBox != null)
+                {
+                    activeTextBox.TextBox.HandleKeyUp(e);
+                    if (e.Handled)
+                        return;
+                }
+
                 DXControl.ActiveScene?.OnKeyUp(e);
                 e.Handled = true;
             }
@@ -341,10 +490,18 @@ namespace Client
             }
         }
 
-        protected override void OnKeyPress(KeyPressEventArgs e)
+        private void OnHostKeyPress(object sender, KeyPressEventArgs e)
         {
             try
             {
+                DXTextBox activeTextBox = DXTextBox.ActiveTextBox;
+                if (activeTextBox != null && activeTextBox.CanFocus() && activeTextBox.TextBox != null)
+                {
+                    activeTextBox.TextBox.HandleKeyPress(e);
+                    if (e.Handled)
+                        return;
+                }
+
                 DXControl.ActiveScene?.OnKeyPress(e);
                 e.Handled = true;
             }
@@ -354,7 +511,7 @@ namespace Client
             }
         }
 
-        protected override void OnFormClosing(FormClosingEventArgs e)
+        private void OnHostClosing(object sender, CancelEventArgs e)
         {
             try
             {
@@ -364,106 +521,37 @@ namespace Client
                     e.Cancel = true;
                 }
             }
-            catch { }
-        }
-
-        public void Center()
-        {
-            CenterToScreen();
+            catch
+            {
+            }
         }
 
         public static void CreateScreenShot()
         {
-            Bitmap image = CEnvir.Target.GetImage();
+            string text = $"Date: {CEnvir.Now.ToShortDateString()}{Environment.NewLine}";
+            text += $"Time: {CEnvir.Now.TimeOfDay:hh\\:mm\\:ss}{Environment.NewLine}";
+            if (GameScene.Game != null)
+                text += $"Player: {MapObject.User.Name}{Environment.NewLine}";
 
-            using (Graphics graphics = Graphics.FromImage(image))
-            {
-                string text = $"Date: {CEnvir.Now.ToShortDateString()}{Environment.NewLine}";
-                text += $"Time: {CEnvir.Now.TimeOfDay:hh\\:mm\\:ss}{Environment.NewLine}";
-                if (GameScene.Game != null)
-                    text += $"Player: {MapObject.User.Name}{Environment.NewLine}";
-
-                using (Font font = new Font(Config.FontName, CEnvir.FontSize(8F) * CEnvir.Target.TextRasterScale))
-                {
-                    graphics.DrawString(text, font, Brushes.Black, 3, 33);
-                    graphics.DrawString(text, font, Brushes.Black, 4, 32);
-                    graphics.DrawString(text, font, Brushes.Black, 5, 33);
-                    graphics.DrawString(text, font, Brushes.Black, 4, 34);
-                    graphics.DrawString(text, font, Brushes.White, 4, 33);
-                }
-            }
-
-            string path = Path.Combine(Application.StartupPath, @"Screenshots\");
-            if (!Directory.Exists(path))
-                Directory.CreateDirectory(path);
+            string path = Path.Combine(AppContext.BaseDirectory, "Screenshots");
+            Directory.CreateDirectory(path);
 
             int count = Directory.GetFiles(path, "*.png").Length;
             string fileName = $"Image {count}.png";
 
-            image.Save(Path.Combine(path, fileName), ImageFormat.Png);
-            image.Dispose();
+            if (!RenderingPipelineManager.TryCaptureBackBuffer(out byte[] pixels, out Size size))
+                size = CEnvir.Target?.ClientSize ?? Config.GameSize;
+
+            using Font font = new(Config.FontName, CEnvir.FontSize(8F) * (CEnvir.Target?.TextRasterScale ?? 1F));
+            SkiaTextRenderer.SaveScreenshotPng(pixels, size, text, font, Path.Combine(path, fileName));
 
             if (GameScene.Game != null)
                 GameScene.Game.ReceiveChat(string.Format(CEnvir.Language.ScreenshotSaved, fileName), MessageType.System);
         }
 
-        #region ScreenCapture
-
-        [DllImport("user32.dll")]
-        static extern IntPtr GetWindowDC(IntPtr handle);
-        [DllImport("user32.dll")]
-        static extern IntPtr MonitorFromPoint(Point point, uint flags);
-        [DllImport("shcore.dll")]
-        static extern int GetDpiForMonitor(IntPtr monitor, int dpiType, out uint dpiX, out uint dpiY);
-        [DllImport("user32.dll")]
-        static extern uint GetDpiForWindow(IntPtr window);
-        [DllImport("gdi32.dll")]
-        public static extern IntPtr CreateCompatibleDC(IntPtr handle);
-        [DllImport("gdi32.dll")]
-        public static extern IntPtr CreateCompatibleBitmap(IntPtr handle, int width, int height);
-        [DllImport("gdi32.dll")]
-        public static extern IntPtr SelectObject(IntPtr handle, IntPtr handle2);
-        [DllImport("gdi32.dll")]
-        public static extern bool BitBlt(IntPtr handle, int destX, int desty, int width, int height,
-                                         IntPtr handle2, int sourX, int sourY, int flag);
-        [DllImport("gdi32.dll")]
-        public static extern int DeleteDC(IntPtr handle);
-        [DllImport("user32.dll")]
-        public static extern int ReleaseDC(IntPtr handle, IntPtr handle2);
-        [DllImport("gdi32.dll")]
-        public static extern int DeleteObject(IntPtr handle);
-
-        public Bitmap GetImage()
+        public void Dispose()
         {
-            Point location = PointToClient(Location);
-
-            location = new Point(-location.X, -location.Y);
-
-            Rectangle r = new Rectangle(location, ClientSize);
-
-
-            IntPtr sourceDc = GetWindowDC(Handle);
-            IntPtr destDc = CreateCompatibleDC(sourceDc);
-
-            IntPtr hBmp = CreateCompatibleBitmap(sourceDc, r.Width, r.Height);
-            if (hBmp != IntPtr.Zero)
-            {
-                IntPtr hOldBmp = SelectObject(destDc, hBmp);
-                BitBlt(destDc, 0, 0, r.Width, r.Height, sourceDc, r.X, r.Y, 0xCC0020); //0, 0, 13369376);
-                SelectObject(destDc, hOldBmp);
-                DeleteDC(destDc);
-                ReleaseDC(Handle, sourceDc);
-
-                Bitmap bmp = Image.FromHbitmap(hBmp);
-
-                DeleteObject(hBmp);
-
-                return bmp;
-            }
-
-            return null;
+            _host.Dispose();
         }
-
-        #endregion
     }
 }

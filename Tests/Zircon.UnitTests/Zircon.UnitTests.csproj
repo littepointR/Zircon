@@ -12,7 +12,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\Client\Client.csproj" />
     <ProjectReference Include="..\..\LibraryCore\LibraryCore.csproj" />
+    <ProjectReference Include="..\..\RenderingCore\RenderingCore.csproj" />
     <ProjectReference Include="..\..\ServerLibrary\ServerLibrary.csproj" />
     <ProjectReference Include="..\..\Zircon.Persistence.Postgres\Zircon.Persistence.Postgres.csproj" />
     <ProjectReference Include="..\..\ServerAdmin\ServerAdmin.csproj" />

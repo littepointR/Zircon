@@ -1,6 +1,5 @@
-﻿using MirDB;
+using MirDB;
 using System.ComponentModel;
-using System.Windows.Forms;
 
 namespace Client.UserModels
 {

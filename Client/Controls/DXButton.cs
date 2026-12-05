@@ -1,8 +1,7 @@
-﻿using Client.Envir;
+using Client.Envir;
 using Library;
 using System;
 using System.Drawing;
-using System.Windows.Forms;
 
 namespace Client.Controls
 {

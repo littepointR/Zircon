@@ -1,6 +1,5 @@
 using System;
 using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Runtime.InteropServices;
 
@@ -16,24 +15,9 @@ namespace Shared.Rendering
         {
             if (File.Exists(PalettePath))
             {
-                using Bitmap palette = new Bitmap(PalettePath);
-
-                if (palette.Width == PaletteWidth && palette.Height == PaletteHeight)
-                {
-                    Rectangle bounds = new Rectangle(Point.Empty, palette.Size);
-                    BitmapData bitmapData = palette.LockBits(bounds, ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
-
-                    try
-                    {
-                        byte[] data = new byte[palette.Width * palette.Height * 4];
-                        CopyPaletteData(bitmapData.Scan0, bitmapData.Stride, data, palette.Width, palette.Height);
-                        return data;
-                    }
-                    finally
-                    {
-                        palette.UnlockBits(bitmapData);
-                    }
-                }
+                byte[] data = SkiaTextRenderer.DecodeBgra32FromFile(PalettePath, out Size size);
+                if (size.Width == PaletteWidth && size.Height == PaletteHeight && data.Length == PaletteWidth * PaletteHeight * 4)
+                    return data;
             }
 
             return CreatePaletteData();

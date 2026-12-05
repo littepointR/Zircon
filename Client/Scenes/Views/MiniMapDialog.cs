@@ -222,7 +222,7 @@ namespace Client.Scenes.Views
             BigMapButton.Location = new Point(Size.Width - BigMapButton.Size.Width - rightPadding, TransparencyButton.Location.Y + TransparencyButton.Size.Height + spacing);
         }
 
-        private void Image_Moving(object sender, System.Windows.Forms.MouseEventArgs e)
+        private void Image_Moving(object sender, MouseEventArgs e)
         {
             ClipMap();
         }

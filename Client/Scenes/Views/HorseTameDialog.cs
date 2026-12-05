@@ -4,7 +4,6 @@ using Client.Models;
 using Library;
 using System;
 using System.Drawing;
-using System.Windows.Forms;
 using C = Library.Network.ClientPackets;
 
 namespace Client.Scenes.Views
@@ -31,7 +30,8 @@ namespace Client.Scenes.Views
         private bool _completed;
         private Size _progressSize;
         private int _healthBarWidth;
-        private Timer _promptTimer, _resultTimer;
+        private DateTime? _promptDueUtc;
+        private DateTime? _resultDueUtc;
         private bool _initialized;
 
         public DXAnimatedControl LassoAnimation;
@@ -47,15 +47,6 @@ namespace Client.Scenes.Views
             Movable = false;
             PassThrough = true;
             Sort = true;
-
-            _promptTimer = new Timer();
-            _promptTimer.Tick += PromptTimer_Tick;
-
-            _resultTimer = new Timer
-            {
-                Interval = ResultDuration,
-            };
-            _resultTimer.Tick += ResultTimer_Tick;
 
             Visible = false;
 
@@ -139,8 +130,28 @@ namespace Client.Scenes.Views
             }
             else
             {
-                _promptTimer?.Stop();
-                _resultTimer?.Stop();
+                _promptDueUtc = null;
+                _resultDueUtc = null;
+            }
+        }
+
+        public override void Process()
+        {
+            base.Process();
+
+            if (!Visible || _completed)
+                return;
+
+            DateTime now = DateTime.UtcNow;
+            if (_promptDueUtc.HasValue && now >= _promptDueUtc.Value)
+            {
+                _promptDueUtc = null;
+                ShowPrompt();
+            }
+            else if (_resultDueUtc.HasValue && now >= _resultDueUtc.Value)
+            {
+                _resultDueUtc = null;
+                StartNextRound();
             }
         }
 
@@ -189,8 +200,8 @@ namespace Client.Scenes.Views
 
         private void StartNextRound()
         {
-            _promptTimer.Stop();
-            _resultTimer.Stop();
+            _promptDueUtc = null;
+            _resultDueUtc = null;
 
             _promptVisible = false;
 
@@ -199,28 +210,7 @@ namespace Client.Scenes.Views
             LassoAnimation.AnimationStart = CEnvir.Now;
             LassoAnimation.Animated = true;
 
-            _promptTimer.Interval = CEnvir.Random.Next(1000, 5001);
-            _promptTimer.Start();
-        }
-
-        private void PromptTimer_Tick(object sender, EventArgs e)
-        {
-            _promptTimer.Stop();
-
-            if (!Visible || _completed)
-                return;
-
-            ShowPrompt();
-        }
-
-        private void ResultTimer_Tick(object sender, EventArgs e)
-        {
-            _resultTimer.Stop();
-
-            if (!Visible || _completed)
-                return;
-
-            StartNextRound();
+            _promptDueUtc = DateTime.UtcNow.AddMilliseconds(CEnvir.Random.Next(1000, 5001));
         }
 
         private void ShowPrompt()
@@ -234,10 +224,10 @@ namespace Client.Scenes.Views
 
         private void LassoAnimation_MouseClick(object sender, MouseEventArgs e)
         {
-            if (!_promptVisible || _completed || _resultTimer.Enabled)
+            if (!_promptVisible || _completed || _resultDueUtc.HasValue)
                 return;
 
-            _promptTimer.Stop();
+            _promptDueUtc = null;
 
             int clickedAngle = Math.Min(AngleCount - 1, Math.Max(0, LassoAnimation.Index - LoopBaseIndex));
             int change = CEnvir.Random.Next(10, 21);
@@ -257,7 +247,7 @@ namespace Client.Scenes.Views
 
             if (_progress < 100)
             {
-                _resultTimer.Start();
+                _resultDueUtc = DateTime.UtcNow.AddMilliseconds(ResultDuration);
                 return;
             }
 
@@ -301,8 +291,8 @@ namespace Client.Scenes.Views
             _promptVisible = false;
             _completed = false;
 
-            _promptTimer.Stop();
-            _resultTimer.Stop();
+            _promptDueUtc = null;
+            _resultDueUtc = null;
 
             IsControl = false;
 
@@ -331,22 +321,8 @@ namespace Client.Scenes.Views
             _healthBarWidth = 0;
             _initialized = false;
             TamingTarget = null;
-
-            if (_promptTimer != null)
-            {
-                _promptTimer.Stop();
-                _promptTimer.Tick -= PromptTimer_Tick;
-                _promptTimer.Dispose();
-                _promptTimer = null;
-            }
-
-            if (_resultTimer != null)
-            {
-                _resultTimer.Stop();
-                _resultTimer.Tick -= ResultTimer_Tick;
-                _resultTimer.Dispose();
-                _resultTimer = null;
-            }
+            _promptDueUtc = null;
+            _resultDueUtc = null;
 
             if (LassoAnimation != null)
             {

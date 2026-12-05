@@ -9,7 +9,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Windows.Forms;
 
 namespace Client
 {
@@ -21,7 +20,7 @@ namespace Client
         [STAThread]
         static void Main(string[] args)
         {
-            Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
+            PlatformDpi.EnablePerMonitorV2();
             ConfigReader.Load(Assembly.GetAssembly(typeof(Config)));
 
             if (Config.SentryEnabled && !string.IsNullOrEmpty(Config.SentryDSN))
@@ -39,9 +38,6 @@ namespace Client
 
         static void Init(string[] args)
         {
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-
             MirLibrary.GetNow = () => CEnvir.Now;
             MirLibrary.GetCacheDuration = () => Config.CacheDuration;
             MirLibrary.GetUseZlAtlasPages = () => Config.UseZlAtlasPages;

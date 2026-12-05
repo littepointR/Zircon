@@ -5,18 +5,14 @@ using Silk.NET.DXGI;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Text;
 using System.IO;
 using System.Linq;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Text;
-using System.Windows.Forms;
 using D3DBlend = Silk.NET.Direct3D11.Blend;
 using D3DMap = Silk.NET.Direct3D11.Map;
 using GdiColor = System.Drawing.Color;
-using WinFormsMessage = System.Windows.Forms.Message;
 
 namespace Shared.Rendering.SilkD3D11
 {
@@ -77,8 +73,6 @@ namespace Shared.Rendering.SilkD3D11
         private readonly Dictionary<BlendMode, ComPtr<ID3D11BlendState>> _blendStates = new();
 
         private RenderingPipelineContext _context;
-        private Graphics _graphics;
-        private Bitmap _measurementBitmap;
         private D3D11 _d3d;
         private DXGI _dxgi;
         private ComPtr<ID3D11Device> _device;
@@ -124,11 +118,11 @@ namespace Shared.Rendering.SilkD3D11
 
         public void Initialize(RenderingPipelineContext context)
         {
+            if (!OperatingSystem.IsWindows())
+                throw new PlatformNotSupportedException("DirectX 11 rendering pipeline is only supported on Windows.");
+
             _context = context ?? throw new ArgumentNullException(nameof(context));
-            _measurementBitmap = new Bitmap(1, 1);
-            _measurementBitmap.SetResolution(96F, 96F);
-            _graphics = Graphics.FromImage(_measurementBitmap);
-            ConfigureGraphics(_graphics);
+            _context.RenderTarget.EnsureCreated();
 
             EnsureValidGameSize();
             ApplyWindowStyle();
@@ -139,7 +133,7 @@ namespace Shared.Rendering.SilkD3D11
             _dxgi = DXGI.GetApi();
 #pragma warning restore CS0618
             CreateDevice();
-            Check(_factory.MakeWindowAssociation(_context.RenderTarget.Handle, DxgiMwaNoAltEnter), "configure D3D11 window association");
+            Check(_factory.MakeWindowAssociation(_context.RenderTarget.NativeWin32Handle, DxgiMwaNoAltEnter), "configure D3D11 window association");
             CreateSwapChain();
             CreateTargets();
             CreateShadersAndState();
@@ -147,22 +141,15 @@ namespace Shared.Rendering.SilkD3D11
             LoadTextures();
         }
 
-        public void RunMessageLoop(Form form, Action loop)
+        public void RunMessageLoop(IRenderSurfaceHost host, Action loop)
         {
-            if (form == null)
-                throw new ArgumentNullException(nameof(form));
+            if (host == null)
+                throw new ArgumentNullException(nameof(host));
             if (loop == null)
                 throw new ArgumentNullException(nameof(loop));
 
-            void Tick(object sender, EventArgs args)
+            void ApplyStartupPlacement()
             {
-                while (AppStillIdle)
-                    loop();
-            }
-
-            void ApplyStartupPlacement(object sender, EventArgs args)
-            {
-                form.Shown -= ApplyStartupPlacement;
                 Size configuredGameSize = RenderingPipelineManager.HostSettings.GameSize;
 
                 RenderingPipelineManager.HostSettings.GameSize = RenderingPipelineManager.HostSettings.ActiveSceneSize;
@@ -174,17 +161,7 @@ namespace Shared.Rendering.SilkD3D11
                 RenderingPipelineManager.HostSettings.GameSize = configuredGameSize;
             }
 
-            Application.Idle += Tick;
-            form.Shown += ApplyStartupPlacement;
-            try
-            {
-                Application.Run(form);
-            }
-            finally
-            {
-                Application.Idle -= Tick;
-                form.Shown -= ApplyStartupPlacement;
-            }
+            host.RunLoop(ApplyStartupPlacement, loop);
         }
 
         public bool RenderFrame(Action drawScene)
@@ -227,7 +204,8 @@ namespace Shared.Rendering.SilkD3D11
 
         public void SetResolution(Size size)
         {
-            Size physicalSize = RenderingPipelineManager.HostSettings.ScaleToPhysical(size, RenderingPipelineManager.GetSelectedScreen());
+            DisplayMonitorInfo monitor = RenderingPipelineManager.GetSelectedMonitor();
+            Size physicalSize = RenderingPipelineManager.HostSettings.ScaleToPhysical(size, monitor);
             bool targetAlreadySized = _context.RenderTarget == null || _context.RenderTarget.ClientSize == physicalSize || RenderingPipelineManager.HostSettings.FullScreen;
             if (targetAlreadySized && _backBufferSize == physicalSize && RenderingPipelineManager.HostSettings.GameSize == size)
                 return;
@@ -263,11 +241,12 @@ namespace Shared.Rendering.SilkD3D11
 
         public IReadOnlyList<Size> GetSupportedResolutions()
         {
-            Screen screen = RenderingPipelineManager.GetSelectedScreen();
+            IReadOnlyList<DisplayMonitorInfo> monitors = RenderingPipelineManager.GetDisplayMonitors();
+            DisplayMonitorInfo monitor = RenderingPipelineManager.GetSelectedMonitor();
             Size physicalMinimum = MinimumResolution;
-            Size physicalDesktop = RenderingPipelineManager.GetMonitorDisplayBounds(screen).Size;
+            Size physicalDesktop = RenderingPipelineManager.GetMonitorDisplayBounds(monitor).Size;
 
-            return DisplayModeManager.GetSupportedSizes(screen, physicalMinimum, physicalDesktop)
+            return DisplayModeManager.GetSupportedSizes(monitors, monitor, physicalMinimum, physicalDesktop)
                 .Distinct()
                 .OrderBy(x => (long)x.Width * x.Height)
                 .ToArray();
@@ -287,24 +266,37 @@ namespace Shared.Rendering.SilkD3D11
                 .First();
         }
 
-        public Size MeasureText(string text, Font font) => TextRenderer.MeasureText(_graphics, text, font);
+        public Size MeasureText(string text, Font font) => SkiaTextRenderer.MeasureText(text, font);
 
         public Size MeasureText(string text, Font font, Size proposedSize, TextFormatFlags format) =>
-            TextRenderer.MeasureText(_graphics, text, font, proposedSize, format);
+            SkiaTextRenderer.MeasureText(text, font, proposedSize, format);
 
-        public float GetHorizontalDpi() => _graphics.DpiX;
+        public float GetHorizontalDpi() => 96F;
 
-        public void ConfigureGraphics(Graphics graphics)
+        public bool TryCaptureBackBuffer(out byte[] bgraPixels, out Size size)
         {
-            if (graphics == null)
-                throw new ArgumentNullException(nameof(graphics));
+            if (_backBufferTarget?.Texture == null || _backBufferSize.Width <= 0 || _backBufferSize.Height <= 0)
+            {
+                bgraPixels = Array.Empty<byte>();
+                size = Size.Empty;
+                return false;
+            }
 
-            graphics.SmoothingMode = SmoothingMode.HighQuality;
-            graphics.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
-            graphics.CompositingQuality = CompositingQuality.HighQuality;
-            graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
-            graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
-            graphics.TextContrast = 0;
+            EndSpriteBatch();
+            FlushLines();
+            size = _backBufferSize;
+            using TextureLock data = LockTexture(RenderTexture.From(_backBufferTarget.Texture), TextureLockMode.ReadOnly);
+            bgraPixels = new byte[size.Width * size.Height * 4];
+            int rowBytes = size.Width * 4;
+            for (int y = 0; y < size.Height; y++)
+            {
+                Marshal.Copy(IntPtr.Add(data.DataPointer, y * data.Pitch), bgraPixels, y * rowBytes, rowBytes);
+                int row = y * rowBytes;
+                for (int x = 3; x < rowBytes; x += 4)
+                    bgraPixels[row + x] = 255;
+            }
+
+            return true;
         }
 
         public GdiColor ConvertHslToRgb(float h, float s, float l)
@@ -773,9 +765,6 @@ namespace Shared.Rendering.SilkD3D11
             _factory.Dispose();
             _deviceContext.Dispose();
             _device.Dispose();
-            _graphics?.Dispose();
-            _measurementBitmap?.Dispose();
-            _measurementBitmap = null;
         }
 
         private void DrawTextureCore(RenderTexture texture, Rectangle source, RectangleF destination, Matrix3x2 transform, GdiColor colour)
@@ -1080,7 +1069,7 @@ namespace Shared.Rendering.SilkD3D11
                 SampleDesc = new SampleDesc(1, 0),
                 BufferUsage = 0x20,
                 BufferCount = 1,
-                OutputWindow = _context.RenderTarget.Handle,
+                OutputWindow = _context.RenderTarget.NativeWin32Handle,
                 Windowed = new Bool32(true),
                 SwapEffect = SwapEffect.Discard,
                 Flags = DxgiSwapChainFlagAllowModeSwitch
@@ -1701,11 +1690,12 @@ namespace Shared.Rendering.SilkD3D11
 
         private Size GetTargetSize()
         {
-            Size size = _context.RenderTarget.ClientSize;
+            Size size = _context.RenderTarget.FramebufferSize;
             if (RenderingPipelineManager.HostSettings.FullScreen)
             {
-                Screen screen = RenderingPipelineManager.GetSelectedScreen();
-                size = RenderingPipelineManager.GetMonitorDisplayBounds(screen.DeviceName, screen.Bounds).Size;
+                DisplayMonitorInfo monitor = RenderingPipelineManager.GetSelectedMonitor();
+                if (monitor != null)
+                    size = RenderingPipelineManager.GetMonitorDisplayBounds(monitor.DeviceName, monitor.Bounds).Size;
             }
 
             if (size.Width <= 0 || size.Height <= 0)
@@ -1739,70 +1729,60 @@ namespace Shared.Rendering.SilkD3D11
 
         private void ApplyWindowStyle()
         {
-            if (_context?.RenderTarget is not Form form)
+            if (_context?.RenderTarget == null)
                 return;
 
-            bool fullScreen = RenderingPipelineManager.HostSettings.FullScreen || RenderingPipelineManager.HostSettings.Borderless;
-            form.FormBorderStyle = fullScreen ? FormBorderStyle.None : FormBorderStyle.FixedSingle;
-            form.ControlBox = !fullScreen;
-            form.TopMost = RenderingPipelineManager.HostSettings.FullScreen;
+            _context.RenderTarget.IsBorderless = RenderingPipelineManager.HostSettings.Borderless;
+            _context.RenderTarget.IsFullScreen = RenderingPipelineManager.HostSettings.FullScreen;
+            _context.RenderTarget.TopMost = RenderingPipelineManager.HostSettings.FullScreen;
         }
 
         private void ApplyWindowBounds(bool forceCenter = false)
         {
-            if (_context?.RenderTarget is not Form form)
+            if (_context?.RenderTarget == null)
                 return;
 
             if (RenderingPipelineManager.HostSettings.FullScreen)
             {
-                Screen screen = RenderingPipelineManager.GetSelectedScreen();
-                string deviceName = screen.DeviceName;
-                Size physicalSize = RenderingPipelineManager.HostSettings.ScaleToPhysical(RenderingPipelineManager.HostSettings.GameSize, screen);
-
-                if (!_displayMode.Apply(screen, physicalSize))
+                DisplayMonitorInfo monitor = RenderingPipelineManager.GetSelectedMonitor();
+                if (monitor == null)
                     return;
 
-                screen = DisplayModeManager.GetScreenByDeviceName(deviceName, RenderingPipelineManager.GetSelectedScreen());
-                form.StartPosition = FormStartPosition.Manual;
-                form.Bounds = RenderingPipelineManager.GetMonitorDisplayBounds(deviceName, screen.Bounds);
+                string deviceName = monitor.DeviceName;
+                Size physicalSize = RenderingPipelineManager.HostSettings.ScaleToPhysical(RenderingPipelineManager.HostSettings.GameSize, monitor);
+
+                if (!_displayMode.Apply(monitor, physicalSize))
+                    return;
+
+                monitor = DisplayModeManager.GetMonitorByDeviceName(RenderingPipelineManager.GetDisplayMonitors(), deviceName, RenderingPipelineManager.GetSelectedMonitor());
+                _context.RenderTarget.Bounds = RenderingPipelineManager.GetMonitorDisplayBounds(deviceName, monitor.Bounds);
                 return;
             }
 
             _displayMode.Restore();
 
-            Screen selectedScreen = RenderingPipelineManager.GetSelectedScreen();
-            form.ClientSize = RenderingPipelineManager.HostSettings.ScaleToPhysical(RenderingPipelineManager.HostSettings.GameSize, selectedScreen);
+            DisplayMonitorInfo selectedMonitor = RenderingPipelineManager.GetSelectedMonitor();
+            _context.RenderTarget.ClientSize = RenderingPipelineManager.HostSettings.ScaleToPhysical(RenderingPipelineManager.HostSettings.GameSize, selectedMonitor);
             CenterOnSelectedMonitor(forceCenter);
         }
 
         private void CenterOnSelectedMonitor(bool force)
         {
-            if (_context?.RenderTarget is not Form form)
+            if (_context?.RenderTarget == null)
                 return;
 
-            Screen screen = RenderingPipelineManager.GetSelectedScreen();
-            if (!force && !RenderingPipelineManager.HostSettings.FullScreen && !RenderingPipelineManager.HostSettings.Borderless && screen.Bounds.Contains(form.Bounds))
+            DisplayMonitorInfo monitor = RenderingPipelineManager.GetSelectedMonitor();
+            if (monitor == null)
                 return;
 
-            Rectangle bounds = screen.Bounds;
-            form.StartPosition = FormStartPosition.Manual;
-            form.Location = new Point(bounds.X + (bounds.Width - form.Width) / 2, bounds.Y + (bounds.Height - form.Height) / 2);
-        }
+            if (!force && !RenderingPipelineManager.HostSettings.FullScreen && !RenderingPipelineManager.HostSettings.Borderless && monitor.Bounds.Contains(_context.RenderTarget.Bounds))
+                return;
 
-        private static bool AppStillIdle => !PeekMessage(out PeekMsg msg, IntPtr.Zero, 0, 0, 0);
-
-        [DllImport("User32.dll", CharSet = CharSet.Auto)]
-        private static extern bool PeekMessage(out PeekMsg msg, IntPtr hWnd, uint messageFilterMin, uint messageFilterMax, uint flags);
-
-        [StructLayout(LayoutKind.Sequential)]
-        private struct PeekMsg
-        {
-            private readonly IntPtr HWnd;
-            private readonly WinFormsMessage Msg;
-            private readonly IntPtr WParam;
-            private readonly IntPtr LParam;
-            private readonly uint Time;
-            private readonly Point P;
+            Rectangle bounds = monitor.Bounds;
+            Size windowSize = _context.RenderTarget.ClientSize;
+            _context.RenderTarget.Position = new Point(
+                bounds.X + (bounds.Width - windowSize.Width) / 2,
+                bounds.Y + (bounds.Height - windowSize.Height) / 2);
         }
 
         private static float HueToRgb(float p, float q, float t)

@@ -1,10 +1,9 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Client.Envir;
 using Shared.Rendering;
 using System;
 using System.Drawing;
 using System.Text.RegularExpressions;
-using System.Windows.Forms;
 
 namespace Client.Extensions
 {

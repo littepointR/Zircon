@@ -12,7 +12,6 @@ using System.Drawing;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
-using System.Windows.Forms;
 using C = Library.Network.ClientPackets;
 
 //Cleaned
@@ -1198,22 +1197,15 @@ namespace Client.Scenes.Views
 
         private int GetCurrentLine()
         {
-            return SendMessage(NoticeTextBox.TextBox.Handle, EM_GETFIRSTVISIBLELINE, 0, 0);
+            return NoticeTextBox.TextBox.FirstVisibleLine;
         }
-
-        const int EM_GETFIRSTVISIBLELINE = 0x00CE;
-        const int EM_LINESCROLL = 0x00B6;
-
-        [DllImport("user32.dll")]
-        static extern int SendMessage(IntPtr hWnd, int wMsg, int wParam, int lParam);
 
         private void SetLineIndex(int lineIndex)
         {
             int line = GetCurrentLine();
             if (line == lineIndex) return;
 
-            SendMessage(NoticeTextBox.TextBox.Handle, EM_LINESCROLL, 0, lineIndex - GetCurrentLine());
-            NoticeTextBox.DisposeTexture();
+            NoticeTextBox.TextBox.ScrollLines(lineIndex - line);
         }
 
         #endregion

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Runtime.InteropServices;
-using System.Windows.Forms;
 
 namespace Shared.Rendering
 {
@@ -18,22 +17,30 @@ namespace Shared.Rendering
         private string _deviceName;
         private Size _size;
 
-        public bool IsActive(Screen screen, Size size)
+        public bool IsActive(DisplayMonitorInfo monitor, Size size)
         {
-            return screen != null &&
+            return monitor != null &&
                    _changed &&
-                   string.Equals(_deviceName, screen.DeviceName, StringComparison.OrdinalIgnoreCase) &&
+                   string.Equals(_deviceName, monitor.DeviceName, StringComparison.OrdinalIgnoreCase) &&
                    _size == size;
         }
 
-        public bool Apply(Screen screen, Size size)
+        public bool Apply(DisplayMonitorInfo monitor, Size size)
         {
-            if (screen == null)
+            if (monitor == null)
                 return false;
 
-            string deviceName = screen.DeviceName;
+            if (!OperatingSystem.IsWindows())
+            {
+                _changed = true;
+                _deviceName = monitor.DeviceName;
+                _size = size;
+                return true;
+            }
 
-            if (IsActive(screen, size))
+            string deviceName = monitor.DeviceName;
+
+            if (IsActive(monitor, size))
                 return true;
 
             Restore();
@@ -58,23 +65,25 @@ namespace Shared.Rendering
             if (!_changed)
                 return;
 
-            ChangeDisplaySettingsEx(_deviceName, IntPtr.Zero, IntPtr.Zero, 0, IntPtr.Zero);
+            if (OperatingSystem.IsWindows() && !string.IsNullOrWhiteSpace(_deviceName))
+                ChangeDisplaySettingsEx(_deviceName, IntPtr.Zero, IntPtr.Zero, 0, IntPtr.Zero);
+
             _changed = false;
             _deviceName = null;
             _size = Size.Empty;
         }
 
-        public static Rectangle GetBounds(Screen screen)
+        public static Rectangle GetBounds(DisplayMonitorInfo monitor)
         {
-            if (screen == null)
+            if (monitor == null)
                 return Rectangle.Empty;
 
-            return GetBounds(screen.DeviceName, screen.Bounds);
+            return GetBounds(monitor.DeviceName, monitor.Bounds);
         }
 
         public static Rectangle GetBounds(string deviceName, Rectangle fallbackBounds)
         {
-            if (string.IsNullOrWhiteSpace(deviceName))
+            if (!OperatingSystem.IsWindows() || string.IsNullOrWhiteSpace(deviceName))
                 return fallbackBounds;
 
             DevMode mode = CreateDevMode();
@@ -84,27 +93,33 @@ namespace Shared.Rendering
             return new Rectangle(mode.dmPositionX, mode.dmPositionY, (int)mode.dmPelsWidth, (int)mode.dmPelsHeight);
         }
 
-        public static Screen GetScreenByDeviceName(string deviceName, Screen fallbackScreen)
+        public static DisplayMonitorInfo GetMonitorByDeviceName(IReadOnlyList<DisplayMonitorInfo> monitors, string deviceName, DisplayMonitorInfo fallbackMonitor)
         {
-            foreach (Screen screen in Screen.AllScreens)
+            if (monitors != null)
             {
-                if (string.Equals(screen.DeviceName, deviceName, StringComparison.OrdinalIgnoreCase))
-                    return screen;
+                foreach (DisplayMonitorInfo monitor in monitors)
+                {
+                    if (string.Equals(monitor.DeviceName, deviceName, StringComparison.OrdinalIgnoreCase))
+                        return monitor;
+                }
             }
 
-            return fallbackScreen ?? Screen.PrimaryScreen;
+            if (fallbackMonitor != null)
+                return fallbackMonitor;
+
+            return monitors != null && monitors.Count > 0 ? monitors[0] : null;
         }
 
-        public static List<Size> GetSupportedSizes(Screen screen, Size minimumSize, Size configuredSize)
+        public static List<Size> GetSupportedSizes(IReadOnlyList<DisplayMonitorInfo> monitors, DisplayMonitorInfo monitor, Size minimumSize, Size configuredSize)
         {
             List<Size> sizes = new List<Size>();
 
-            if (screen != null)
+            if (OperatingSystem.IsWindows() && monitor != null && !string.IsNullOrWhiteSpace(monitor.DeviceName))
             {
                 for (int modeIndex = 0; ; modeIndex++)
                 {
                     DevMode mode = CreateDevMode();
-                    if (!EnumDisplaySettings(screen.DeviceName, modeIndex, ref mode))
+                    if (!EnumDisplaySettings(monitor.DeviceName, modeIndex, ref mode))
                         break;
 
                     Size size = new Size((int)mode.dmPelsWidth, (int)mode.dmPelsHeight);
@@ -116,13 +131,33 @@ namespace Shared.Rendering
                 }
             }
 
-            if (sizes.Count == 0)
+            if (sizes.Count == 0 && monitors != null)
             {
-                foreach (Screen fallbackScreen in Screen.AllScreens)
+                foreach (DisplayMonitorInfo fallback in monitors)
                 {
-                    Size size = fallbackScreen.Bounds.Size;
+                    Size size = fallback.Bounds.Size;
                     if (size.Width >= minimumSize.Width && size.Height >= minimumSize.Height && !sizes.Contains(size))
                         sizes.Add(size);
+                }
+            }
+
+            foreach (Size standard in new[]
+                     {
+                         new Size(1024, 768),
+                         new Size(1280, 720),
+                         new Size(1280, 800),
+                         new Size(1366, 768),
+                         new Size(1600, 900),
+                         new Size(1920, 1080),
+                         new Size(2560, 1440)
+                     })
+            {
+                if (standard.Width >= minimumSize.Width && standard.Height >= minimumSize.Height &&
+                    standard.Width <= Math.Max(configuredSize.Width, 1920) &&
+                    standard.Height <= Math.Max(configuredSize.Height, 1080) &&
+                    !sizes.Contains(standard))
+                {
+                    sizes.Add(standard);
                 }
             }
 

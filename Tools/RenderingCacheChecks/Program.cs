@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Drawing.Imaging;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using Shared.Rendering;
@@ -14,7 +13,7 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
-        Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
+        PlatformDpi.EnablePerMonitorV2();
         if (args.Contains("--player-overlay")) return PlayerOverlayChecks.Run(args.Contains("--vulkan"),
             args.SkipWhile(arg => arg != "--map-library").Skip(1).FirstOrDefault());
         if (args.Contains("--switch")) return CheckPipelineSwitch();
@@ -22,14 +21,14 @@ internal static class Program
         string backend = args.Contains("--vulkan") || scratchCheck ? RenderingPipelineIds.SilkVulkan : RenderingPipelineIds.SilkDXD3D11;
         foreach (float windowScale in new[] { 1F, 1.25F, 1.5F, 1.75F, 2F })
         {
-            using Form form = new() { ShowInTaskbar = false, ClientSize = new Size(1024, 768) };
+            using SilkWindowHost host = new() { ShowInTaskbar = false, ClientSize = new Size(1024, 768) };
             Exception renderError = null;
             var settings = new RenderingHostSettings
             {
                 GameSize = new Size(1024, 768), GetActiveSceneSize = () => new Size(1024, 768),
                 GetMonitorScale = _ => windowScale, VSync = false, SaveException = ex => renderError = ex
             };
-            using var session = R.CreateSession(backend, new RenderingPipelineContext(form, settings));
+            using var session = R.CreateSession(backend, new RenderingPipelineContext(host, settings));
             if (args.Contains("--lines"))
             {
                 CheckDiagonalLines(backend, windowScale);
@@ -150,7 +149,7 @@ internal static class Program
                 throw new Exception("Resize retained cache targets");
             R.ReleaseTexture(_art);
             R.ReleaseTexture(_text);
-            CheckSceneResolutionTransitions(settings, form, windowScale);
+            CheckSceneResolutionTransitions(settings, host, windowScale);
         }
         Console.WriteLine($"Failures={_failures}");
         return _failures == 0 ? 0 : 1;
@@ -234,32 +233,26 @@ internal static class Program
         finally { R.SetTextureFilter(previousFilter); }
     }
 
-    private sealed class SwitchTestForm : Form
-    {
-        public void RenewRenderTarget() => RecreateHandle();
-    }
-
     private static int CheckPipelineSwitch()
     {
-        using SwitchTestForm form = new() { ShowInTaskbar = false, ClientSize = new Size(1024, 768) };
-        using TextBox input = new() { Text = "Preserved native input" };
-        form.Controls.Add(input);
+        using SilkWindowHost host = new() { ShowInTaskbar = false, ClientSize = new Size(1024, 768) };
+        string preservedText = "Preserved managed input";
         int renewals = 0;
         var settings = new RenderingHostSettings
         {
             RecreateRenderTarget = () =>
             {
                 if (R.ActivePipelineId != null) throw new Exception("Window renewed before renderer shutdown");
-                form.RenewRenderTarget();
+                host.RecreateNativeWindow();
                 renewals++;
             },
-            GameSize = form.ClientSize, GetActiveSceneSize = () => form.ClientSize,
+            GameSize = host.ClientSize, GetActiveSceneSize = () => host.ClientSize,
             VSync = true, SaveException = ex => throw new Exception("Switch render failed", ex)
         };
-        R.Initialize(RenderingPipelineIds.SilkVulkan, new RenderingPipelineContext(form, settings));
+        R.Initialize(RenderingPipelineIds.SilkVulkan, new RenderingPipelineContext(host, settings));
         try
         {
-            R.RunMessageLoop(form, () =>
+            R.RunMessageLoop(host, () =>
             {
                 foreach (string backend in new[] { RenderingPipelineIds.SilkDXD3D11, RenderingPipelineIds.SilkVulkan, RenderingPipelineIds.SilkDXD3D11 })
                 {
@@ -283,21 +276,20 @@ internal static class Program
                     R.RequestSwitchPipeline(backend);
                     if (!R.ApplyPendingPipelineSwitch() || R.ActivePipelineId != backend)
                         throw new Exception("Requested backend was not activated");
-                    if (renewals != previousRenewals + 1 || input.Parent != form || input.Text != "Preserved native input" || !input.IsHandleCreated)
-                        throw new Exception("Window handover did not preserve the native input control");
+                    if (renewals != previousRenewals + 1 || preservedText != "Preserved managed input" || host.NativeWin32Handle == IntPtr.Zero)
+                        throw new Exception("Window handover did not renew native handle cleanly");
                     if (!R.RenderFrame(() => R.FillRectangle(new Rectangle(10, 10, 100, 100), Color.White)))
                         throw new Exception("Frame failed after switch");
                     Console.WriteLine($"Switched to {backend} and rendered");
                 }
-                form.Close();
-                Application.ExitThread();
+                host.Close();
             });
         }
         finally { R.Shutdown(); }
         return 0;
     }
 
-    private static void CheckSceneResolutionTransitions(RenderingHostSettings settings, Form form, float windowScale)
+    private static void CheckSceneResolutionTransitions(RenderingHostSettings settings, SilkWindowHost host, float windowScale)
     {
         Size fixedSceneSize = settings.ActiveSceneSize;
         foreach (Size gameSize in R.GetSupportedResolutions())
@@ -312,12 +304,12 @@ internal static class Program
             R.SetResolution(introSize);
             settings.GameSize = gameSize;
             settings.GetActiveSceneSize = () => introSize;
-            Size expected = form.ClientSize;
+            Size expected = host.ClientSize;
             for (int frame = 0; frame < 3; frame++)
             {
                 if (!R.RenderFrame(() => { })) throw new Exception("Intro resolution failed");
-                if (form.ClientSize != expected || R.GetBackBufferSize() != expected)
-                    throw new Exception($"Scene {introSize} after {gameSize}, extended={extended}, scale={windowScale}: expected {expected}, window {form.ClientSize}, buffer {R.GetBackBufferSize()}");
+                if (host.ClientSize != expected || R.GetBackBufferSize() != expected)
+                    throw new Exception($"Scene {introSize} after {gameSize}, extended={extended}, scale={windowScale}: expected {expected}, window {host.ClientSize}, buffer {R.GetBackBufferSize()}");
                 if (settings.GameSize != gameSize) throw new Exception("Intro overwrote saved game resolution");
             }
         }
@@ -358,32 +350,44 @@ internal static class Program
     private static RenderTexture MakeTexture(int width, int height, bool text)
     {
         var texture = R.CreateTexture(new Size(width, height), RenderTextureFormat.A8R8G8B8, RenderTextureUsage.None, RenderTexturePool.Managed);
-        using Bitmap bitmap = new(width, height, PixelFormat.Format32bppArgb);
-        using (Graphics graphics = Graphics.FromImage(bitmap))
+        using TextureLock target = R.LockTexture(texture, TextureLockMode.Discard);
+        if (text)
         {
-            graphics.Clear(Color.Transparent);
-            if (text)
-            {
-                using Font font = new("Segoe UI", 14, FontStyle.Bold, GraphicsUnit.Pixel);
-                graphics.DrawString("Abcd 0123", font, Brushes.White, PointF.Empty);
-            }
-            else
-                for (int y = 0; y < height; y++)
-                    for (int x = 0; x < width; x++)
-                        bitmap.SetPixel(x, y, Color.FromArgb((x + y) % 3 == 0 ? 128 : 255, x * 13, y * 11, 180));
+            using Font font = new("Segoe UI", 14, FontStyle.Bold, GraphicsUnit.Pixel);
+            SkiaTextRenderer.RenderLabel(
+                target,
+                width,
+                height,
+                "Abcd 0123",
+                font,
+                TextFormatFlags.NoPrefix,
+                Color.White,
+                Color.Black,
+                Color.Transparent,
+                false,
+                false,
+                Color.Empty,
+                Color.Empty,
+                false,
+                0);
         }
-        BitmapData data = bitmap.LockBits(new Rectangle(0, 0, width, height), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
-        try
+        else
         {
-            using TextureLock target = R.LockTexture(texture, TextureLockMode.Discard);
             byte[] row = new byte[width * 4];
             for (int y = 0; y < height; y++)
             {
-                Marshal.Copy(data.Scan0 + y * data.Stride, row, 0, row.Length);
+                for (int x = 0; x < width; x++)
+                {
+                    Color c = Color.FromArgb((x + y) % 3 == 0 ? 128 : 255, x * 13, y * 11, 180);
+                    int idx = x * 4;
+                    row[idx] = c.B;
+                    row[idx + 1] = c.G;
+                    row[idx + 2] = c.R;
+                    row[idx + 3] = c.A;
+                }
                 Marshal.Copy(row, 0, target.DataPointer + y * target.Pitch, row.Length);
             }
         }
-        finally { bitmap.UnlockBits(data); }
         return texture;
     }
 

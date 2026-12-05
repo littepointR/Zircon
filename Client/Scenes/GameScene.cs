@@ -1,4 +1,4 @@
-﻿using Client.Controls;
+using Client.Controls;
 using Client.Envir;
 using Client.Envir.Translations;
 using Client.Models;
@@ -14,7 +14,6 @@ using System.Drawing;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-using System.Windows.Forms;
 using C = Library.Network.ClientPackets;
 
 //Cleaned

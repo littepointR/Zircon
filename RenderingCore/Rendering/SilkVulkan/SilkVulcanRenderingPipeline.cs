@@ -1,18 +1,17 @@
 using Silk.NET.Core;
+using Silk.NET.Core.Contexts;
+using Silk.NET.Core.Native;
 using Silk.NET.Shaderc;
 using Silk.NET.Vulkan;
 using Silk.NET.Vulkan.Extensions.KHR;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Text;
 using System.IO;
 using System.Linq;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Threading;
-using System.Windows.Forms;
 using static Shared.Rendering.RenderingPipelineManager;
 using Buffer = Silk.NET.Vulkan.Buffer;
 using ClientBlendMode = Shared.Rendering.BlendMode;
@@ -50,12 +49,11 @@ namespace Shared.Rendering.SilkVulkan
         private readonly List<DescriptorPool> _descriptorPools = new();
 
         private RenderingPipelineContext _context;
-        private Graphics _graphics;
-        private Bitmap _measurementBitmap;
         private Vk _vk;
         private KhrSurface _surfaceApi;
-        private KhrWin32Surface _win32SurfaceApi;
         private KhrSwapchain _swapchainApi;
+        private bool _swapchainSupportsTransferSrc;
+        private SilkVulkanRenderTarget _lastPresentedTarget;
         private Instance _instance;
         private SurfaceKHR _surface;
         private PhysicalDevice _physicalDevice;
@@ -128,10 +126,7 @@ namespace Shared.Rendering.SilkVulkan
         public void Initialize(RenderingPipelineContext context)
         {
             _context = context ?? throw new ArgumentNullException(nameof(context));
-            _measurementBitmap = new Bitmap(1, 1);
-            _measurementBitmap.SetResolution(96F, 96F);
-            _graphics = Graphics.FromImage(_measurementBitmap);
-            ConfigureGraphics(_graphics);
+            _context.RenderTarget.EnsureCreated();
 
             EnsureValidGameSize();
             ApplyWindowStyle();
@@ -156,23 +151,16 @@ namespace Shared.Rendering.SilkVulkan
             _currentTarget = _backBufferTargets.Length > 0 ? _backBufferTargets[0] : null;
         }
 
-        public void RunMessageLoop(Form form, Action loop)
+        public void RunMessageLoop(IRenderSurfaceHost host, Action loop)
         {
-            if (form == null)
-                throw new ArgumentNullException(nameof(form));
+            if (host == null)
+                throw new ArgumentNullException(nameof(host));
 
             if (loop == null)
                 throw new ArgumentNullException(nameof(loop));
 
-            void Tick(object sender, EventArgs args)
+            void ApplyStartupPlacement()
             {
-                while (AppStillIdle)
-                    loop();
-            }
-
-            void ApplyStartupPlacement(object sender, EventArgs args)
-            {
-                form.Shown -= ApplyStartupPlacement;
                 Size configuredGameSize = HostSettings.GameSize;
 
                 RenderingPipelineManager.HostSettings.GameSize = RenderingPipelineManager.HostSettings.ActiveSceneSize;
@@ -184,17 +172,7 @@ namespace Shared.Rendering.SilkVulkan
                 RenderingPipelineManager.HostSettings.GameSize = configuredGameSize;
             }
 
-            Application.Idle += Tick;
-            form.Shown += ApplyStartupPlacement;
-            try
-            {
-                Application.Run(form);
-            }
-            finally
-            {
-                Application.Idle -= Tick;
-                form.Shown -= ApplyStartupPlacement;
-            }
+            host.RunLoop(ApplyStartupPlacement, loop);
         }
 
         public bool RenderFrame(Action drawScene)
@@ -287,9 +265,15 @@ namespace Shared.Rendering.SilkVulkan
 
                 Result present = _swapchainApi.QueuePresent(_graphicsQueue, in presentInfo);
                 if (present == Result.ErrorOutOfDateKhr || present == Result.SuboptimalKhr)
+                {
+                    _lastPresentedTarget = null;
                     RecreateSwapchain();
+                }
                 else
+                {
                     Check(present, "present Vulkan frame");
+                    _lastPresentedTarget = _currentBackBufferTarget;
+                }
 
                 _frameIndex = (_frameIndex + 1) % _frames.Length;
                 return true;
@@ -331,7 +315,8 @@ namespace Shared.Rendering.SilkVulkan
 
         public void SetResolution(Size size)
         {
-            Size physicalSize = RenderingPipelineManager.HostSettings.ScaleToPhysical(size, RenderingPipelineManager.GetSelectedScreen());
+            DisplayMonitorInfo monitor = GetSelectedMonitor();
+            Size physicalSize = RenderingPipelineManager.HostSettings.ScaleToPhysical(size, monitor);
             bool needsResize = _context.RenderTarget.ClientSize != physicalSize;
             if (!needsResize && size == RenderingPipelineManager.HostSettings.GameSize)
                 return;
@@ -359,25 +344,27 @@ namespace Shared.Rendering.SilkVulkan
 
         private void CenterOnSelectedMonitor(bool force)
         {
-            if (_context?.RenderTarget is not Form renderForm)
+            if (_context?.RenderTarget == null)
                 return;
 
-            Screen selectedScreen = GetSelectedScreen();
-
-            if (!force && !RenderingPipelineManager.HostSettings.FullScreen && !RenderingPipelineManager.HostSettings.Borderless && IsWindowOnScreen(selectedScreen))
+            DisplayMonitorInfo selectedMonitor = GetSelectedMonitor();
+            if (selectedMonitor == null)
                 return;
 
-            Size physicalSize = RenderingPipelineManager.HostSettings.ScaleToPhysical(RenderingPipelineManager.HostSettings.GameSize, selectedScreen);
-            if (!RenderingPipelineManager.HostSettings.FullScreen && renderForm.ClientSize != physicalSize)
-                renderForm.ClientSize = physicalSize;
+            if (!force && !RenderingPipelineManager.HostSettings.FullScreen && !RenderingPipelineManager.HostSettings.Borderless && IsWindowOnMonitor(selectedMonitor))
+                return;
 
-            Rectangle bounds = selectedScreen.Bounds;
+            Size physicalSize = RenderingPipelineManager.HostSettings.ScaleToPhysical(RenderingPipelineManager.HostSettings.GameSize, selectedMonitor);
+            if (!RenderingPipelineManager.HostSettings.FullScreen && _context.RenderTarget.ClientSize != physicalSize)
+                _context.RenderTarget.ClientSize = physicalSize;
 
-            int x = bounds.X + (bounds.Width - renderForm.Width) / 2;
-            int y = bounds.Y + (bounds.Height - renderForm.Height) / 2;
+            Rectangle bounds = selectedMonitor.Bounds;
+            Size windowSize = _context.RenderTarget.ClientSize;
 
-            renderForm.StartPosition = FormStartPosition.Manual;
-            renderForm.Location = new Point(x, y);
+            int x = bounds.X + (bounds.Width - windowSize.Width) / 2;
+            int y = bounds.Y + (bounds.Height - windowSize.Height) / 2;
+
+            _context.RenderTarget.Position = new Point(x, y);
         }
 
         public void ResetDevice()
@@ -400,11 +387,12 @@ namespace Shared.Rendering.SilkVulkan
 
         public IReadOnlyList<Size> GetSupportedResolutions()
         {
-            Screen screen = GetSelectedScreen();
+            IReadOnlyList<DisplayMonitorInfo> monitors = RenderingPipelineManager.GetDisplayMonitors();
+            DisplayMonitorInfo monitor = GetSelectedMonitor();
             Size physicalMinimum = MinimumResolution;
-            Size physicalDesktop = RenderingPipelineManager.GetMonitorDisplayBounds(screen).Size;
+            Size physicalDesktop = RenderingPipelineManager.GetMonitorDisplayBounds(monitor).Size;
 
-            return DisplayModeManager.GetSupportedSizes(screen, physicalMinimum, physicalDesktop)
+            return DisplayModeManager.GetSupportedSizes(monitors, monitor, physicalMinimum, physicalDesktop)
                 .Distinct()
                 .OrderBy(x => (long)x.Width * x.Height)
                 .ToArray();
@@ -426,30 +414,86 @@ namespace Shared.Rendering.SilkVulkan
 
         public Size MeasureText(string text, Font font)
         {
-            return TextRenderer.MeasureText(_graphics, text, font);
+            return SkiaTextRenderer.MeasureText(text, font);
         }
 
         public Size MeasureText(string text, Font font, Size proposedSize, TextFormatFlags format)
         {
-            return TextRenderer.MeasureText(_graphics, text, font, proposedSize, format);
+            return SkiaTextRenderer.MeasureText(text, font, proposedSize, format);
         }
 
         public float GetHorizontalDpi()
         {
-            return _graphics.DpiX;
+            return 96F;
         }
 
-        public void ConfigureGraphics(Graphics graphics)
+        public bool TryCaptureBackBuffer(out byte[] bgraPixels, out Size size)
         {
-            if (graphics == null)
-                throw new ArgumentNullException(nameof(graphics));
+            bgraPixels = Array.Empty<byte>();
+            size = Size.Empty;
 
-            graphics.SmoothingMode = SmoothingMode.HighQuality;
-            graphics.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
-            graphics.CompositingQuality = CompositingQuality.HighQuality;
-            graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
-            graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
-            graphics.TextContrast = 0;
+            if (!_swapchainSupportsTransferSrc || _lastPresentedTarget == null || _device.Handle == IntPtr.Zero ||
+                _swapchainExtent.Width == 0 || _swapchainExtent.Height == 0)
+                return false;
+
+            int width = (int)_swapchainExtent.Width;
+            int height = (int)_swapchainExtent.Height;
+            ulong byteSize = (ulong)(width * height * 4);
+
+            _vk.DeviceWaitIdle(_device);
+            using SilkVulkanBufferResource staging = CreateBuffer(
+                byteSize,
+                BufferUsageFlags.TransferDstBit,
+                MemoryPropertyFlags.HostVisibleBit | MemoryPropertyFlags.HostCoherentBit,
+                true);
+
+            SilkVulkanRenderTarget target = _lastPresentedTarget;
+            ExecuteImmediate(cmd =>
+            {
+                ImageMemoryBarrier toTransfer = new ImageMemoryBarrier
+                {
+                    SType = StructureType.ImageMemoryBarrier,
+                    OldLayout = VkImageLayout.PresentSrcKhr,
+                    NewLayout = VkImageLayout.TransferSrcOptimal,
+                    SrcQueueFamilyIndex = Vk.QueueFamilyIgnored,
+                    DstQueueFamilyIndex = Vk.QueueFamilyIgnored,
+                    Image = target.Image,
+                    SubresourceRange = new ImageSubresourceRange(ImageAspectFlags.ColorBit, 0, 1, 0, 1),
+                    SrcAccessMask = 0,
+                    DstAccessMask = AccessFlags.TransferReadBit
+                };
+                _vk.CmdPipelineBarrier(cmd, PipelineStageFlags.TransferBit, PipelineStageFlags.TransferBit, 0, 0, null, 0, null, 1, in toTransfer);
+
+                BufferImageCopy region = new BufferImageCopy
+                {
+                    ImageSubresource = new ImageSubresourceLayers(ImageAspectFlags.ColorBit, 0, 0, 1),
+                    ImageExtent = new Extent3D((uint)width, (uint)height, 1)
+                };
+                _vk.CmdCopyImageToBuffer(cmd, target.Image, VkImageLayout.TransferSrcOptimal, staging.Buffer, 1, in region);
+
+                ImageMemoryBarrier toPresent = new ImageMemoryBarrier
+                {
+                    SType = StructureType.ImageMemoryBarrier,
+                    OldLayout = VkImageLayout.TransferSrcOptimal,
+                    NewLayout = VkImageLayout.PresentSrcKhr,
+                    SrcQueueFamilyIndex = Vk.QueueFamilyIgnored,
+                    DstQueueFamilyIndex = Vk.QueueFamilyIgnored,
+                    Image = target.Image,
+                    SubresourceRange = new ImageSubresourceRange(ImageAspectFlags.ColorBit, 0, 1, 0, 1),
+                    SrcAccessMask = AccessFlags.TransferReadBit,
+                    DstAccessMask = 0
+                };
+                _vk.CmdPipelineBarrier(cmd, PipelineStageFlags.TransferBit, PipelineStageFlags.BottomOfPipeBit, 0, 0, null, 0, null, 1, in toPresent);
+            });
+
+            byte[] pixels = new byte[width * height * 4];
+            Marshal.Copy(staging.MappedPointer, pixels, 0, pixels.Length);
+            for (int i = 3; i < pixels.Length; i += 4)
+                pixels[i] = 255;
+
+            bgraPixels = pixels;
+            size = new Size(width, height);
+            return true;
         }
 
         public Color ConvertHslToRgb(float h, float s, float l)
@@ -1025,14 +1069,10 @@ namespace Shared.Rendering.SilkVulkan
 
             _swapchainApi?.Dispose();
             _surfaceApi?.Dispose();
-            _win32SurfaceApi?.Dispose();
 
             if (_instance.Handle != IntPtr.Zero)
                 _vk.DestroyInstance(_instance, null);
 
-            _graphics?.Dispose();
-            _measurementBitmap?.Dispose();
-            _measurementBitmap = null;
             _vk?.Dispose();
         }
 
@@ -1192,13 +1232,17 @@ namespace Shared.Rendering.SilkVulkan
         {
             byte* appName = ToUtf8("Xtreme");
             byte* engineName = ToUtf8("Zircon");
-            byte* surfaceExtension = ToUtf8(KhrSurface.ExtensionName);
-            byte* win32SurfaceExtension = ToUtf8(KhrWin32Surface.ExtensionName);
+            byte* fallbackSurfaceExtension = ToUtf8(KhrSurface.ExtensionName);
 
             try
             {
-                byte*[] extensions = { surfaceExtension, win32SurfaceExtension };
-                fixed (byte** extensionPtr = extensions)
+                IVkSurface vkSurface = _context.RenderTarget.VkSurface
+                    ?? throw new InvalidOperationException("The active window host does not provide a Vulkan surface.");
+
+                byte** requiredExtensions = vkSurface.GetRequiredExtensions(out uint requiredCount);
+                byte*[] fallbackExtensions = { fallbackSurfaceExtension };
+
+                fixed (byte** fallbackPtr = fallbackExtensions)
                 {
                     ApplicationInfo appInfo = new ApplicationInfo
                     {
@@ -1214,8 +1258,8 @@ namespace Shared.Rendering.SilkVulkan
                     {
                         SType = StructureType.InstanceCreateInfo,
                         PApplicationInfo = &appInfo,
-                        EnabledExtensionCount = (uint)extensions.Length,
-                        PpEnabledExtensionNames = extensionPtr
+                        EnabledExtensionCount = requiredExtensions != null && requiredCount > 0 ? requiredCount : (uint)fallbackExtensions.Length,
+                        PpEnabledExtensionNames = requiredExtensions != null && requiredCount > 0 ? requiredExtensions : fallbackPtr
                     };
 
                     Check(_vk.CreateInstance(in createInfo, null, out _instance), "create Vulkan instance");
@@ -1225,27 +1269,19 @@ namespace Shared.Rendering.SilkVulkan
             {
                 FreeUtf8(appName);
                 FreeUtf8(engineName);
-                FreeUtf8(surfaceExtension);
-                FreeUtf8(win32SurfaceExtension);
+                FreeUtf8(fallbackSurfaceExtension);
             }
 
             if (!_vk.TryGetInstanceExtension(_instance, out _surfaceApi))
                 throw new InvalidOperationException("VK_KHR_surface is unavailable.");
-
-            if (!_vk.TryGetInstanceExtension(_instance, out _win32SurfaceApi))
-                throw new InvalidOperationException("VK_KHR_win32_surface is unavailable.");
         }
 
         private void CreateSurface()
         {
-            Win32SurfaceCreateInfoKHR createInfo = new Win32SurfaceCreateInfoKHR
-            {
-                SType = StructureType.Win32SurfaceCreateInfoKhr,
-                Hinstance = GetModuleHandle(null),
-                Hwnd = _context.RenderTarget.Handle
-            };
+            IVkSurface vkSurface = _context.RenderTarget.VkSurface
+                ?? throw new InvalidOperationException("The active window host does not provide a Vulkan surface.");
 
-            Check(_win32SurfaceApi.CreateWin32Surface(_instance, in createInfo, null, out _surface), "create Win32 Vulkan surface");
+            _surface = vkSurface.Create<AllocationCallbacks>(_instance.ToHandle(), null).ToSurface();
         }
 
         private void PickPhysicalDevice()
@@ -1660,6 +1696,11 @@ namespace Shared.Rendering.SilkVulkan
             if (capabilities.MaxImageCount > 0 && imageCount > capabilities.MaxImageCount)
                 imageCount = capabilities.MaxImageCount;
 
+            _swapchainSupportsTransferSrc = (capabilities.SupportedUsageFlags & ImageUsageFlags.TransferSrcBit) != 0;
+            ImageUsageFlags swapchainUsage = ImageUsageFlags.ColorAttachmentBit;
+            if (_swapchainSupportsTransferSrc)
+                swapchainUsage |= ImageUsageFlags.TransferSrcBit;
+
             SwapchainCreateInfoKHR createInfo = new SwapchainCreateInfoKHR
             {
                 SType = StructureType.SwapchainCreateInfoKhr,
@@ -1669,7 +1710,7 @@ namespace Shared.Rendering.SilkVulkan
                 ImageColorSpace = surfaceFormat.ColorSpace,
                 ImageExtent = extent,
                 ImageArrayLayers = 1,
-                ImageUsage = ImageUsageFlags.ColorAttachmentBit,
+                ImageUsage = swapchainUsage,
                 ImageSharingMode = SharingMode.Exclusive,
                 PreTransform = capabilities.CurrentTransform,
                 CompositeAlpha = CompositeAlphaFlagsKHR.OpaqueBitKhr,
@@ -3004,6 +3045,7 @@ namespace Shared.Rendering.SilkVulkan
 
         private void DestroySwapchainResources()
         {
+            _lastPresentedTarget = null;
             if (_backBufferTargets != null)
             {
                 foreach (SilkVulkanRenderTarget target in _backBufferTargets)
@@ -3022,7 +3064,7 @@ namespace Shared.Rendering.SilkVulkan
 
         private Size GetTargetSize()
         {
-            Size size = _context.RenderTarget.ClientSize;
+            Size size = _context.RenderTarget.FramebufferSize;
             return new Size(Math.Max(size.Width, 1), Math.Max(size.Height, 1));
         }
 
@@ -3113,11 +3155,11 @@ namespace Shared.Rendering.SilkVulkan
 
         private void ApplyWindowStyle()
         {
-            if (_context?.RenderTarget is not Form renderForm)
+            if (_context?.RenderTarget == null)
                 return;
 
-            renderForm.FormBorderStyle = (RenderingPipelineManager.HostSettings.FullScreen || RenderingPipelineManager.HostSettings.Borderless) ? FormBorderStyle.None : FormBorderStyle.FixedDialog;
-            renderForm.MaximizeBox = false;
+            _context.RenderTarget.IsBorderless = RenderingPipelineManager.HostSettings.Borderless;
+            _context.RenderTarget.IsFullScreen = RenderingPipelineManager.HostSettings.FullScreen;
         }
 
         private bool ApplyWindowBounds(bool forceCenter = false)
@@ -3127,49 +3169,48 @@ namespace Shared.Rendering.SilkVulkan
 
             if (RenderingPipelineManager.HostSettings.FullScreen)
             {
-                if (_context.RenderTarget is not Form renderForm)
+                DisplayMonitorInfo monitor = GetSelectedMonitor();
+                if (monitor == null)
                     return false;
 
-                Screen screen = GetSelectedScreen();
-                string deviceName = screen.DeviceName;
-                Size physicalSize = RenderingPipelineManager.HostSettings.ScaleToPhysical(RenderingPipelineManager.HostSettings.GameSize, screen);
+                string deviceName = monitor.DeviceName;
+                Size physicalSize = RenderingPipelineManager.HostSettings.ScaleToPhysical(RenderingPipelineManager.HostSettings.GameSize, monitor);
 
-                if (!_displayMode.Apply(screen, physicalSize))
+                if (!_displayMode.Apply(monitor, physicalSize))
                     return false;
 
-                screen = DisplayModeManager.GetScreenByDeviceName(deviceName, GetSelectedScreen());
-                renderForm.StartPosition = FormStartPosition.Manual;
-                renderForm.Bounds = RenderingPipelineManager.GetMonitorDisplayBounds(deviceName, screen.Bounds);
+                monitor = DisplayModeManager.GetMonitorByDeviceName(RenderingPipelineManager.GetDisplayMonitors(), deviceName, GetSelectedMonitor());
+                _context.RenderTarget.Bounds = RenderingPipelineManager.GetMonitorDisplayBounds(deviceName, monitor.Bounds);
                 return true;
             }
 
             _displayMode.Restore();
 
-            Screen selectedScreen = GetSelectedScreen();
-            Size physicalWindowSize = RenderingPipelineManager.HostSettings.ScaleToPhysical(RenderingPipelineManager.HostSettings.GameSize, selectedScreen);
+            DisplayMonitorInfo selectedMonitor = GetSelectedMonitor();
+            Size physicalWindowSize = RenderingPipelineManager.HostSettings.ScaleToPhysical(RenderingPipelineManager.HostSettings.GameSize, selectedMonitor);
             if (_context.RenderTarget.ClientSize != physicalWindowSize)
                 _context.RenderTarget.ClientSize = physicalWindowSize;
 
-            if (forceCenter || !IsWindowOnScreen(selectedScreen))
+            if (forceCenter || !IsWindowOnMonitor(selectedMonitor))
                 CenterOnSelectedMonitor(forceCenter);
 
             return true;
         }
 
-        private bool IsWindowOnScreen(Screen screen)
+        private bool IsWindowOnMonitor(DisplayMonitorInfo monitor)
         {
-            if (screen == null || _context?.RenderTarget == null)
+            if (monitor == null || _context?.RenderTarget == null)
                 return false;
 
             Rectangle currentBounds = _context.RenderTarget.Bounds;
-            Rectangle screenBounds = RenderingPipelineManager.GetMonitorDisplayBounds(screen);
+            Rectangle monitorBounds = RenderingPipelineManager.GetMonitorDisplayBounds(monitor);
 
-            return screenBounds.IntersectsWith(currentBounds);
+            return monitorBounds.IntersectsWith(currentBounds);
         }
 
-        private static Screen GetSelectedScreen()
+        private static DisplayMonitorInfo GetSelectedMonitor()
         {
-            return RenderingPipelineManager.GetSelectedScreen();
+            return RenderingPipelineManager.GetSelectedMonitor();
         }
 
         private static byte* ToUtf8(string value)
@@ -3465,14 +3506,6 @@ namespace Shared.Rendering.SilkVulkan
             return Color.FromArgb(255, r, g, b);
         }
 
-        private static bool AppStillIdle => !PeekMessage(out PeekMsg msg, IntPtr.Zero, 0, 0, 0);
-
-        [DllImport("User32.dll", CharSet = CharSet.Auto)]
-        private static extern bool PeekMessage(out PeekMsg msg, IntPtr hWnd, uint messageFilterMin, uint messageFilterMax, uint flags);
-
-        [DllImport("kernel32.dll", CharSet = CharSet.Auto)]
-        private static extern IntPtr GetModuleHandle(string lpModuleName);
-
         [StructLayout(LayoutKind.Sequential)]
         private struct TextureVertex
         {
@@ -3585,17 +3618,6 @@ namespace Shared.Rendering.SilkVulkan
                     InFlightFence = default;
                 }
             }
-        }
-
-        [StructLayout(LayoutKind.Sequential)]
-        private struct PeekMsg
-        {
-            private readonly IntPtr hWnd;
-            private readonly Message msg;
-            private readonly IntPtr wParam;
-            private readonly IntPtr lParam;
-            private readonly uint time;
-            private readonly Point p;
         }
 
     }

@@ -1,7 +1,4 @@
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Imaging;
-using System.Runtime.InteropServices;
+using System;
 
 namespace Shared.Rendering
 {
@@ -9,29 +6,41 @@ namespace Shared.Rendering
     {
         public static byte[] CreateLightData(int width, int height)
         {
-            using (Bitmap image = new Bitmap(width, height, PixelFormat.Format32bppArgb))
+            if (width <= 0 || height <= 0)
+                return Array.Empty<byte>();
+
+            byte[] result = new byte[width * height * 4];
+            float cx = width * 0.5F;
+            float cy = height * 0.5F;
+            float invRx = 1F / Math.Max(0.5F, cx);
+            float invRy = 1F / Math.Max(0.5F, cy);
+
+            for (int y = 0; y < height; y++)
             {
-                using (Graphics graphics = Graphics.FromImage(image))
-                using (GraphicsPath path = new GraphicsPath())
+                float dy = (y + 0.5F - cy) * invRy;
+                float dySq = dy * dy;
+                int row = y * width * 4;
+
+                for (int x = 0; x < width; x++)
                 {
-                    path.AddEllipse(new Rectangle(0, 0, width, height));
-                    using (PathGradientBrush brush = new PathGradientBrush(path))
-                    {
-                        graphics.Clear(Color.FromArgb(0, 0, 0, 0));
-                        brush.SurroundColors = new[] { Color.FromArgb(0, 0, 0, 0) };
-                        brush.CenterColor = Color.FromArgb(255, 200, 200, 200);
-                        graphics.FillPath(brush, path);
-                        graphics.Save();
-                    }
+                    float dx = (x + 0.5F - cx) * invRx;
+                    float distSq = dx * dx + dySq;
+                    if (distSq >= 1F)
+                        continue;
+
+                    float t = 1F - MathF.Sqrt(distSq);
+                    byte rgb = (byte)Math.Clamp((int)MathF.Round(200F * t), 0, 255);
+                    byte alpha = (byte)Math.Clamp((int)MathF.Round(255F * t), 0, 255);
+
+                    int idx = row + x * 4;
+                    result[idx] = rgb;
+                    result[idx + 1] = rgb;
+                    result[idx + 2] = rgb;
+                    result[idx + 3] = alpha;
                 }
-
-                BitmapData data = image.LockBits(new Rectangle(0, 0, width, height), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
-                byte[] result = new byte[width * height * 4];
-                Marshal.Copy(data.Scan0, result, 0, result.Length);
-                image.UnlockBits(data);
-
-                return result;
             }
+
+            return result;
         }
     }
 }

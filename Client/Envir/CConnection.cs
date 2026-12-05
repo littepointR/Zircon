@@ -1,4 +1,4 @@
-﻿using Client.Controls;
+using Client.Controls;
 using Client.Models;
 using Client.Scenes;
 using Client.Scenes.Views;
@@ -13,7 +13,6 @@ using System.IO;
 using System.Linq;
 using System.Net.Sockets;
 using System.Security.Cryptography;
-using System.Windows.Forms;
 using C = Library.Network.ClientPackets;
 using G = Library.Network.GeneralPackets;
 using S = Library.Network.ServerPackets;
@@ -136,7 +135,11 @@ namespace Client.Envir
             byte[] clientHash;
             using (SHA256 sha256 = SHA256.Create())
             {
-                using (FileStream stream = File.OpenRead(Path.ChangeExtension(Application.ExecutablePath, ".dll")))
+                string assemblyPath = typeof(Program).Assembly.Location;
+                if (string.IsNullOrEmpty(assemblyPath) || !File.Exists(assemblyPath))
+                    assemblyPath = Environment.ProcessPath ?? Path.Combine(AppContext.BaseDirectory, "Zircon.dll");
+
+                using (FileStream stream = File.OpenRead(assemblyPath))
                     clientHash = sha256.ComputeHash(stream);
             }
 

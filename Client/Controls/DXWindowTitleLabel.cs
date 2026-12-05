@@ -1,8 +1,6 @@
 using Client.Envir;
 using System;
 using System.Drawing;
-using System.Windows.Forms;
-using Font = System.Drawing.Font;
 
 namespace Client.Controls
 {
