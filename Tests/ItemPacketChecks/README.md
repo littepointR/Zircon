@@ -1,6 +1,6 @@
 # Item packet security checks
 
-Run from the repository root with .NET 10:
+Run from the repository root with .NET 11:
 
 ```powershell
 dotnet run --project Tests/ItemPacketChecks/ItemPacketChecks.csproj -p:BuildInParallel=false

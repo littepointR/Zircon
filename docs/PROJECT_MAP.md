@@ -1,6 +1,6 @@
 # Project map
 
-Authority: `Zircon Server.sln`, each named project's `.csproj`, and its `Program.cs` where executable. Main projects target .NET 10; Windows applications/rendering/plugin contracts use `net10.0-windows8.0`, while LibraryCore, ServerLibrary and ServerCore use `net10.0`.
+Authority: `Zircon Server.sln`, each named project's `.csproj`, and its `Program.cs` where executable. Main projects target .NET 11 (C# 15); Windows applications/rendering/plugin contracts use `net11.0-windows8.0`, while LibraryCore, ServerLibrary and ServerCore use `net11.0`.
 
 ## Direct project dependencies
 

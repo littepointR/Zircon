@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0-windows8.0</TargetFramework>
+    <TargetFramework>net11.0-windows8.0</TargetFramework>
     <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
     <OutputType>WinExe</OutputType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
@@ -42,13 +42,13 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Dapper" Version="2.1.35" />
-    <PackageReference Include="DevExpress.Win" Version="25.2.6" />
-    <PackageReference Include="DevExpress.Win.BonusSkins" Version="25.2.6" />
-    <PackageReference Include="DevExpress.Win.Design" Version="25.2.6" />
-    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="9.0.0" />
+    <PackageReference Include="DevExpress.Win" Version="26.1.7" />
+    <PackageReference Include="DevExpress.Win.BonusSkins" Version="26.1.7" />
+    <PackageReference Include="DevExpress.Win.Design" Version="26.1.7" />
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="System.Data.SqlClient" Version="4.9.0" />
-    <PackageReference Include="System.Runtime.Serialization.Schema" Version="8.0.0" />
+    <PackageReference Include="System.Runtime.Serialization.Schema" Version="11.0.0" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Remove="Views\LocationView.resx" />
