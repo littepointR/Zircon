@@ -5,6 +5,9 @@
     <NoWarn>1701;1702;CA1416</NoWarn>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="Zircon.UnitTests" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="BCnEncoder.Net" Version="2.3.0" />
     <PackageReference Include="Silk.NET.Direct3D11" Version="2.23.0" />
     <PackageReference Include="Silk.NET.Input" Version="2.23.0" />

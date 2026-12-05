@@ -42,6 +42,7 @@ namespace Shared.Rendering
         private bool _shiftDown;
         private bool _ctrlDown;
         private bool _altDown;
+        private MouseButtons _pressedMouseButtons;
         private MouseButton _lastClickButton = MouseButton.Unknown;
         private DateTime _lastClickUtc = DateTime.MinValue;
         private Vector2 _lastClickPos;
@@ -154,7 +155,11 @@ namespace Shared.Rendering
             {
                 _isVisible = value;
                 if (_window != null && _window.IsInitialized)
+                {
                     _window.IsVisible = value;
+                    if (value)
+                        ApplyWindowMode();
+                }
             }
         }
 
@@ -228,9 +233,10 @@ namespace Shared.Rendering
 
         public void Show()
         {
-            IsVisible = true;
+            _isVisible = true;
             EnsureCreated();
             _window.IsVisible = true;
+            ApplyWindowMode();
             PumpEvents();
             RefreshContentScale(raiseEvent: false);
         }
@@ -252,12 +258,28 @@ namespace Shared.Rendering
         {
             EnsureCreated();
             _closeRequested = false;
-            _window.IsVisible = true;
-            _isVisible = true;
+
+            // Size, position, and present the initial frame while hidden so startup never
+            // flashes an uninitialized white top-left rectangle or jumps position.
             PumpEvents();
             RefreshContentScale(raiseEvent: false);
 
             onShown?.Invoke();
+
+            PumpEvents();
+            RefreshContentScale(raiseEvent: false);
+
+            if (!_isDisposed && !_closeRequested && _window != null && _window.IsInitialized && !_window.IsClosing)
+                onTick?.Invoke();
+
+            if (!_isDisposed && !_closeRequested && _window != null && _window.IsInitialized && !_window.IsClosing)
+            {
+                _isVisible = true;
+                _window.IsVisible = true;
+                ApplyWindowMode();
+                PumpEvents();
+                RefreshContentScale(raiseEvent: false);
+            }
 
             while (!_isDisposed && !_closeRequested)
             {
@@ -300,9 +322,12 @@ namespace Shared.Rendering
             DestroyWindowCore();
             CreateAndInitializeWindow();
 
-            _window.IsVisible = wasVisible;
             if (_requestedPosition.HasValue)
                 _window.Position = new Vector2D<int>(_requestedPosition.Value.X, _requestedPosition.Value.Y);
+
+            _window.IsVisible = wasVisible;
+            if (wasVisible)
+                ApplyWindowMode();
 
             PumpEvents();
         }
@@ -370,7 +395,7 @@ namespace Shared.Rendering
                 IsVisible = _isVisible,
                 TopMost = _topMost,
                 WindowBorder = (_isBorderless || _isFullScreen) ? WindowBorder.Hidden : WindowBorder.Fixed,
-                WindowState = _isFullScreen ? WindowState.Fullscreen : WindowState.Normal
+                WindowState = (_isFullScreen && _isVisible) ? WindowState.Fullscreen : WindowState.Normal
             };
 
             if (_requestedPosition.HasValue)
@@ -379,6 +404,7 @@ namespace Shared.Rendering
             _window = Window.Create(options);
             HookWindowEvents(_window);
             _window.Initialize();
+            ApplyNativeBlackBackground();
 
             ApplyWindowIcon();
             AttachInput(_window);
@@ -391,9 +417,20 @@ namespace Shared.Rendering
             if (_window == null || !_window.IsInitialized)
                 return;
 
-            _window.WindowBorder = (_isBorderless || _isFullScreen) ? WindowBorder.Hidden : WindowBorder.Fixed;
-            _window.WindowState = _isFullScreen ? WindowState.Fullscreen : WindowState.Normal;
-            _window.TopMost = _topMost;
+            WindowBorder desiredBorder = (_isBorderless || _isFullScreen) ? WindowBorder.Hidden : WindowBorder.Fixed;
+            if (_window.WindowBorder != desiredBorder)
+                _window.WindowBorder = desiredBorder;
+
+            // Mutating WindowState while hidden triggers glfwRestoreWindow / ShowWindow on Windows.
+            if (_isVisible)
+            {
+                WindowState desiredState = _isFullScreen ? WindowState.Fullscreen : WindowState.Normal;
+                if (_window.WindowState != desiredState)
+                    _window.WindowState = desiredState;
+            }
+
+            if (_window.TopMost != _topMost)
+                _window.TopMost = _topMost;
         }
 
         private void HookWindowEvents(IWindow window)
@@ -430,6 +467,7 @@ namespace Shared.Rendering
                 _shiftDown = false;
                 _ctrlDown = false;
                 _altDown = false;
+                _pressedMouseButtons = MouseButtons.None;
                 SetCursorClipped(false);
                 Deactivated?.Invoke(this, EventArgs.Empty);
             }
@@ -553,7 +591,7 @@ namespace Shared.Rendering
             if (winButton == MouseButtons.None)
                 return;
 
-            MouseDown?.Invoke(this, new MouseEventArgs(winButton, 1, px, py, 0));
+            DispatchMouseDown(winButton, px, py);
         }
 
         private void OnSilkMouseUp(IMouse mouse, MouseButton button)
@@ -563,31 +601,55 @@ namespace Shared.Rendering
             if (winButton == MouseButtons.None)
                 return;
 
-            MouseUp?.Invoke(this, new MouseEventArgs(winButton, 1, px, py, 0));
+            DispatchMouseUp(winButton, button, px, py, mouse.Position);
+        }
 
-            if (px >= 0 && py >= 0 && px < ClientSize.Width && py < ClientSize.Height)
+        internal void DispatchMouseDown(MouseButtons winButton, int px, int py)
+        {
+            if (winButton == MouseButtons.None)
+                return;
+
+            _pressedMouseButtons |= winButton;
+            MouseDown?.Invoke(this, new MouseEventArgs(winButton, 1, px, py, 0));
+        }
+
+        internal void DispatchMouseUp(MouseButtons winButton, MouseButton button, int px, int py, Vector2 rawPosition)
+        {
+            if (winButton == MouseButtons.None)
+                return;
+
+            bool wasPressed = (_pressedMouseButtons & winButton) != 0;
+            _pressedMouseButtons &= ~winButton;
+
+            Size clientSize = ClientSize;
+            bool insideClient = px >= 0 && py >= 0 && px < clientSize.Width && py < clientSize.Height;
+
+            if (wasPressed && insideClient)
             {
                 DateTime now = DateTime.UtcNow;
                 bool isDoubleClick = button == _lastClickButton &&
                                      (now - _lastClickUtc).TotalMilliseconds <= SystemInformation.DoubleClickTime &&
-                                     Math.Abs(mouse.Position.X - _lastClickPos.X) <= 4F &&
-                                     Math.Abs(mouse.Position.Y - _lastClickPos.Y) <= 4F;
-
-                MouseClick?.Invoke(this, new MouseEventArgs(winButton, isDoubleClick ? 2 : 1, px, py, 0));
+                                     Math.Abs(rawPosition.X - _lastClickPos.X) <= 4F &&
+                                     Math.Abs(rawPosition.Y - _lastClickPos.Y) <= 4F;
 
                 if (isDoubleClick)
                 {
-                    MouseDoubleClick?.Invoke(this, new MouseEventArgs(winButton, 2, px, py, 0));
                     _lastClickUtc = DateTime.MinValue;
                     _lastClickButton = MouseButton.Unknown;
+                    MouseDoubleClick?.Invoke(this, new MouseEventArgs(winButton, 2, px, py, 0));
                 }
                 else
                 {
                     _lastClickUtc = now;
                     _lastClickButton = button;
-                    _lastClickPos = mouse.Position;
+                    _lastClickPos = rawPosition;
+                    MouseClick?.Invoke(this, new MouseEventArgs(winButton, 1, px, py, 0));
                 }
             }
+
+            // WinForms fires MouseClick/MouseDoubleClick before MouseUp, so controls
+            // clearing FocusControl inside OnMouseUp do not swallow the first click.
+            MouseUp?.Invoke(this, new MouseEventArgs(winButton, 1, px, py, 0));
         }
 
         private void OnSilkMouseScroll(IMouse mouse, ScrollWheel wheel)
@@ -798,8 +860,43 @@ namespace Shared.Rendering
             RenderingCore.Platform.UiHostBridge.Attach(this);
         }
 
+        private void ApplyNativeBlackBackground()
+        {
+            if (!OperatingSystem.IsWindows())
+                return;
+
+            IntPtr hwnd = NativeWin32Handle;
+            if (hwnd == IntPtr.Zero)
+                return;
+
+            try
+            {
+                IntPtr blackBrush = GetStockObject(4); // BLACK_BRUSH
+                if (blackBrush == IntPtr.Zero)
+                    return;
+
+                if (Environment.Is64BitProcess)
+                    SetClassLongPtrW(hwnd, -10, blackBrush); // GCLP_HBRBACKGROUND
+                else
+                    SetClassLongW(hwnd, -10, blackBrush.ToInt32());
+            }
+            catch
+            {
+            }
+        }
+
+        [DllImport("gdi32.dll")]
+        private static extern IntPtr GetStockObject(int fnObject);
+
+        [DllImport("user32.dll", EntryPoint = "SetClassLongPtrW")]
+        private static extern IntPtr SetClassLongPtrW(IntPtr hWnd, int nIndex, IntPtr dwNewLong);
+
+        [DllImport("user32.dll", EntryPoint = "SetClassLongW")]
+        private static extern uint SetClassLongW(IntPtr hWnd, int nIndex, int dwNewLong);
+
         private void DestroyWindowCore()
         {
+            _pressedMouseButtons = MouseButtons.None;
             DetachInput();
 
             if (_window != null)

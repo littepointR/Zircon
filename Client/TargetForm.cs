@@ -219,6 +219,7 @@ namespace Client
             _host.MouseDown += OnHostMouseDown;
             _host.MouseUp += OnHostMouseUp;
             _host.MouseClick += OnHostMouseClick;
+            _host.MouseDoubleClick += OnHostMouseDoubleClick;
             _host.MouseWheel += OnHostMouseWheel;
             _host.KeyDown += OnHostKeyDown;
             _host.KeyUp += OnHostKeyUp;
@@ -402,6 +403,21 @@ namespace Client
         }
 
         private void OnHostMouseClick(object sender, MouseEventArgs e)
+        {
+            try
+            {
+                e = ToLogicalMouseEventArgs(e);
+                if (DXControl.ActiveScene is GameScene game)
+                    e = game.ToUIMouseEventArgs(e);
+                DXControl.ActiveScene?.OnMouseClick(e);
+            }
+            catch (Exception ex)
+            {
+                CEnvir.SaveException(ex);
+            }
+        }
+
+        private void OnHostMouseDoubleClick(object sender, MouseEventArgs e)
         {
             try
             {

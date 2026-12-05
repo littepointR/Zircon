@@ -57,6 +57,7 @@ namespace Server.Envir
 
             SEnvir.Log(string.Format("[Connection] IP Address:{0}", IPAddress));
 
+            OnNetworkActivity = SEnvir.WakeMainLoop;
             UpdateTimeOut();
             BeginReceive();
 

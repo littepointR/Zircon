@@ -53,6 +53,25 @@ namespace Library.Network
         public ConcurrentQueue<Packet> SendList = new ConcurrentQueue<Packet>();
 
         public EventHandler<Exception> OnException;
+        public Action OnNetworkActivity;
+
+        public bool HasPendingReceive
+        {
+            get
+            {
+                ConcurrentQueue<Packet> receiveList = ReceiveList;
+                return receiveList != null && !receiveList.IsEmpty;
+            }
+        }
+
+        public bool HasPendingSend
+        {
+            get
+            {
+                ConcurrentQueue<Packet> sendList = SendList;
+                return Connected && !Disconnecting && !Sending && sendList != null && !sendList.IsEmpty;
+            }
+        }
 
         private CancellationTokenSource _cts;
         private TaskCompletionSource<Stream> _transportReady;
@@ -189,7 +208,10 @@ namespace Library.Network
                     }
 
                     if (parsedAny)
+                    {
                         UpdateTimeOut();
+                        OnNetworkActivity?.Invoke();
+                    }
 
                     previousUnconsumedLength = buffer.Length;
                     reader.AdvanceTo(buffer.Start, buffer.End);
@@ -259,6 +281,8 @@ namespace Library.Network
                 if (gateAcquired)
                     _writeGate?.Release();
                 Sending = false;
+                if (Connected && SendList != null && !SendList.IsEmpty)
+                    OnNetworkActivity?.Invoke();
             }
         }
 
@@ -399,6 +423,13 @@ namespace Library.Network
 
             if (!Disconnecting && Sending)
                 UpdateTimeOut();
+
+            FlushSendQueue();
+        }
+
+        public void FlushSendQueue()
+        {
+            if (!Connected || Disconnecting || Client == null || !Client.Connected) return;
 
             ConcurrentQueue<Packet> sendList = SendList;
             if (sendList == null || sendList.IsEmpty || Sending) return;

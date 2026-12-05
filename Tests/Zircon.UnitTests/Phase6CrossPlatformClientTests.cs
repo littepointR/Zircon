@@ -17,6 +17,7 @@ using UiTextFormatFlags = Shared.Rendering.UI.TextFormatFlags;
 
 namespace Zircon.UnitTests
 {
+    [Collection("UiHost")]
     public sealed class Phase6CrossPlatformClientTests
     {
         private static string FindRepoRoot()

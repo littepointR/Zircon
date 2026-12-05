@@ -90,7 +90,10 @@ namespace Server.Envir
         public static List<SConnection> Connections = new List<SConnection>();
         public static ConcurrentQueue<SConnection> NewConnections;
 
+        private static readonly AutoResetEvent _mainLoopWakeEvent = new AutoResetEvent(false);
         private static TcpListener _listener, _userCountListener;
+
+        public static void WakeMainLoop() => _mainLoopWakeEvent.Set();
 
         private static void StartNetwork(bool log = true)
         {
@@ -167,7 +170,10 @@ namespace Server.Envir
                     SConnection Connection = new SConnection(client);
 
                     if (Connection.Connected)
+                    {
                         NewConnections?.Enqueue(Connection);
+                        WakeMainLoop();
+                    }
                 }
             }
             catch (SocketException)
@@ -466,6 +472,7 @@ namespace Server.Envir
             _stopRequested = true;
             Thread thread = EnvirThread;
             Started = false;
+            WakeMainLoop();
 
             if (thread == null) return true;
 
@@ -1744,9 +1751,24 @@ namespace Server.Envir
                         }
                     }
 
-                    bool hasTraffic = acceptedConnections || bytesReceived != previousLoopBytesReceived || bytesSent != previousLoopBytesSent;
+                    long flushedBytesSent = 0;
+                    bool hasPendingNetworkWork = false;
+                    for (int i = Connections.Count - 1; i >= 0; i--)
+                    {
+                        if (i >= Connections.Count) continue;
+
+                        SConnection conn = Connections[i];
+                        conn.FlushSendQueue();
+                        flushedBytesSent += conn.TotalBytesSent;
+                        if (conn.HasPendingReceive || conn.HasPendingSend)
+                            hasPendingNetworkWork = true;
+                    }
+
+                    TotalBytesSent = DBytesSent + flushedBytesSent;
+
+                    bool hasTraffic = acceptedConnections || bytesReceived != previousLoopBytesReceived || flushedBytesSent != previousLoopBytesSent;
                     previousLoopBytesReceived = bytesReceived;
-                    previousLoopBytesSent = bytesSent;
+                    previousLoopBytesSent = flushedBytesSent;
                     bool hasRemainingActiveObjects = lastindex >= 0;
                     double tickMs = Stopwatch.GetElapsedTime(tickStartStamp).TotalMilliseconds;
                     CurrentHost?.Telemetry.RecordTick(
@@ -1759,10 +1781,10 @@ namespace Server.Envir
                         TotalBytesReceived,
                         TotalBytesSent);
 
-                    if (Config.IdleLoopSleepMs > 0 && !hasTraffic && !hasRemainingActiveObjects && (NewConnections == null || NewConnections.IsEmpty))
+                    if (Config.IdleLoopSleepMs > 0 && !hasTraffic && !hasPendingNetworkWork && !hasRemainingActiveObjects && (NewConnections == null || NewConnections.IsEmpty))
                     {
                         int sleepMs = Connections.Count == 0 ? Math.Max(Config.IdleLoopSleepMs, 5) : Config.IdleLoopSleepMs;
-                        Thread.Sleep(sleepMs);
+                        _mainLoopWakeEvent.WaitOne(sleepMs);
                     }
                 }
                 catch (Exception ex)

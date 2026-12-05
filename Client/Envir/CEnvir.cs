@@ -164,6 +164,7 @@ namespace Client.Envir
 
             UpdateRealtime();
             UpdateSimulation();
+            Connection?.FlushSendQueue();
             RenderGame();
 
             if (Config.LimitFPS)

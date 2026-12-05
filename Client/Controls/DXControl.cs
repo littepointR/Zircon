@@ -55,11 +55,14 @@ namespace Client.Controls
 
                 _FocusControl?.OnFocus();
 
-                DXTextBox control = value as DXTextBox;
+                if (value != null)
+                {
+                    DXTextBox control = value as DXTextBox;
 
-                if (DXTextBox.ActiveTextBox != null && DXTextBox.ActiveTextBox.KeepFocus && control == null) return;
+                    if (DXTextBox.ActiveTextBox != null && DXTextBox.ActiveTextBox.KeepFocus && control == null) return;
 
-                DXTextBox.ActiveTextBox = value as DXTextBox;
+                    DXTextBox.ActiveTextBox = control;
+                }
             }
         }
         private static DXControl _FocusControl;
@@ -609,6 +612,9 @@ namespace Client.Controls
 
                 if (MouseControl == this)
                     MouseControl = null;
+
+                if (DXTextBox.ActiveTextBox == this)
+                    DXTextBox.ActiveTextBox = null;
             }
 
             IsControlChanged?.Invoke(this, EventArgs.Empty);
