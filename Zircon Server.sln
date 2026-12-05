@@ -9,8 +9,6 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PatchManager", "PatchManage
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Client", "Client\Client.csproj", "{96CA9837-F7B2-4835-BCF9-40D8C8D4981E}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Server", "Server\Server.csproj", "{96AB70CE-1B6A-4511-BDD3-3AADD4DAD15A}"
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ImageManager", "ImageManager\ImageManager.csproj", "{AFE88EDC-61A2-429B-A338-14B3163797F9}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Patcher", "Patcher\Patcher.csproj", "{9D96CE9C-EBA1-4293-B9BD-ADCAB5DFB900}"
@@ -40,6 +38,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Zircon.Persistence.Postgres", "Zircon.Persistence.Postgres\Zircon.Persistence.Postgres.csproj", "{C9030AFF-4687-4F23-96F9-B002D4F369A8}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MirDbToPostgres", "Tools\MirDbToPostgres\MirDbToPostgres.csproj", "{557328FE-CC46-444B-9F5B-DBEC5B109D13}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ServerAdmin", "ServerAdmin\ServerAdmin.csproj", "{40524D8B-8EC1-44DA-88C6-01350A054D56}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -87,18 +87,6 @@ Global
 		{96CA9837-F7B2-4835-BCF9-40D8C8D4981E}.Release|x64.Build.0 = Release|Any CPU
 		{96CA9837-F7B2-4835-BCF9-40D8C8D4981E}.Release|x86.ActiveCfg = Release|Any CPU
 		{96CA9837-F7B2-4835-BCF9-40D8C8D4981E}.Release|x86.Build.0 = Release|Any CPU
-		{96AB70CE-1B6A-4511-BDD3-3AADD4DAD15A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{96AB70CE-1B6A-4511-BDD3-3AADD4DAD15A}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{96AB70CE-1B6A-4511-BDD3-3AADD4DAD15A}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{96AB70CE-1B6A-4511-BDD3-3AADD4DAD15A}.Debug|x64.Build.0 = Debug|Any CPU
-		{96AB70CE-1B6A-4511-BDD3-3AADD4DAD15A}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{96AB70CE-1B6A-4511-BDD3-3AADD4DAD15A}.Debug|x86.Build.0 = Debug|Any CPU
-		{96AB70CE-1B6A-4511-BDD3-3AADD4DAD15A}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{96AB70CE-1B6A-4511-BDD3-3AADD4DAD15A}.Release|Any CPU.Build.0 = Release|Any CPU
-		{96AB70CE-1B6A-4511-BDD3-3AADD4DAD15A}.Release|x64.ActiveCfg = Release|Any CPU
-		{96AB70CE-1B6A-4511-BDD3-3AADD4DAD15A}.Release|x64.Build.0 = Release|Any CPU
-		{96AB70CE-1B6A-4511-BDD3-3AADD4DAD15A}.Release|x86.ActiveCfg = Release|Any CPU
-		{96AB70CE-1B6A-4511-BDD3-3AADD4DAD15A}.Release|x86.Build.0 = Release|Any CPU
 		{AFE88EDC-61A2-429B-A338-14B3163797F9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{AFE88EDC-61A2-429B-A338-14B3163797F9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AFE88EDC-61A2-429B-A338-14B3163797F9}.Debug|x64.ActiveCfg = Debug|Any CPU
@@ -243,6 +231,18 @@ Global
 		{557328FE-CC46-444B-9F5B-DBEC5B109D13}.Release|x64.Build.0 = Release|Any CPU
 		{557328FE-CC46-444B-9F5B-DBEC5B109D13}.Release|x86.ActiveCfg = Release|Any CPU
 		{557328FE-CC46-444B-9F5B-DBEC5B109D13}.Release|x86.Build.0 = Release|Any CPU
+		{40524D8B-8EC1-44DA-88C6-01350A054D56}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{40524D8B-8EC1-44DA-88C6-01350A054D56}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{40524D8B-8EC1-44DA-88C6-01350A054D56}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{40524D8B-8EC1-44DA-88C6-01350A054D56}.Debug|x64.Build.0 = Debug|Any CPU
+		{40524D8B-8EC1-44DA-88C6-01350A054D56}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{40524D8B-8EC1-44DA-88C6-01350A054D56}.Debug|x86.Build.0 = Debug|Any CPU
+		{40524D8B-8EC1-44DA-88C6-01350A054D56}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{40524D8B-8EC1-44DA-88C6-01350A054D56}.Release|Any CPU.Build.0 = Release|Any CPU
+		{40524D8B-8EC1-44DA-88C6-01350A054D56}.Release|x64.ActiveCfg = Release|Any CPU
+		{40524D8B-8EC1-44DA-88C6-01350A054D56}.Release|x64.Build.0 = Release|Any CPU
+		{40524D8B-8EC1-44DA-88C6-01350A054D56}.Release|x86.ActiveCfg = Release|Any CPU
+		{40524D8B-8EC1-44DA-88C6-01350A054D56}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

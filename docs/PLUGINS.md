@@ -2,20 +2,20 @@
 
 ## Supported surface
 
-Authority: `PluginCore/PluginLoader.cs`, `IPluginStart.cs`, `IPluginType.cs`, `AbstractStart.cs`, `AbstractPlugin.cs`, `Types`, `Events`, `GridActions.cs`; consumers `Server/SMain.cs` and `PluginStandalone/Program.cs`.
+Authority: `PluginCore/PluginLoader.cs`, `IPluginStart.cs`, `IPluginType.cs`, `AbstractStart.cs`, `AbstractPlugin.cs`, `Types`, `Events`, `GridActions.cs`; active standalone consumer `PluginStandalone/Program.cs` (the legacy WinForms `Server/SMain.cs` host was retired alongside DevExpress in Phase 4).
 
-This is a server-editor extension mechanism. The inspected contracts expose menus, forms, logs, map viewing and supported grid row actions. They do not establish general hooks for every combat event or a client mod loader. Server gameplay's `Envir/Events` is a separate mechanism.
+This is a legacy plugin extension mechanism. The inspected contracts expose menus (`ToolStripMenuItem` in `Helpers/RibbonHelper.cs`), forms, logs, map viewing and framework-neutral row action descriptors (`PluginGridActionRegistry` in `GridActions.cs`). They do not establish general hooks for every combat event or a client mod loader. Server gameplay's `Envir/Events` is a separate mechanism.
 
 ## Discovery and lifecycle
 
 ```text
-SMain constructs/initializes editor Session and subscribes loader events
-→ PluginLoader.LoadPlugins(ribbon page, Session)
+PluginStandalone (or external WinForms host) constructs/initializes plugin host
+→ PluginLoader.LoadPlugins(menu/strip host, Session)
 → current directory Plugin.*.dll files
 → Assembly.LoadFrom(file)
 → type named <filename without extension>.Start implementing IPluginStart
 → Activator.CreateInstance; attach forwarded events; add to Plugins
-→ assign Session; Type.SetupMenu(plugin page)
+→ assign Session; Type.SetupMenu(host menu component)
 ```
 
 `LoadPlugin` catches and logs errors and returns null on failure. Its lookup is a naming contract, not a scan for arbitrary interface implementations. `PluginLoader.Instance` owns the loaded start objects. The shown loader provides no unload/hot-reload lifecycle; do not promise one from these contracts.
@@ -29,11 +29,9 @@ SMain constructs/initializes editor Session and subscribes loader events
 | `IPluginStart` | Entry contract with Type, Session, names, log/view/map events |
 | `Types/IPluginForm.cs` | `SupportsStandaloneLoading`, `CreateStandaloneForm` |
 | `Types/IPluginMessage.cs` | Optional `ReceiveMessage(object value)` contract; inspect actual callers before assuming gameplay delivery |
-| `Helpers/RibbonHelper.cs` | Existing DevExpress ribbon construction helper |
-| `GridActions.cs` | Optional `IPluginGridActionProvider.GetGridActions(Type)` → actions with key/caption/predicate/Execute and row/owner context |
+| `Helpers/RibbonHelper.cs` | Native WinForms `ToolStripMenuItem` menu/item construction helper (DevExpress Ribbon/BarItem dependencies removed in Phase 4) |
+| `GridActions.cs` | Optional `IPluginGridActionProvider.GetGridActions(Type)` + framework-neutral `PluginGridActionRegistry` |
 
-`PluginGridActionBinder.Attach` enumerates current plugins, asks eligible providers for actions for a row type, and attaches them to a supported grid. Concrete consumers are `Server/Views/MonsterInfoView.cs` and `Server/Views/DungeonInfoView.cs`. Do not assume every grid offers the hook. Setup order matters because it enumerates loaded plugin instances.
-
-The [integrated host example](CANONICAL_EXAMPLES.md#plugin-host-integration) is `Server/SMain.cs`. `PluginStandalone/Program.cs` is the canonical alternate host: reads App.config's `Plugin` key, loads that file, requires IPluginForm with standalone support, and runs its returned Form. It calls LoadPlugin directly, so it does not perform integrated Session assignment/menu setup.
+`PluginStandalone/Program.cs` is the active canonical host: reads App.config's `Plugin` key, loads that file, requires `IPluginForm` with standalone support, and runs its returned `Form`. It calls `LoadPlugin` directly without the legacy integrated `SMain` editor session. For content & operator extensions in `.NET 11`, prefer extending [ServerAdmin](../ServerAdmin/Program.cs) services and Razor pages ([ADMIN_WEB.md](ADMIN_WEB.md)).
 
 Needs verification: no concrete `Plugin.*` extension implementation is included in the main solution. Validate a third-party plugin's naming, runtime/dependency compatibility, standalone initialization and cleanup from its own source before using it as a canonical implementation.

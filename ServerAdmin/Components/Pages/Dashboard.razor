@@ -1,0 +1,199 @@
+@page "/"
+@implements IDisposable
+@inject AdminDatabaseService Db
+@inject TelemetryBroadcasterService Telemetry
+
+<PageTitle>Dashboard — Zircon Admin</PageTitle>
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Server Telemetry &amp; Control</h1>
+        <p class="page-subtitle">Real-time PostgreSQL 17, ServerCore TCP probe, and System.snapshot operations.</p>
+    </div>
+    <div class="toolbar">
+        <button class="btn" @onclick="RefreshNow" disabled="@_busy">Refresh Telemetry</button>
+        <button class="btn" @onclick="ReloadSession" disabled="@_busy">Reload DB Cache</button>
+        <button class="btn btn-primary" @onclick="PublishSnapshot" disabled="@_busy">Publish System.snapshot</button>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(_statusMessage))
+{
+    <div class="alert @(_statusError ? "alert-bad" : "alert-ok")">@_statusMessage</div>
+}
+
+<div class="grid-cards">
+    <div class="card">
+        <div class="card-label">PostgreSQL 17 Health</div>
+        <div class="card-value">@(_snap?.PostgresConnected == true ? $"{_snap.PostgresLatencyMs} ms" : "OFFLINE")</div>
+        <div class="card-foot">@(_snap?.PostgresVersion ?? "Connecting...") • DB @(_snap?.DatabaseSizePretty ?? "0 B")</div>
+    </div>
+
+    <div class="card">
+        <div class="card-label">ServerCore TCP (:7000)</div>
+        <div class="card-value">@(_snap?.ServerCoreReachable == true ? $"{_snap.ServerCoreLatencyMs} ms" : "UNREACHABLE")</div>
+        <div class="card-foot">@(_snap?.ServerCoreHost ?? "127.0.0.1"):@(_snap?.ServerCorePort ?? 7000)</div>
+    </div>
+
+    <div class="card">
+        <div class="card-label">System Version</div>
+        <div class="card-value">@(_snap?.SystemVersion ?? "...")</div>
+        <div class="card-foot">@(_snap?.SystemTableCount ?? 0) tables • @((_snap?.SystemRowCount ?? 0).ToString("N0")) rows</div>
+    </div>
+
+    <div class="card">
+        <div class="card-label">Player Universe</div>
+        <div class="card-value">@(_snap?.AccountCount ?? 0) / @(_snap?.CharacterCount ?? 0)</div>
+        <div class="card-foot">@(_snap?.UserTableCount ?? 0) tables • @(_snap?.GuildCount ?? 0) guilds • @(_snap?.MailCount ?? 0) mails</div>
+    </div>
+
+    <div class="card">
+        <div class="card-label">Localization Entries</div>
+        <div class="card-value">@((_snap?.LocalizationCount ?? 0).ToString("N0"))</div>
+        <div class="card-foot">Stored in system.localization_entries</div>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h2 class="panel-title">Largest System &amp; User Collections</h2>
+        <span class="badge badge-muted">Auto-updates via Telemetry Loop</span>
+    </div>
+
+    @if (_topTables == null)
+    {
+        <p>Loading schema inventory...</p>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Schema</th>
+                        <th>Table</th>
+                        <th>Category</th>
+                        <th>Rows</th>
+                        <th>High Water</th>
+                        <th>Identity</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (TableDescriptor t in _topTables)
+                    {
+                        <tr>
+                            <td><span class="badge @(t.IsSystemData ? "badge-muted" : "badge-warn")">@t.Schema</span></td>
+                            <td class="mono">@t.Name</td>
+                            <td>@t.Category</td>
+                            <td class="mono">@t.RowCount.ToString("N0")</td>
+                            <td class="mono">@t.HighWaterIndex</td>
+                            <td class="mono">@t.IdentityField</td>
+                            <td>
+                                @if (t.IsSystemData)
+                                {
+                                    <a class="btn btn-sm" href="/system/@t.Name">Inspect</a>
+                                }
+                                else
+                                {
+                                    <a class="btn btn-sm" href="/users">Manage</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@code {
+    private ServerTelemetrySnapshot _snap;
+    private List<TableDescriptor> _topTables;
+    private bool _busy;
+    private string _statusMessage;
+    private bool _statusError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _snap = Telemetry.LatestSnapshot ?? await Telemetry.PollNowAsync();
+        Telemetry.SnapshotChanged += OnSnapshotChanged;
+        await LoadTablesAsync();
+    }
+
+    private async Task LoadTablesAsync()
+    {
+        IReadOnlyList<TableDescriptor> all = await Db.GetTableDescriptorsAsync(includeUsers: true);
+        _topTables = all.OrderByDescending(t => t.RowCount).Take(16).ToList();
+    }
+
+    private void OnSnapshotChanged(ServerTelemetrySnapshot snap)
+    {
+        _snap = snap;
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    private async Task RefreshNow()
+    {
+        _busy = true;
+        try
+        {
+            _snap = await Telemetry.PollNowAsync();
+            await LoadTablesAsync();
+            _statusMessage = $"Telemetry refreshed at {DateTime.UtcNow:HH:mm:ss} UTC.";
+            _statusError = false;
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task ReloadSession()
+    {
+        _busy = true;
+        try
+        {
+            await Db.ReloadSessionAsync();
+            _snap = await Telemetry.PollNowAsync();
+            await LoadTablesAsync();
+            _statusMessage = "Reloaded MirDB in-memory session from PostgreSQL.";
+            _statusError = false;
+        }
+        catch (Exception ex)
+        {
+            _statusMessage = $"Reload failed: {ex.Message}";
+            _statusError = true;
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task PublishSnapshot()
+    {
+        _busy = true;
+        try
+        {
+            PublishSnapshotResult result = await Db.PublishSystemSnapshotAsync();
+            _snap = await Telemetry.PollNowAsync();
+            _statusMessage = $"{result.Message} -> {result.OutputPath}";
+            _statusError = false;
+        }
+        catch (Exception ex)
+        {
+            _statusMessage = $"Publish failed: {ex.Message}";
+            _statusError = true;
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    public void Dispose()
+    {
+        Telemetry.SnapshotChanged -= OnSnapshotChanged;
+    }
+}

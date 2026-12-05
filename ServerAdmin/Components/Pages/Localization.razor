@@ -1,0 +1,219 @@
+@page "/localization"
+@inject AdminDatabaseService Db
+
+<PageTitle>Localization — Zircon Admin</PageTitle>
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Localization Strings</h1>
+        <p class="page-subtitle">Browse and edit system.localization_entries overrides by locale and entity type.</p>
+    </div>
+    <div class="toolbar">
+        <button class="btn btn-primary" @onclick="OpenNewModal">+ Add Entry</button>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(_status))
+{
+    <div class="alert @(_statusError ? "alert-bad" : "alert-ok")">@_status</div>
+}
+
+<div class="panel">
+    <div class="toolbar" style="margin-bottom:14px;">
+        <select class="select" value="@_localeFilter" @onchange="OnLocaleChanged">
+            <option value="">All Locales</option>
+            @foreach (string loc in _result?.Locales ?? Array.Empty<string>())
+            {
+                <option value="@loc">@loc</option>
+            }
+        </select>
+
+        <select class="select" value="@_entityFilter" @onchange="OnEntityChanged">
+            <option value="">All Entity Types</option>
+            @foreach (string et in _result?.EntityTypes ?? Array.Empty<string>())
+            {
+                <option value="@et">@et</option>
+            }
+        </select>
+
+        <input class="input" style="min-width:260px;" placeholder="Search field, index, or translated value..." @bind="_search" @bind:event="oninput" />
+        <button class="btn" @onclick="() => LoadAsync(1)">Apply Filter</button>
+    </div>
+
+    @if (_result != null)
+    {
+        <div class="table-wrap" style="max-height:62vh;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Actions</th>
+                        <th>Locale</th>
+                        <th>EntityType</th>
+                        <th>Index</th>
+                        <th>FieldName</th>
+                        <th>Localized Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (LocalizationRecord r in _result.Records)
+                    {
+                        <tr>
+                            <td>
+                                <button class="btn btn-sm" @onclick="() => OpenEditModal(r)">Edit</button>
+                                <button class="btn btn-sm btn-danger" @onclick="() => DeleteAsync(r)">Del</button>
+                            </td>
+                            <td><span class="badge badge-warn">@r.Locale</span></td>
+                            <td class="mono">@r.EntityType</td>
+                            <td class="mono">@r.EntityIndex</td>
+                            <td class="mono">@r.FieldName</td>
+                            <td>@r.Value</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="toolbar" style="margin-top:12px; justify-content:space-between;">
+            <span class="page-subtitle">Showing @_result.Records.Count of @_result.TotalCount entries (Page @_page / @_TotalPages)</span>
+            <div class="toolbar">
+                <button class="btn btn-sm" disabled="@(_page <= 1)" @onclick="() => LoadAsync(_page - 1)">Prev</button>
+                <button class="btn btn-sm" disabled="@(_page >= _TotalPages)" @onclick="() => LoadAsync(_page + 1)">Next</button>
+            </div>
+        </div>
+    }
+</div>
+
+@if (_modalOpen)
+{
+    <div class="modal-backdrop" @onclick="CloseModal">
+        <div class="drawer" @onclick:stopPropagation="true">
+            <div class="drawer-header">
+                <h3 class="panel-title">Edit Localization Entry</h3>
+                <button class="btn btn-sm" @onclick="CloseModal">Close</button>
+            </div>
+            <div class="drawer-body">
+                <div class="field-row">
+                    <div class="field-label">Entity Type</div>
+                    <input class="input" @bind="_editEntityType" />
+                </div>
+                <div class="field-row">
+                    <div class="field-label">Entity Index</div>
+                    <input class="input mono" type="number" @bind="_editEntityIndex" />
+                </div>
+                <div class="field-row">
+                    <div class="field-label">Field Name</div>
+                    <input class="input" @bind="_editFieldName" />
+                </div>
+                <div class="field-row">
+                    <div class="field-label">Locale</div>
+                    <input class="input" @bind="_editLocale" />
+                </div>
+                <div class="field-row">
+                    <div class="field-label">Translated Value</div>
+                    <textarea class="textarea" rows="4" @bind="_editValue"></textarea>
+                </div>
+            </div>
+            <div class="drawer-footer">
+                <button class="btn" @onclick="CloseModal">Cancel</button>
+                <button class="btn btn-primary" @onclick="SaveAsync">Save Entry</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private LocalizationPageResult _result;
+    private string _localeFilter = string.Empty;
+    private string _entityFilter = string.Empty;
+    private string _search = string.Empty;
+    private int _page = 1;
+    private const int PageSize = 50;
+    private string _status;
+    private bool _statusError;
+
+    private bool _modalOpen;
+    private string _editEntityType = "ItemInfo";
+    private int _editEntityIndex;
+    private string _editFieldName = "ItemName";
+    private string _editLocale = "zh-CN";
+    private string _editValue = string.Empty;
+
+    private int _TotalPages => _result == null || _result.TotalCount == 0
+        ? 1
+        : (int)Math.Ceiling(_result.TotalCount / (double)PageSize);
+
+    protected override async Task OnInitializedAsync() => await LoadAsync(1);
+
+    private async Task LoadAsync(int targetPage)
+    {
+        _page = Math.Max(1, targetPage);
+        _result = await Db.GetLocalizationsAsync(_localeFilter, _entityFilter, _search, _page, PageSize);
+    }
+
+    private async Task OnLocaleChanged(ChangeEventArgs e)
+    {
+        _localeFilter = e.Value?.ToString() ?? string.Empty;
+        await LoadAsync(1);
+    }
+
+    private async Task OnEntityChanged(ChangeEventArgs e)
+    {
+        _entityFilter = e.Value?.ToString() ?? string.Empty;
+        await LoadAsync(1);
+    }
+
+    private void OpenNewModal()
+    {
+        _editEntityType = "ItemInfo";
+        _editEntityIndex = 1;
+        _editFieldName = "ItemName";
+        _editLocale = "zh-CN";
+        _editValue = string.Empty;
+        _modalOpen = true;
+    }
+
+    private void OpenEditModal(LocalizationRecord r)
+    {
+        _editEntityType = r.EntityType;
+        _editEntityIndex = r.EntityIndex;
+        _editFieldName = r.FieldName;
+        _editLocale = r.Locale;
+        _editValue = r.Value;
+        _modalOpen = true;
+    }
+
+    private void CloseModal() => _modalOpen = false;
+
+    private async Task SaveAsync()
+    {
+        try
+        {
+            await Db.UpsertLocalizationAsync(new LocalizationRecord(_editEntityType, _editEntityIndex, _editFieldName, _editLocale, _editValue));
+            _status = $"Saved {_editLocale} translation for {_editEntityType} #{_editEntityIndex}.{_editFieldName}.";
+            _statusError = false;
+            _modalOpen = false;
+            await LoadAsync(_page);
+        }
+        catch (Exception ex)
+        {
+            _status = ex.Message;
+            _statusError = true;
+        }
+    }
+
+    private async Task DeleteAsync(LocalizationRecord r)
+    {
+        try
+        {
+            await Db.DeleteLocalizationAsync(r.EntityType, r.EntityIndex, r.FieldName, r.Locale);
+            _status = $"Deleted {r.Locale} entry for {r.EntityType} #{r.EntityIndex}.{r.FieldName}.";
+            _statusError = false;
+            await LoadAsync(_page);
+        }
+        catch (Exception ex)
+        {
+            _status = ex.Message;
+            _statusError = true;
+        }
+    }
+}

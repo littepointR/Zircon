@@ -1,0 +1,404 @@
+@page "/system"
+@page "/system/{TableName}"
+@inject AdminDatabaseService Db
+
+<PageTitle>System Tables — Zircon Admin</PageTitle>
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">System Tables Editor</h1>
+        <p class="page-subtitle">Manage all @(_tables?.Count ?? 80) PostgreSQL-backed SystemModels collections, export JSON, and publish client snapshots.</p>
+    </div>
+    <div class="toolbar">
+        @if (_selectedTable != null)
+        {
+            <a class="btn" href="/api/system/@_selectedTable.Name/export" target="_blank">Export JSON</a>
+            @if (!_selectedTable.IsReadOnly)
+            {
+                <button class="btn" @onclick="OpenCreateDrawer">+ New @_selectedTable.Name</button>
+            }
+        }
+        <button class="btn btn-primary" @onclick="PublishSnapshot" disabled="@_busy">Publish System.snapshot</button>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(_statusMessage))
+{
+    <div class="alert @(_statusError ? "alert-bad" : "alert-ok")">@_statusMessage</div>
+}
+
+<div class="split-grid">
+    <div class="panel">
+        <div class="panel-header">
+            <h3 class="panel-title">Tables (@(_FilteredTables.Count()))</h3>
+        </div>
+        <input class="input" style="width:100%; margin-bottom:10px;" placeholder="Filter tables..." @bind="_tableFilter" @bind:event="oninput" />
+
+        <div class="list-scroll">
+            @foreach (TableDescriptor t in _FilteredTables)
+            {
+                <button class="list-btn @(t.Name == _selectedTable?.Name ? "active" : "")" @onclick="() => SelectTableAsync(t.Name)">
+                    <span>@t.Name</span>
+                    <span class="badge badge-muted">@t.RowCount</span>
+                </button>
+            }
+        </div>
+    </div>
+
+    <div class="panel" style="min-width:0;">
+        @if (_selectedTable == null)
+        {
+            <p>Select a system table from the left panel.</p>
+        }
+        else
+        {
+            <div class="panel-header">
+                <div>
+                    <h2 class="panel-title">@_selectedTable.Name <span class="badge badge-muted">@_selectedTable.Category</span></h2>
+                    <div class="page-subtitle">Identity: <span class="mono">@_selectedTable.IdentityField</span> • Total matching: @(_pageResult?.TotalCount ?? 0)</div>
+                </div>
+                <div class="toolbar">
+                    <input class="input" placeholder="Search rows..." @bind="_rowSearch" @bind:event="oninput" @onkeyup="OnSearchKeyUp" />
+                    <button class="btn" @onclick="() => LoadRowsAsync(1)">Search</button>
+                </div>
+            </div>
+
+            @if (_pageResult != null)
+            {
+                <div class="table-wrap" style="max-height:60vh;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Actions</th>
+                                <th>Index</th>
+                                @foreach (ColumnDescriptor col in _PreviewColumns)
+                                {
+                                    <th>@col.Name</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (RowViewDto row in _pageResult.Rows)
+                            {
+                                <tr>
+                                    <td>
+                                        <button class="btn btn-sm" @onclick="() => OpenEditDrawer(row)">Edit</button>
+                                        @if (!_selectedTable.IsReadOnly)
+                                        {
+                                            <button class="btn btn-sm btn-danger" @onclick="() => DeleteRowAsync(row.Index)">Del</button>
+                                        }
+                                    </td>
+                                    <td class="mono">@row.Index</td>
+                                    @foreach (ColumnDescriptor col in _PreviewColumns)
+                                    {
+                                        string val = row.Values.GetValueOrDefault(col.Name, string.Empty);
+                                        string fkLabel = row.ForeignLabels.GetValueOrDefault(col.Name);
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(fkLabel))
+                                            {
+                                                <span class="badge badge-muted" title="Index #@val">@fkLabel</span>
+                                            }
+                                            else
+                                            {
+                                                <span>@(val.Length > 48 ? val[..48] + "..." : val)</span>
+                                            }
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="toolbar" style="margin-top:12px; justify-content:space-between;">
+                    <span class="page-subtitle">Page @_page of @_TotalPages (@_pageResult.TotalCount rows)</span>
+                    <div class="toolbar">
+                        <button class="btn btn-sm" disabled="@(_page <= 1)" @onclick="() => LoadRowsAsync(_page - 1)">Prev</button>
+                        <button class="btn btn-sm" disabled="@(_page >= _TotalPages)" @onclick="() => LoadRowsAsync(_page + 1)">Next</button>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@if (_drawerOpen && _selectedTable != null)
+{
+    <div class="modal-backdrop" @onclick="CloseDrawer">
+        <div class="drawer" @onclick:stopPropagation="true">
+            <div class="drawer-header">
+                <h3 class="panel-title">@(_isCreating ? $"Create {_selectedTable.Name}" : $"Edit {_selectedTable.Name} #{_editingIndex}")</h3>
+                <button class="btn btn-sm" @onclick="CloseDrawer">Close</button>
+            </div>
+            <div class="drawer-body">
+                @if (!string.IsNullOrWhiteSpace(_drawerError))
+                {
+                    <div class="alert alert-bad">@_drawerError</div>
+                }
+                @foreach (ColumnDescriptor col in _selectedTable.Columns)
+                {
+                    if (col.IsPrimaryKey && _isCreating) continue;
+                    string current = _editFields.GetValueOrDefault(col.Name, string.Empty);
+
+                    <div class="field-row">
+                        <div class="field-label">
+                            <div><strong>@col.Name</strong></div>
+                            <div class="mono">@col.DisplayType</div>
+                        </div>
+                        <div>
+                            @if (col.IsReadOnly)
+                            {
+                                <input class="input mono" style="width:100%; opacity:0.65;" value="@current" readonly />
+                            }
+                            else if (col.EnumOptions.Count > 0)
+                            {
+                                <select class="select" style="width:100%;" value="@current" @onchange="e => SetEditField(col.Name, e.Value?.ToString())">
+                                    @foreach (string opt in col.EnumOptions)
+                                    {
+                                        <option value="@opt">@opt</option>
+                                    }
+                                </select>
+                            }
+                            else if (col.PropertyTypeName == "Boolean")
+                            {
+                                <select class="select" style="width:100%;" value="@current" @onchange="e => SetEditField(col.Name, e.Value?.ToString())">
+                                    <option value="false">false</option>
+                                    <option value="true">true</option>
+                                </select>
+                            }
+                            else if (col.IsForeignKey && _fkCache.TryGetValue(col.ForeignTypeName, out IReadOnlyList<ForeignKeyOptionDto> fkOpts))
+                            {
+                                <div style="display:flex; gap:6px;">
+                                    <select class="select" style="flex:1;" value="@current" @onchange="e => SetEditField(col.Name, e.Value?.ToString())">
+                                        <option value="">(None / 0)</option>
+                                        @foreach (ForeignKeyOptionDto opt in fkOpts)
+                                        {
+                                            <option value="@opt.Index.ToString()">@opt.Label</option>
+                                        }
+                                    </select>
+                                    <input class="input mono" style="width:84px;" placeholder="Index" value="@current" @onchange="e => SetEditField(col.Name, e.Value?.ToString())" />
+                                </div>
+                            }
+                            else if (col.DisplayType == "Stats" || col.DisplayType == "Point[]" || current.Length > 80)
+                            {
+                                <textarea class="textarea mono" rows="3" style="width:100%;" value="@current" @onchange="e => SetEditField(col.Name, e.Value?.ToString())"></textarea>
+                            }
+                            else
+                            {
+                                <input class="input" style="width:100%;" value="@current" @onchange="e => SetEditField(col.Name, e.Value?.ToString())" />
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="drawer-footer">
+                <button class="btn" @onclick="CloseDrawer">Cancel</button>
+                <button class="btn btn-primary" @onclick="SaveDrawerAsync" disabled="@_busy">Save to PostgreSQL</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public string TableName { get; set; }
+
+    private List<TableDescriptor> _tables = new();
+    private TableDescriptor _selectedTable;
+    private TablePageResult _pageResult;
+    private string _tableFilter = string.Empty;
+    private string _rowSearch = string.Empty;
+    private int _page = 1;
+    private const int PageSize = 40;
+    private bool _busy;
+    private string _statusMessage;
+    private bool _statusError;
+
+    private bool _drawerOpen;
+    private bool _isCreating;
+    private int _editingIndex;
+    private string _drawerError;
+    private Dictionary<string, string> _editFields = new();
+    private readonly Dictionary<string, IReadOnlyList<ForeignKeyOptionDto>> _fkCache = new();
+
+    private IEnumerable<TableDescriptor> _FilteredTables =>
+        string.IsNullOrWhiteSpace(_tableFilter)
+            ? _tables
+            : _tables.Where(t => t.Name.Contains(_tableFilter.Trim(), StringComparison.OrdinalIgnoreCase) ||
+                                 t.Category.Contains(_tableFilter.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    private IEnumerable<ColumnDescriptor> _PreviewColumns =>
+        _selectedTable?.Columns.Where(c => !c.IsPrimaryKey).Take(8) ?? Enumerable.Empty<ColumnDescriptor>();
+
+    private int _TotalPages => _pageResult == null || _pageResult.TotalCount == 0
+        ? 1
+        : (int)Math.Ceiling(_pageResult.TotalCount / (double)PageSize);
+
+    protected override async Task OnInitializedAsync()
+    {
+        IReadOnlyList<TableDescriptor> list = await Db.GetTableDescriptorsAsync(includeUsers: false);
+        _tables = list.ToList();
+
+        string initial = !string.IsNullOrWhiteSpace(TableName)
+            ? TableName
+            : (_tables.FirstOrDefault(t => t.Name == "ItemInfo")?.Name ?? _tables.FirstOrDefault()?.Name);
+
+        if (!string.IsNullOrWhiteSpace(initial))
+            await SelectTableAsync(initial);
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (!string.IsNullOrWhiteSpace(TableName) &&
+            _tables.Count > 0 &&
+            !string.Equals(_selectedTable?.Name, TableName, StringComparison.OrdinalIgnoreCase))
+        {
+            await SelectTableAsync(TableName);
+        }
+    }
+
+    private async Task SelectTableAsync(string name)
+    {
+        _selectedTable = _tables.FirstOrDefault(t => string.Equals(t.Name, name, StringComparison.OrdinalIgnoreCase));
+        _rowSearch = string.Empty;
+        _drawerOpen = false;
+        await LoadRowsAsync(1);
+    }
+
+    private async Task LoadRowsAsync(int targetPage)
+    {
+        if (_selectedTable == null) return;
+        _page = Math.Max(1, targetPage);
+        _pageResult = await Db.QueryTableRowsAsync(_selectedTable.Name, _rowSearch, _page, PageSize);
+    }
+
+    private async Task OnSearchKeyUp(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+            await LoadRowsAsync(1);
+    }
+
+    private async Task OpenCreateDrawer()
+    {
+        if (_selectedTable == null) return;
+        _isCreating = true;
+        _editingIndex = 0;
+        _drawerError = null;
+        _editFields = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (ColumnDescriptor col in _selectedTable.Columns)
+        {
+            if (col.IsPrimaryKey || col.IsReadOnly) continue;
+            _editFields[col.Name] = col.EnumOptions.Count > 0
+                ? col.EnumOptions[0]
+                : (col.PropertyTypeName == "Boolean" ? "false" : string.Empty);
+        }
+        await PreloadForeignKeyOptionsAsync();
+        _drawerOpen = true;
+    }
+
+    private async Task OpenEditDrawer(RowViewDto row)
+    {
+        _isCreating = false;
+        _editingIndex = row.Index;
+        _drawerError = null;
+        _editFields = new Dictionary<string, string>(row.Values, StringComparer.Ordinal);
+        await PreloadForeignKeyOptionsAsync();
+        _drawerOpen = true;
+    }
+
+    private async Task PreloadForeignKeyOptionsAsync()
+    {
+        if (_selectedTable == null) return;
+        foreach (ColumnDescriptor col in _selectedTable.Columns)
+        {
+            if (!col.IsForeignKey || string.IsNullOrEmpty(col.ForeignTypeName)) continue;
+            if (_fkCache.ContainsKey(col.ForeignTypeName)) continue;
+            _fkCache[col.ForeignTypeName] = await Db.GetForeignKeyOptionsAsync(col.ForeignTypeName, limit: 250);
+        }
+    }
+
+    private void CloseDrawer()
+    {
+        _drawerOpen = false;
+        _drawerError = null;
+    }
+
+    private void SetEditField(string key, string value)
+        => _editFields[key] = value ?? string.Empty;
+
+    private async Task SaveDrawerAsync()
+    {
+        if (_selectedTable == null) return;
+        _busy = true;
+        _drawerError = null;
+        try
+        {
+            if (_isCreating)
+            {
+                RowViewDto created = await Db.CreateSystemRowAsync(_selectedTable.Name, _editFields);
+                _statusMessage = $"Created {_selectedTable.Name} #{created.Index} in PostgreSQL.";
+            }
+            else
+            {
+                RowViewDto updated = await Db.UpdateSystemRowAsync(_selectedTable.Name, _editingIndex, _editFields);
+                _statusMessage = $"Updated {_selectedTable.Name} #{updated.Index} in PostgreSQL.";
+            }
+            _statusError = false;
+            _drawerOpen = false;
+            _tables = (await Db.GetTableDescriptorsAsync(includeUsers: false)).ToList();
+            _selectedTable = _tables.FirstOrDefault(t => t.Name == _selectedTable.Name);
+            await LoadRowsAsync(_page);
+        }
+        catch (Exception ex)
+        {
+            _drawerError = ex.Message;
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task DeleteRowAsync(int index)
+    {
+        if (_selectedTable == null) return;
+        _busy = true;
+        try
+        {
+            await Db.DeleteSystemRowAsync(_selectedTable.Name, index);
+            _statusMessage = $"Deleted {_selectedTable.Name} #{index}.";
+            _statusError = false;
+            _tables = (await Db.GetTableDescriptorsAsync(includeUsers: false)).ToList();
+            _selectedTable = _tables.FirstOrDefault(t => t.Name == _selectedTable.Name);
+            await LoadRowsAsync(_page);
+        }
+        catch (Exception ex)
+        {
+            _statusMessage = $"Delete failed: {ex.Message}";
+            _statusError = true;
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task PublishSnapshot()
+    {
+        _busy = true;
+        try
+        {
+            PublishSnapshotResult res = await Db.PublishSystemSnapshotAsync();
+            _statusMessage = $"{res.Message} -> {res.OutputPath}";
+            _statusError = false;
+        }
+        catch (Exception ex)
+        {
+            _statusMessage = $"Publish failed: {ex.Message}";
+            _statusError = true;
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+}

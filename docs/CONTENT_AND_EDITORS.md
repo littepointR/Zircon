@@ -1,30 +1,23 @@
 # Content, editors and distribution
 
-## Game data editing is in Server
+## Game data editing is in ServerAdmin
 
-`Server/Program.cs → Server/SMain.cs` hosts DevExpress views and creates a **System-mode editor Session**. `ServerLibrary/Envir/SEnvir.cs` creates the simulation's Users-mode Session, which also reads system definitions. Do not confuse those independently loaded instances.
+`ServerAdmin` (`ServerAdmin/Program.cs`, ASP.NET Core 11 + Blazor Interactive Server) hosts all operator content editors and creates a `Session(SessionMode.Both, PostgresSessionBackend)` in [AdminDatabaseService.cs](../ServerAdmin/Services/AdminDatabaseService.cs) backed by PostgreSQL 17. `ServerLibrary/Envir/SEnvir.cs` runs the separate runtime simulation session for `ServerCore`. Do not confuse those independently loaded instances (legacy WinForms DevExpress `Server` was retired in Phase 4; see [ADMIN_WEB.md](ADMIN_WEB.md)).
 
-| Change | Editor source | Shared roots |
+| Area | ServerAdmin Surface | Shared roots |
 | --- | --- | --- |
-| Item property/stats | `Server/Views/ItemInfoView.cs`, `.Designer.cs`, `ItemInfoStatView.cs` | ItemInfo, ItemInfoStat, SetInfo |
-| Magic | `Server/Views/MagicInfoView.cs` and designer | MagicInfo |
-| Monster/drop/spawn | `Server/Views/MonsterInfoView.cs`, `DropInfoView.cs`, `RespawnInfoView.cs` and designers | MonsterInfo, DropInfo, RespawnInfo |
-| Maps/instances/dungeons | `Server/Views/MapInfoView.cs`, `InstanceInfoView.cs`, `DungeonInfoView.cs` | MapInfo, InstanceInfo, DungeonInfo |
-| NPC pages/commands | `Server/Views/NPCInfoView.cs` and related NPC views | `LibraryCore/SystemModels/NPCInfo.cs` |
-| Quests/milestones/help | `Server/Views/QuestInfoView.cs`, `MilestoneInfoView.cs`, `HelpInfoView.cs` | QuestInfo, MilestoneInfo, HelpInfo |
-| Crafting | `Server/Views/CraftingInfoView.cs` and designer | CraftingRecipeInfo, CraftingIngredientInfo, CraftingLevelInfo |
-| Companions/castles/events | `Server/Views/CompanionInfoView.cs`, `CastleInfoView.cs`, `EventInfoView.cs` | corresponding SystemModels |
-| Accounts/characters | `Server/Views/AccountView.cs`, `CharacterView.cs` | ServerLibrary DBModels; inspect user-session handling |
+| All 80 System Tables (Items, Magics, Monsters, Drops, Quests, Crafting, NPCs, Events, Castles, Companions) | `/system` ([SystemTables.razor](../ServerAdmin/Components/Pages/SystemTables.razor)) + `/api/system/{table}` | `LibraryCore/SystemModels/*` |
+| Map Grids, Regions, SafeZones, Spawns, Portals | `/maps` ([MapViewer.razor](../ServerAdmin/Components/Pages/MapViewer.razor)) + [MapGridService.cs](../ServerAdmin/Services/MapGridService.cs) | `MapInfo`, `MapRegion`, `SafeZoneInfo`, `RespawnInfo`, `NPCInfo`, `MovementInfo` |
+| Localization (`zh-CN`, etc.) | `/localization` ([Localization.razor](../ServerAdmin/Components/Pages/Localization.razor)) | `system.localization_entries` |
+| Accounts, Characters, Guilds, Auctions, GM Mail | `/users` ([Users.razor](../ServerAdmin/Components/Pages/Users.razor)) | `ServerLibrary/DBModels/*` |
+| `Server.ini` settings | `/config` ([ConfigEditor.razor](../ServerAdmin/Components/Pages/ConfigEditor.razor)) + [ServerConfigService.cs](../ServerAdmin/Services/ServerConfigService.cs) | `ServerLibrary/Envir/Config.cs` |
+| Foreign-key orphan diagnostics | `/diagnostics` ([Diagnostics.razor](../ServerAdmin/Components/Pages/Diagnostics.razor)) | All `115` PG tables (`system` + `users`) |
 
-Canonical example: [ItemInfoView](CANONICAL_EXAMPLES.md#systemmodel-editor). It binds `SMain.Session.GetCollection<ItemInfo>().Binding`, configures enum/lookups and invokes `Session.Save(true)`. Designer files define visible columns and editors, so adding a model property does not prove it is editable. `CraftingInfoView` also validates ingredient-row limits/duplicates and imports/exports recipe or level data according to the selected tab.
-
-`Server/Helpers/JsonImporter.cs` and `Server/Helpers/JsonExporter.cs` support content import/export. Follow existing model associations and lookup rules; JSON exports are not the network format. SMain's insertion helpers can shift identities and mark references modified; do not assume definition indices are stable after content restructuring.
+`GET /api/system/{table}/export` exports table contents as JSON. [MirValueCodec.cs](../ServerAdmin/Services/MirValueCodec.cs) inspects `PropertyInfo.PropertyType` so enum dropdowns, foreign-key pickers, `Stats` JSON, `Color`, `Point`, and `Size` round-trip consistently.
 
 ## How definitions reach runtime
 
-Editor save → MirDB System.db. `Server/Views/ConfigView.cs: SyncronizeLocalButton_Click` explicitly saves the editor Session and copies System.db to `Config.ClientPath/Data`. `Client/Envir/CEnvir.LoadDatabase` populates Globals from that client database. `GeneralPackets.GoodVersion` carries a system-database version; `Client/Scenes/LoginScene.cs: UpdateSystemDatabaseVersionLabel` compares/displays it. This is not automatic replacement of definitions through the game connection. Distribution can use the patching path below.
-
-For remote **server** content upload, start at `Server/Views/SyncForm.cs`; [NETWORKING](NETWORKING.md#separate-http-paths) owns endpoint validation and reload boundaries. Uploading System.db does not reload live collections.
+Admin edits save directly to PostgreSQL (`Session.Save(true)` + `FlushAndWait()`). Clicking **Publish System.snapshot** (or `POST /api/system/publish`) bumps `SystemDatabaseVersion` and calls `PostgresSessionBackend.ExportSystemSnapshot`, writing `System.snapshot` (default `Debug/Client/Data/System.snapshot`). `Client/Envir/CEnvir.LoadDatabase` populates `Globals` from `Data/System.snapshot` and applies PostgreSQL localization records (`LocalizationRecord`). Distribution can also use the patching path below.
 
 ## Image tools and supporting binaries
 

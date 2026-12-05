@@ -7,11 +7,12 @@ using System.Net;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 using WinSCP;
 
 namespace PatchManager
 {
-    public partial class PMain : DevExpress.XtraEditors.XtraForm
+    public partial class PMain : Form
     {
         public const string PListFileName = "PList.Bin";
 
@@ -33,42 +34,48 @@ namespace PatchManager
         #region Event Handlers
         private void PMain_Load(object sender, EventArgs e)
         {
-            CleanClientButtonEdit.EditValue = Config.CleanClient;
-            HostTextEdit.EditValue = Config.Host;
-            UseLoginCheckEdit.EditValue = Config.UseLogin;
-            UsernameTextEdit.EditValue = Config.Username;
-            PasswordTextEdit.EditValue = Config.Password;
-            ProtocolDropDown.EditValue = Config.Protocol;
+            CleanClientButtonEdit.Text = Config.CleanClient ?? string.Empty;
+            HostTextEdit.Text = Config.Host ?? string.Empty;
+            UseLoginCheckEdit.Checked = Config.UseLogin;
+            UsernameTextEdit.Text = Config.Username ?? string.Empty;
+            PasswordTextEdit.Text = Config.Password ?? string.Empty;
+            ProtocolDropDown.Text = string.IsNullOrEmpty(Config.Protocol) ? "Ftp" : Config.Protocol;
         }
 
-        private void CleanClientButtonEdit_EditValueChanged(object sender, EventArgs e)
+        private void BrowseCleanClientButton_Click(object sender, EventArgs e)
         {
-            Config.CleanClient = (string)CleanClientButtonEdit.EditValue;
+            if (FolderDialog.ShowDialog() == DialogResult.OK)
+                CleanClientButtonEdit.Text = FolderDialog.SelectedPath;
         }
 
-        private void HostTextEdit_EditValueChanged(object sender, EventArgs e)
+        private void CleanClientButtonEdit_TextChanged(object sender, EventArgs e)
         {
-            Config.Host = (string)HostTextEdit.EditValue;
+            Config.CleanClient = CleanClientButtonEdit.Text;
+        }
+
+        private void HostTextEdit_TextChanged(object sender, EventArgs e)
+        {
+            Config.Host = HostTextEdit.Text;
         }
 
         private void UseLoginCheckEdit_CheckedChanged(object sender, EventArgs e)
         {
-            Config.UseLogin = (bool)UseLoginCheckEdit.EditValue;
+            Config.UseLogin = UseLoginCheckEdit.Checked;
         }
 
-        private void UsernameTextEdit_EditValueChanged(object sender, EventArgs e)
+        private void UsernameTextEdit_TextChanged(object sender, EventArgs e)
         {
-            Config.Username = (string)UsernameTextEdit.EditValue;
+            Config.Username = UsernameTextEdit.Text;
         }
 
-        private void PasswordTextEdit_EditValueChanged(object sender, EventArgs e)
+        private void PasswordTextEdit_TextChanged(object sender, EventArgs e)
         {
-            Config.Password = (string)PasswordTextEdit.EditValue;
+            Config.Password = PasswordTextEdit.Text;
         }
 
         private void ProtocolDropDown_SelectedIndexChanged(object sender, EventArgs e)
         {
-            Config.Protocol = (string)ProtocolDropDown.EditValue;
+            Config.Protocol = ProtocolDropDown.Text;
         }
 
         private void UploadPatchButton_Click(object sender, EventArgs e)
@@ -80,6 +87,7 @@ namespace PatchManager
         private void InterfaceLock(bool enabled)
         {
             CleanClientButtonEdit.Enabled = enabled;
+            BrowseCleanClientButton.Enabled = enabled;
             HostTextEdit.Enabled = enabled;
             UseLoginCheckEdit.Enabled = enabled;
             UsernameTextEdit.Enabled = enabled;
@@ -158,7 +166,7 @@ namespace PatchManager
             UploadSizeLabel.Text = text.ToString();
 
             if (TotalUpload > 0)
-                TotalProgressBar.EditValue = Math.Max(0, Math.Min(100, TotalProgressPercent));
+                TotalProgressBar.Value = (int)Math.Max(0, Math.Min(100, TotalProgressPercent));
 
             long speed = Speed;
 

@@ -8,12 +8,12 @@ Arrow means **references**, not data flow. These are the actual `ProjectReferenc
 
 ```text
 Client ----------> LibraryCore, RenderingCore
-Server ----------> LibraryCore, ServerLibrary, PluginCore, RenderingCore
+ServerAdmin -----> LibraryCore, ServerLibrary, Zircon.Persistence.Postgres
 ServerCore ------> LibraryCore, ServerLibrary
 ServerLibrary ---> LibraryCore, Zircon.Persistence.Postgres
 Zircon.Persistence.Postgres -> LibraryCore
 MirDbToPostgres -> LibraryCore, ServerLibrary, Zircon.Persistence.Postgres
-Zircon.UnitTests -> LibraryCore, ServerLibrary, Zircon.Persistence.Postgres
+Zircon.UnitTests -> LibraryCore, ServerLibrary, Zircon.Persistence.Postgres, ServerAdmin
 PluginCore ------> LibraryCore
 PluginStandalone -> PluginCore
 LibraryEditor ---> RenderingCore
@@ -30,22 +30,22 @@ Launcher compiles linked `LibraryCore/ConfigReader.cs` and `LibraryCore/Time.cs`
 
 | Project / output | Responsibilities and first files | Direct consumers |
 | --- | --- | --- |
-| LibraryCore / library | `LibraryCore/Globals.cs` transfer structures and registries; `SystemModels` definitions; `Network`; `MirDB`; `Enum.cs`, `Stat.cs`, `FrameSet.cs`, `ConfigReader.cs` | Client, Server, ServerCore, ServerLibrary, PluginCore, PatchManager |
-| ServerLibrary / library | `Envir/SEnvir.cs`, `SConnection.cs`; `Models` simulation, `Models/Magics`, `Models/Monsters`; `DBModels`; configuration/commands/events | Server, ServerCore |
-| Server / WinExe | `Program.Main → SMain`; `Views` edits system and user data, diagnostics, map viewing; `Helpers` supports content operations | Operator application |
-| Zircon.Persistence.Postgres / library | `PostgresSessionBackend`, `PostgresSchemaManager`, `PostgresTypeMapper`, `PostgresNaming` (`Npgsql 11.0.0` schema/write-behind provider) | ServerLibrary, MirDbToPostgres, Zircon.UnitTests |
+| LibraryCore / library | `LibraryCore/Globals.cs` transfer structures and registries; `SystemModels` definitions; `Network`; `MirDB`; `Enum.cs`, `Stat.cs`, `FrameSet.cs`, `ConfigReader.cs` | Client, ServerAdmin, ServerCore, ServerLibrary, PluginCore, PatchManager |
+| ServerLibrary / library | `Envir/SEnvir.cs`, `SConnection.cs`; `Models` simulation, `Models/Magics`, `Models/Monsters`; `DBModels`; configuration/commands/events | ServerAdmin, ServerCore |
+| ServerAdmin / Web (`.NET 11` Blazor) | `Program.cs`, `AdminDatabaseService`, `MapGridService`, `ServerConfigService`, Blazor UI (`/system`, `/localization`, `/users`, `/maps`, `/config`, `/diagnostics`), REST + `/hubs/admin` SignalR | Operator web console ([ADMIN_WEB.md](ADMIN_WEB.md)) |
+| Zircon.Persistence.Postgres / library | `PostgresSessionBackend`, `PostgresSchemaManager`, `PostgresTypeMapper`, `PostgresNaming` (`Npgsql 11.0.0` schema/write-behind provider) | ServerLibrary, ServerAdmin, MirDbToPostgres, Zircon.UnitTests |
 | ServerCore / Exe | `Program.Main` loads configuration/encryption, starts SEnvir and handles console cancellation | Console host |
 | Client / WinExe (`Zircon`) | `Program.Main → TargetForm`, graphics initialization/message loop; `Envir`, `Models`, `Scenes`, `Controls`, `UserModels` | Player application |
-| RenderingCore / library | `Rendering/IRenderingPipeline.cs`, `RenderingPipelineManager.cs`, backend directories; `Library/MirLibrary.cs`, `LibraryFormat` | Client, Server, LibraryEditor, RenderingCacheChecks |
+| RenderingCore / library | `Rendering/IRenderingPipeline.cs`, `RenderingPipelineManager.cs`, backend directories; `Library/MirLibrary.cs`, `LibraryFormat` | Client, LibraryEditor, RenderingCacheChecks |
 | LibraryEditor / WinExe | `Program.Main → LMain`; `Mir3Library.cs`, legacy readers, conversion/save option dialogs | Asset editor |
 | ImageManager / WinExe | `Program.Main → IMain`; batch WTL conversion and image-folder packing | Independent conversion application |
-| PluginCore / library | `PluginLoader`, `AbstractStart`, `AbstractPlugin`, `Types`, `Events`, `GridActions`, `Helpers/RibbonHelper` | Server, PluginStandalone |
+| PluginCore / library | `PluginLoader`, `IPluginStart`, `AbstractStart`, `AbstractPlugin`, `Types`, `Events`, `GridActions`, `Helpers/RibbonHelper` (WinForms `ToolStripMenuItem` helpers) | PluginStandalone |
 | PluginStandalone / Exe | `Program.Main`; configured plugin must expose an eligible standalone form | Plugin host |
-| Launcher / WinExe | `Program.Main → LMain`; `PatchInformation.cs`, `Config.cs`; download/check patch files and launch Zircon | Distribution application |
-| Patcher / WinExe | `Program.Main → PMain`; takes replacement source/destination arguments, waits, moves file and restarts launcher | Launcher invokes `Patcher.exe` |
-| PatchManager / WinExe | `Program.Main → PMain`; patch manifest/checksum generation and upload | Creates files consumed by Launcher |
+| Launcher / WinExe | `Program.Main → LMain`; `PatchInformation.cs`, `Config.cs`; download/check patch files and launch Zircon (native WinForms) | Distribution application |
+| Patcher / WinExe | `Program.Main → PMain`; takes replacement source/destination arguments, waits, moves file and restarts launcher (native WinForms) | Launcher invokes `Patcher.exe` |
+| PatchManager / WinExe | `Program.Main → PMain`; patch manifest/checksum generation and upload (native WinForms + WinSCP) | Creates files consumed by Launcher |
 
-`Server` and `ServerCore` both declare `Server.Program`; they are alternate entry-point assemblies. `ServerLibrary` source uses `Server.*` namespaces, not `ServerLibrary.*`. RenderingCore's public source uses `Shared.Rendering` / `Shared.Envir`.
+`ServerLibrary` source uses `Server.*` namespaces, not `ServerLibrary.*`. RenderingCore's public source uses `Shared.Rendering` / `Shared.Envir`. Legacy WinForms `Server/Server.csproj` and all DevExpress references have been retired.
 
 ## Supporting folders and checks
 
@@ -54,10 +54,10 @@ Launcher compiles linked `LibraryCore/ConfigReader.cs` and `LibraryCore/Time.cs`
 * `Tools/LabelRenderingChecks/LabelRenderingChecks.csproj`: Windows executable referencing Client; `Program.Main` initializes client controls and a rendering session for label checks. It is outside the main solution.
 * `Tests/GroundLootChecks/GroundLootChecks.csproj`: standalone linked-source checks for ground loot/render helpers; its README describes execution/scope.
 * `Tests/ItemPacketChecks/ItemPacketChecks.csproj`: standalone item transaction checks using ServerLibrary and disposable MirDB data; its README describes execution/scope.
-* `Tests/Zircon.UnitTests/Zircon.UnitTests.csproj`: xUnit suite covering all 389 explicit `PacketOpcode` mappings, `MemoryPack` round-trips, `System.IO.Pipelines` framing/security/TLS 1.3 loopback transport, `SConnection` strong-typed dispatch completeness, PostgreSQL 115-table schema/write-behind persistence, `SystemSnapshotCodec` SHA-256 verification, and `BinaryFormatter` removal checks.
+* `Tests/Zircon.UnitTests/Zircon.UnitTests.csproj`: xUnit suite covering all 389 explicit `PacketOpcode` mappings, `MemoryPack` round-trips, `System.IO.Pipelines` framing/security/TLS 1.3 loopback transport, `SConnection` strong-typed dispatch completeness, PostgreSQL 115-table schema/write-behind persistence, `SystemSnapshotCodec` SHA-256 verification, `ServerAdmin` services, and zero-DevExpress/`BinaryFormatter` removal checks.
 * `Tools/MirDbToPostgres/MirDbToPostgres.csproj`: CLI tool migrating legacy `System.db` and `Users.db` into PostgreSQL with 100% field-level parity verification and `System.snapshot` export. See [DATABASE.md](DATABASE.md).
 * `Tools/convert_audio_to_ogg.cmd`: audio conversion utility.
 * `SharedRendering` is not a project in the current solution/reference graph. Start graphics work in RenderingCore; do not select a similarly named output directory as authority.
 * `ServerLibrary.Tests`, `BuildChecks`, `.build`, `tmp`, `artifacts` are not additional projects in the main solution. Temporary/generated content is not a canonical runtime extension point.
 
-Needs verification: a full clean build and external DevExpress/native dependency availability were not tested for this documentation-only change. Inspect project-specific output paths before building: several configurations write outside the source tree.
+Note: all solution projects build cleanly in `Debug` and `Release` (`-m:1`, `0` errors) without DevExpress dependencies. Inspect project-specific output paths before building: several configurations write binaries to sibling `Debug/` directories outside the source tree.

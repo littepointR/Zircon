@@ -1,0 +1,153 @@
+@page "/config"
+@inject ServerConfigService ConfigSvc
+@inject AdminOptions Options
+
+<PageTitle>Server Config — Zircon Admin</PageTitle>
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Server.ini Configuration Editor</h1>
+        <p class="page-subtitle">Grouped sections loaded from <span class="mono">@_iniPath</span>.</p>
+    </div>
+    <div class="toolbar">
+        <button class="btn" @onclick="ReloadIni">Reload File</button>
+        <button class="btn btn-primary" @onclick="SaveIni">Save Server.ini</button>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(_status))
+{
+    <div class="alert @(_statusError ? "alert-bad" : "alert-ok")">@_status</div>
+}
+
+<div class="tab-bar">
+    @foreach (MutableSection sec in _sections)
+    {
+        <button class="btn @(sec.Name == _activeSection ? "btn-primary" : "")" @onclick="() => _activeSection = sec.Name">
+            [@sec.Name] (@sec.Entries.Count)
+        </button>
+    }
+</div>
+
+@{
+    MutableSection active = _sections.FirstOrDefault(s => s.Name == _activeSection);
+}
+
+@if (active != null)
+{
+    <div class="panel">
+        <div class="panel-header">
+            <h2 class="panel-title">[@active.Name]</h2>
+            <span class="badge badge-muted">@active.Entries.Count settings</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+            @foreach (MutableEntry entry in active.Entries)
+            {
+                <div class="field-row">
+                    <div class="field-label">
+                        <div><strong>@entry.Key</strong></div>
+                        <div class="mono">@entry.ValueType</div>
+                    </div>
+                    <div>
+                        @if (entry.ValueType == "Boolean")
+                        {
+                            <select class="select" style="width:100%;" value="@entry.Value" @onchange="e => entry.Value = e.Value?.ToString() ?? string.Empty">
+                                <option value="True">True</option>
+                                <option value="False">False</option>
+                            </select>
+                        }
+                        else if (entry.IsSensitive && !_revealSensitive)
+                        {
+                            <div style="display:flex; gap:6px;">
+                                <input class="input mono" type="password" style="flex:1;" @bind="entry.Value" />
+                                <button class="btn btn-sm" @onclick="() => _revealSensitive = true">Reveal</button>
+                            </div>
+                        }
+                        else
+                        {
+                            <input class="input mono" style="width:100%;" @bind="entry.Value" />
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    private sealed class MutableEntry
+    {
+        public string Section { get; set; }
+        public string Key { get; set; }
+        public string Value { get; set; }
+        public string ValueType { get; set; }
+        public bool IsSensitive { get; set; }
+        public bool IsReadOnly { get; set; }
+    }
+
+    private sealed class MutableSection
+    {
+        public string Name { get; set; }
+        public List<MutableEntry> Entries { get; set; } = new();
+    }
+
+    private readonly List<MutableSection> _sections = new();
+    private string _activeSection;
+    private string _iniPath;
+    private string _status;
+    private bool _statusError;
+    private bool _revealSensitive;
+
+    protected override void OnInitialized()
+    {
+        _iniPath = Options.ResolveServerIniPath();
+        ReloadIni();
+    }
+
+    private void ReloadIni()
+    {
+        _sections.Clear();
+        foreach (ConfigSectionDto sec in ConfigSvc.LoadConfig(_iniPath))
+        {
+            _sections.Add(new MutableSection
+            {
+                Name = sec.Name,
+                Entries = sec.Entries.Select(e => new MutableEntry
+                {
+                    Section = e.Section,
+                    Key = e.Key,
+                    Value = e.Value,
+                    ValueType = e.ValueType,
+                    IsSensitive = e.IsSensitive,
+                    IsReadOnly = e.IsReadOnly
+                }).ToList()
+            });
+        }
+        _activeSection ??= _sections.FirstOrDefault()?.Name;
+        if (_sections.All(s => s.Name != _activeSection))
+            _activeSection = _sections.FirstOrDefault()?.Name;
+        _status = null;
+        _statusError = false;
+    }
+
+    private void SaveIni()
+    {
+        try
+        {
+            List<ConfigSectionDto> dto = _sections.Select(s => new ConfigSectionDto(
+                s.Name,
+                s.Entries.Select(e => new ConfigEntryDto(e.Section, e.Key, e.Value, e.ValueType, e.IsSensitive, e.IsReadOnly)).ToList()
+            )).ToList();
+
+            ConfigSvc.SaveConfig(dto, _iniPath);
+            _status = $"Saved Server.ini ({dto.Count} sections) to {_iniPath}.";
+            _statusError = false;
+        }
+        catch (Exception ex)
+        {
+            _status = $"Save failed: {ex.Message}";
+            _statusError = true;
+        }
+    }
+}

@@ -1,5 +1,4 @@
-﻿using DevExpress.XtraWaitForm;
-using System;
+﻿using System;
 using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
@@ -7,33 +6,22 @@ using System.Windows.Forms;
 
 namespace Patcher
 {
-    public partial class PMain : WaitForm
+    public partial class PMain : Form
     {
         public PMain()
         {
             InitializeComponent();
-            this.progressPanel1.AutoHeight = true;
         }
 
-        #region Overrides
-
-        public override void SetCaption(string caption)
+        public void SetCaption(string caption)
         {
-            base.SetCaption(caption);
-            this.progressPanel1.Caption = caption;
-        }
-        public override void SetDescription(string description)
-        {
-            base.SetDescription(description);
-            this.progressPanel1.Description = description;
-        }
-        public override void ProcessCommand(Enum cmd, object arg)
-        {
-            base.ProcessCommand(cmd, arg);
+            this.CaptionLabel.Text = caption;
         }
 
-        #endregion
-
+        public void SetDescription(string description)
+        {
+            this.DescriptionLabel.Text = description;
+        }
 
         private async void PMain_Load(object sender, EventArgs e)
         {

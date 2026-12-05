@@ -1,0 +1,148 @@
+@page "/diagnostics"
+@inject AdminDatabaseService Db
+
+<PageTitle>Diagnostics &amp; Audit — Zircon Admin</PageTitle>
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Database Diagnostics &amp; Orphan Scanner</h1>
+        <p class="page-subtitle">Scans all 115 PostgreSQL tables (system + users) for dangling foreign keys and schema coverage.</p>
+    </div>
+    <div class="toolbar">
+        <button class="btn btn-primary" @onclick="RunScanAsync" disabled="@_scanning">
+            @(_scanning ? "Scanning..." : "Run 115-Table Orphan Scan")
+        </button>
+    </div>
+</div>
+
+@if (_report != null)
+{
+    <div class="grid-cards">
+        <div class="card">
+            <div class="card-label">Tables Scanned</div>
+            <div class="card-value">@_report.TotalTablesScanned</div>
+            <div class="card-foot">Scanned at @_report.ScannedAtUtc.ToString("HH:mm:ss") UTC</div>
+        </div>
+        <div class="card">
+            <div class="card-label">Total Loaded Rows</div>
+            <div class="card-value">@_report.TotalRowsScanned.ToString("N0")</div>
+            <div class="card-foot">Across system + users schemas</div>
+        </div>
+        <div class="card">
+            <div class="card-label">FK Columns Verified</div>
+            <div class="card-value">@_report.TotalForeignKeyColumnsScanned</div>
+            <div class="card-foot">SQL LEFT JOIN integrity check</div>
+        </div>
+        <div class="card">
+            <div class="card-label">Broken Foreign Keys</div>
+            <div class="card-value">@_report.TotalBrokenLinks</div>
+            <div class="card-foot">
+                @if (_report.TotalBrokenLinks == 0)
+                {
+                    <span class="badge badge-ok">ZERO ORPHANS</span>
+                }
+                else
+                {
+                    <span class="badge badge-bad">ACTION NEEDED</span>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h2 class="panel-title">Orphan Foreign Key Results (@_report.BrokenLinks.Count)</h2>
+        </div>
+
+        @if (_report.BrokenLinks.Count == 0)
+        {
+            <div class="alert alert-ok">All @_report.TotalForeignKeyColumnsScanned foreign-key relations across @_report.TotalTablesScanned tables passed integrity verification.</div>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Source Table</th>
+                            <th>Row Index</th>
+                            <th>Property / Column</th>
+                            <th>Target Table</th>
+                            <th>Missing Index</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (BrokenForeignKeyDto item in _report.BrokenLinks)
+                        {
+                            <tr>
+                                <td class="mono">@item.SourceTable</td>
+                                <td class="mono">@item.SourceIndex</td>
+                                <td class="mono">@item.PropertyName (@item.ColumnName)</td>
+                                <td class="mono">@item.TargetTable</td>
+                                <td><span class="badge badge-bad">#@item.MissingTargetIndex</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h2 class="panel-title">Complete Schema Inventory (@_tables.Count tables)</h2>
+    </div>
+    <div class="table-wrap" style="max-height:48vh;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Schema</th>
+                    <th>Entity</th>
+                    <th>Category</th>
+                    <th>Rows</th>
+                    <th>High Water</th>
+                    <th>Columns</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (TableDescriptor t in _tables)
+                {
+                    <tr>
+                        <td><span class="badge @(t.IsSystemData ? "badge-muted" : "badge-warn")">@t.Schema</span></td>
+                        <td class="mono">@t.Name</td>
+                        <td>@t.Category</td>
+                        <td class="mono">@t.RowCount.ToString("N0")</td>
+                        <td class="mono">@t.HighWaterIndex</td>
+                        <td class="mono">@t.Columns.Count</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@code {
+    private OrphanReportDto _report;
+    private IReadOnlyList<TableDescriptor> _tables = Array.Empty<TableDescriptor>();
+    private bool _scanning;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _tables = await Db.GetTableDescriptorsAsync(includeUsers: true);
+        await RunScanAsync();
+    }
+
+    private async Task RunScanAsync()
+    {
+        _scanning = true;
+        try
+        {
+            _report = await Db.RunOrphanDiagnosticsAsync();
+        }
+        finally
+        {
+            _scanning = false;
+        }
+    }
+}

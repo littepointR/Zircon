@@ -1,0 +1,339 @@
+@page "/users"
+@inject AdminDatabaseService Db
+
+<PageTitle>Users &amp; GM Mail — Zircon Admin</PageTitle>
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Accounts, Characters, Guilds &amp; GM Mail</h1>
+        <p class="page-subtitle">Live moderation controls over PostgreSQL users schema tables.</p>
+    </div>
+    <div class="toolbar">
+        <input class="input" style="min-width:250px;" placeholder="Search email, char, guild..." @bind="_search" @bind:event="oninput" />
+        <button class="btn" @onclick="RefreshTabAsync">Search</button>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(_status))
+{
+    <div class="alert @(_statusError ? "alert-bad" : "alert-ok")">@_status</div>
+}
+
+<div class="tab-bar">
+    <button class="btn @(_tab == "accounts" ? "btn-primary" : "")" @onclick='() => SwitchTabAsync("accounts")'>Accounts (@_accounts.Count)</button>
+    <button class="btn @(_tab == "characters" ? "btn-primary" : "")" @onclick='() => SwitchTabAsync("characters")'>Characters (@_characters.Count)</button>
+    <button class="btn @(_tab == "guilds" ? "btn-primary" : "")" @onclick='() => SwitchTabAsync("guilds")'>Guilds (@_guilds.Count)</button>
+    <button class="btn @(_tab == "auctions" ? "btn-primary" : "")" @onclick='() => SwitchTabAsync("auctions")'>Auctions (@_auctions.Count)</button>
+</div>
+
+<div class="panel">
+    @if (_tab == "accounts")
+    {
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Actions</th>
+                        <th>ID</th>
+                        <th>EMailAddress</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Gold / GG / HG</th>
+                        <th>Characters</th>
+                        <th>Last IP / Login</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (AccountSummaryDto acc in _accounts)
+                    {
+                        <tr>
+                            <td>
+                                <button class="btn btn-sm" @onclick="() => ToggleBanAsync(acc)">@(acc.Banned ? "Unban" : "Ban")</button>
+                                <button class="btn btn-sm" @onclick="() => ToggleAdminAsync(acc)">@(acc.Admin ? "Revoke GM" : "Grant GM")</button>
+                                <button class="btn btn-sm btn-primary" @onclick="() => OpenMailDrawer(acc)">Send Mail</button>
+                            </td>
+                            <td class="mono">@acc.Index</td>
+                            <td class="mono">@acc.EMailAddress</td>
+                            <td><span class="badge @(acc.Admin ? "badge-warn" : "badge-muted")">@(acc.Admin ? "ADMIN" : "Player")</span></td>
+                            <td>
+                                @if (acc.Banned)
+                                {
+                                    <span class="badge badge-bad" title="@acc.BanReason">BANNED</span>
+                                }
+                                else if (acc.Activated)
+                                {
+                                    <span class="badge badge-ok">ACTIVE</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-muted">UNVERIFIED</span>
+                                }
+                            </td>
+                            <td class="mono">@acc.Gold / @acc.GameGold / @acc.HuntGold</td>
+                            <td>@string.Join(", ", acc.CharacterNames)</td>
+                            <td class="mono">@acc.LastIP • @(acc.LastLogin == DateTime.MinValue ? "-" : acc.LastLogin.ToString("yyyy-MM-dd HH:mm"))</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else if (_tab == "characters")
+    {
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Character</th>
+                        <th>Account</th>
+                        <th>Class / Gender</th>
+                        <th>Level (Rebirth)</th>
+                        <th>Fame</th>
+                        <th>Location</th>
+                        <th>Last Login</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (CharacterSummaryDto ch in _characters)
+                    {
+                        <tr>
+                            <td class="mono">@ch.Index</td>
+                            <td><strong>@ch.CharacterName</strong> @(ch.Deleted ? "(Deleted)" : "")</td>
+                            <td class="mono">@ch.AccountEmail</td>
+                            <td>@ch.ClassName • @ch.GenderName</td>
+                            <td class="mono">Lv.@ch.Level (R@ch.Rebirth)</td>
+                            <td class="mono">@ch.Fame</td>
+                            <td>@ch.CurrentMap (@ch.X, @ch.Y)</td>
+                            <td class="mono">@(ch.LastLogin == DateTime.MinValue ? "-" : ch.LastLogin.ToString("yyyy-MM-dd HH:mm"))</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else if (_tab == "guilds")
+    {
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Guild Name</th>
+                        <th>Level</th>
+                        <th>Members</th>
+                        <th>Funds</th>
+                        <th>Notice</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (GuildSummaryDto g in _guilds)
+                    {
+                        <tr>
+                            <td class="mono">@g.Index</td>
+                            <td><strong>@g.GuildName</strong></td>
+                            <td class="mono">@g.GuildLevel</td>
+                            <td class="mono">@g.MemberCount / @g.MemberLimit</td>
+                            <td class="mono">@g.GuildFunds</td>
+                            <td>@g.GuildNotice</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else if (_tab == "auctions")
+    {
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Item</th>
+                        <th>Seller</th>
+                        <th>Price</th>
+                        <th>Consigned</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (AuctionSummaryDto au in _auctions)
+                    {
+                        <tr>
+                            <td class="mono">@au.Index</td>
+                            <td><strong>@au.ItemName</strong></td>
+                            <td>@au.CharacterName (@au.AccountEmail)</td>
+                            <td class="mono">@au.Price</td>
+                            <td class="mono">@au.ConsignDate.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>@au.Message</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@if (_mailTarget != null)
+{
+    <div class="modal-backdrop" @onclick="CloseMailDrawer">
+        <div class="drawer" @onclick:stopPropagation="true">
+            <div class="drawer-header">
+                <h3 class="panel-title">Send GM Mail -> @_mailTarget.EMailAddress</h3>
+                <button class="btn btn-sm" @onclick="CloseMailDrawer">Close</button>
+            </div>
+            <div class="drawer-body">
+                <div class="field-row">
+                    <div class="field-label">Sender</div>
+                    <input class="input" @bind="_mailSender" />
+                </div>
+                <div class="field-row">
+                    <div class="field-label">Subject</div>
+                    <input class="input" @bind="_mailSubject" />
+                </div>
+                <div class="field-row">
+                    <div class="field-label">Message</div>
+                    <textarea class="textarea" rows="4" @bind="_mailMessage"></textarea>
+                </div>
+                <div class="field-row">
+                    <div class="field-label">Attach Gold</div>
+                    <input class="input mono" type="number" min="0" @bind="_mailGold" />
+                </div>
+                <div class="field-row">
+                    <div class="field-label">Grant GameGold</div>
+                    <input class="input mono" type="number" min="0" @bind="_mailGameGold" />
+                </div>
+                <div class="field-row">
+                    <div class="field-label">Attach Item</div>
+                    <select class="select" @bind="_mailItemIndex">
+                        <option value="0">(None)</option>
+                        @foreach (ForeignKeyOptionDto it in _itemOptions)
+                        {
+                            <option value="@it.Index">@it.Label</option>
+                        }
+                    </select>
+                </div>
+                <div class="field-row">
+                    <div class="field-label">Item Count</div>
+                    <input class="input mono" type="number" min="1" @bind="_mailItemCount" />
+                </div>
+            </div>
+            <div class="drawer-footer">
+                <button class="btn" @onclick="CloseMailDrawer">Cancel</button>
+                <button class="btn btn-primary" @onclick="SendMailAsync">Send Mail</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private string _tab = "accounts";
+    private string _search = string.Empty;
+    private string _status;
+    private bool _statusError;
+
+    private IReadOnlyList<AccountSummaryDto> _accounts = Array.Empty<AccountSummaryDto>();
+    private IReadOnlyList<CharacterSummaryDto> _characters = Array.Empty<CharacterSummaryDto>();
+    private IReadOnlyList<GuildSummaryDto> _guilds = Array.Empty<GuildSummaryDto>();
+    private IReadOnlyList<AuctionSummaryDto> _auctions = Array.Empty<AuctionSummaryDto>();
+
+    private AccountSummaryDto _mailTarget;
+    private string _mailSender = "GM Console";
+    private string _mailSubject = "Administrator Notice";
+    private string _mailMessage = string.Empty;
+    private long _mailGold;
+    private long _mailGameGold;
+    private int _mailItemIndex;
+    private long _mailItemCount = 1;
+    private IReadOnlyList<ForeignKeyOptionDto> _itemOptions = Array.Empty<ForeignKeyOptionDto>();
+
+    protected override async Task OnInitializedAsync() => await RefreshTabAsync();
+
+    private async Task SwitchTabAsync(string tab)
+    {
+        _tab = tab;
+        await RefreshTabAsync();
+    }
+
+    private async Task RefreshTabAsync()
+    {
+        _accounts = await Db.GetAccountsAsync(_search);
+        _characters = await Db.GetCharactersAsync(_search);
+        _guilds = await Db.GetGuildsAsync(_search);
+        _auctions = await Db.GetAuctionsAsync(_search);
+    }
+
+    private async Task ToggleBanAsync(AccountSummaryDto acc)
+    {
+        try
+        {
+            bool nextBan = !acc.Banned;
+            await Db.UpdateAccountModerationAsync(acc.Index, new AccountModerationRequest(
+                Admin: null,
+                Banned: nextBan,
+                BanReason: nextBan ? "Banned via ServerAdmin console" : string.Empty,
+                BanExpiryUtc: nextBan ? DateTime.UtcNow.AddYears(10) : null,
+                Activated: null));
+            _status = $"{acc.EMailAddress} {(nextBan ? "banned" : "unbanned")}.";
+            _statusError = false;
+            await RefreshTabAsync();
+        }
+        catch (Exception ex)
+        {
+            _status = ex.Message;
+            _statusError = true;
+        }
+    }
+
+    private async Task ToggleAdminAsync(AccountSummaryDto acc)
+    {
+        try
+        {
+            await Db.UpdateAccountModerationAsync(acc.Index, new AccountModerationRequest(
+                Admin: !acc.Admin, Banned: null, BanReason: null, BanExpiryUtc: null, Activated: null));
+            _status = $"Updated admin role for {acc.EMailAddress}.";
+            _statusError = false;
+            await RefreshTabAsync();
+        }
+        catch (Exception ex)
+        {
+            _status = ex.Message;
+            _statusError = true;
+        }
+    }
+
+    private async Task OpenMailDrawer(AccountSummaryDto acc)
+    {
+        _mailTarget = acc;
+        _mailSubject = "Administrator Gift";
+        _mailMessage = string.Empty;
+        _mailGold = 0;
+        _mailGameGold = 0;
+        _mailItemIndex = 0;
+        _mailItemCount = 1;
+        if (_itemOptions.Count == 0)
+            _itemOptions = await Db.GetForeignKeyOptionsAsync("ItemInfo", limit: 300);
+    }
+
+    private void CloseMailDrawer() => _mailTarget = null;
+
+    private async Task SendMailAsync()
+    {
+        if (_mailTarget == null) return;
+        try
+        {
+            int id = await Db.SendAdminMailAsync(new AdminMailRequest(
+                _mailTarget.Index, _mailSender, _mailSubject, _mailMessage,
+                _mailGold, _mailGameGold, _mailItemIndex, _mailItemCount));
+            _status = $"Sent GM Mail #{id} to {_mailTarget.EMailAddress}.";
+            _statusError = false;
+            _mailTarget = null;
+            await RefreshTabAsync();
+        }
+        catch (Exception ex)
+        {
+            _status = ex.Message;
+            _statusError = true;
+        }
+    }
+}

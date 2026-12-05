@@ -1,0 +1,63 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject TelemetryBroadcasterService Telemetry
+
+<div class="admin-shell">
+    <NavMenu Snapshot="@_snapshot" />
+
+    <div class="main-area">
+        <header class="topbar">
+            <div class="topbar-meta">
+                <span class="mono">SYS v@(_snapshot?.SystemVersion ?? "...")</span>
+                <span>•</span>
+                <span>PG @(_snapshot?.PostgresLatencyMs ?? 0) ms</span>
+                <span>•</span>
+                <span>DB @(_snapshot?.DatabaseSizePretty ?? "...")</span>
+            </div>
+            <div class="topbar-meta">
+                @if (_snapshot?.PostgresConnected == true)
+                {
+                    <span class="badge badge-ok">PG CONNECTED</span>
+                }
+                else
+                {
+                    <span class="badge badge-bad">PG OFFLINE</span>
+                }
+
+                @if (_snapshot?.ServerCoreReachable == true)
+                {
+                    <span class="badge badge-ok">SERVER :@(_snapshot.ServerCorePort) UP</span>
+                }
+                else
+                {
+                    <span class="badge badge-warn">SERVER :@(_snapshot?.ServerCorePort ?? 7000) DOWN</span>
+                }
+            </div>
+        </header>
+
+        <main class="content">
+            @Body
+        </main>
+    </div>
+</div>
+
+@code {
+    private ServerTelemetrySnapshot _snapshot;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _snapshot = Telemetry.LatestSnapshot ?? await Telemetry.PollNowAsync();
+        Telemetry.SnapshotChanged += OnTelemetryChanged;
+    }
+
+    private void OnTelemetryChanged(ServerTelemetrySnapshot snap)
+    {
+        _snapshot = snap;
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        Telemetry.SnapshotChanged -= OnTelemetryChanged;
+    }
+}

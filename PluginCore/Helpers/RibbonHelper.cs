@@ -1,36 +1,37 @@
-﻿using DevExpress.XtraBars;
-using DevExpress.XtraBars.Ribbon;
+﻿using System;
 using System.Drawing;
+using System.Windows.Forms;
 
 namespace PluginCore.Helpers
 {
     public static class RibbonHelper
     {
-        public static RibbonPageGroup AddGroup(IPluginStart start, RibbonPage page, string title)
+        public static ToolStripMenuItem AddGroup(IPluginStart start, ToolStripDropDownItem parentMenu, string title)
         {
-            var group = new RibbonPageGroup
+            ToolStripMenuItem group = new ToolStripMenuItem
             {
-                AllowTextClipping = false,
                 Name = $"{start.Name}Group",
-                ShowCaptionButton = false,
                 Text = title
             };
 
-            page.Groups.Add(group);
-
+            parentMenu?.DropDownItems.Add(group);
             return group;
         }
 
-        public static void AddButton(IPluginStart start, RibbonPageGroup group, string caption, Image largeIcon, ItemClickEventHandler itemClickEventHandler)
+        public static ToolStripMenuItem AddButton(IPluginStart start, ToolStripMenuItem group, string caption, Image largeIcon, EventHandler clickHandler)
         {
-            var button = new BarButtonItem { Caption = caption };
+            ToolStripMenuItem button = new ToolStripMenuItem
+            {
+                Text = caption,
+                Image = largeIcon,
+                Name = $"{start.Name}{caption.Replace(" ", "")}"
+            };
 
-            button.ImageOptions.Image = largeIcon;
-            button.ImageOptions.LargeImage = largeIcon;
-            button.Name = $"{start.Name}{caption.Replace(" ", "")}";
-            button.ItemClick += itemClickEventHandler;
+            if (clickHandler != null)
+                button.Click += clickHandler;
 
-            group.ItemLinks.Add(button);
+            group?.DropDownItems.Add(button);
+            return button;
         }
     }
 }

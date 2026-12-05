@@ -1,0 +1,55 @@
+@using Microsoft.AspNetCore.Components.Routing
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-title">ZIRCON // ADMIN</div>
+        <div class="brand-sub">.NET 11 + PostgreSQL Control</div>
+    </div>
+
+    <nav class="nav-list">
+        <NavLink class="nav-item" href="" Match="NavLinkMatch.All">
+            <span>Dashboard</span>
+        </NavLink>
+        <NavLink class="nav-item" href="system">
+            <span>System Tables (80)</span>
+        </NavLink>
+        <NavLink class="nav-item" href="localization">
+            <span>Localization</span>
+        </NavLink>
+        <NavLink class="nav-item" href="users">
+            <span>Users &amp; GM Mail</span>
+        </NavLink>
+        <NavLink class="nav-item" href="maps">
+            <span>Map Viewer</span>
+        </NavLink>
+        <NavLink class="nav-item" href="config">
+            <span>Server Config</span>
+        </NavLink>
+        <NavLink class="nav-item" href="diagnostics">
+            <span>Diagnostics &amp; Audit</span>
+        </NavLink>
+    </nav>
+
+    <div class="sidebar-status">
+        <div class="status-row">
+            <span>Accounts / Chars</span>
+            <span class="mono">@(Snapshot?.AccountCount ?? 0) / @(Snapshot?.CharacterCount ?? 0)</span>
+        </div>
+        <div class="status-row">
+            <span>System / User Rows</span>
+            <span class="mono">@(Snapshot?.SystemRowCount ?? 0) / @(Snapshot?.UserRowCount ?? 0)</span>
+        </div>
+        <div class="status-row">
+            <span>i18n Entries</span>
+            <span class="mono">@(Snapshot?.LocalizationCount ?? 0)</span>
+        </div>
+        <div class="status-row">
+            <span>Working Set</span>
+            <span class="mono">@(Snapshot?.ProcessMemoryMb ?? 0) MB</span>
+        </div>
+    </div>
+</aside>
+
+@code {
+    [Parameter] public ServerTelemetrySnapshot Snapshot { get; set; }
+}

@@ -2,7 +2,7 @@
 
 ## Entry and central ownership
 
-Start with `ServerLibrary/Envir/SEnvir.cs`, `SConnection.cs`, `ServerLibrary/Models/MapObject.cs` and `Map.cs`. Both `Server/Program.cs → SMain` and `ServerCore/Program.cs` host this simulation; ServerCore is not a second implementation of combat.
+Start with `ServerLibrary/Envir/SEnvir.cs`, `SConnection.cs`, `ServerLibrary/Models/MapObject.cs` and `Map.cs`. `ServerCore/Program.cs` (`.NET 11` Generic Host via `ZirconServerHostedService`) hosts this simulation; `ServerAdmin` ([ADMIN_WEB.md](ADMIN_WEB.md)) provides separate ASP.NET Core / Blazor web administration directly against PostgreSQL.
 
 `SEnvir` is process-global state: Session and system/user collections, connections/new-connection queue, maps/instances, Players, linked-list Objects, ActiveObjects, Random, Now, rankings, conquest wars, event handling, logs and network listeners. `StartServer` starts its environment thread. Startup initializes data, calls `StartEnvir`, creates/loads maps and associated regions/movements/NPCs, and starts networking and WebServer. `StopEnvir` unwinds world state and registries. See individual methods rather than reading the whole file.
 
@@ -97,7 +97,7 @@ Most systems still live in the main file. Do not invent `PlayerObject.Inventory.
 ### Usually NOT required
 
 * Client MonsterObject, UI, RenderingCore and packet definitions while reusing existing action semantics. New visible attack stages, projectiles or state require client action handling and an assessment of existing S action payloads.
-* `SEnvir` startup, Server/ServerCore hosts, MirDB and definition editors unless scheduling, lifecycle, persistence or configurable content actually changes. A target-choice adjustment does not require reading the whole environment loop.
+* `SEnvir` startup, ServerCore/ServerAdmin hosts, MirDB and definition editors unless scheduling, lifecycle, persistence or configurable content actually changes. A target-choice adjustment does not require reading the whole environment loop.
 
 `MonsterObject.GetMonster(MonsterInfo)` switches on **MonsterInfo.AI**, the integer behavior selector; MonsterInfo.Image is a separate visual identity. Read the selected subclass before altering base targeting. Base hooks: `ProcessAI`, `ProcessSearch`, `ProperSearch`, `ProcessRoam`, `ProcessTarget`, `ShouldAttackTarget`, `CanAttackTarget`, `Attack`, `Walk`, `Die`, `Drop`. Search deadlines, pet modes and target validity constrain these paths. Base ProcessSearch considers eligible players and their pets within ViewRange, keeps the closest candidates and randomly selects among tied candidates; pets use ProperSearch instead.
 

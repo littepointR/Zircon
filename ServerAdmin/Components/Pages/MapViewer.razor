@@ -1,0 +1,321 @@
+@page "/maps"
+@page "/maps/{MapIndex:int?}"
+@implements IAsyncDisposable
+@inject MapGridService Maps
+@inject IJSRuntime JS
+
+<PageTitle>Map Viewer — Zircon Admin</PageTitle>
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">HTML5 Canvas 2D Map &amp; Region Viewer</h1>
+        <p class="page-subtitle">Inspect binary `.map` walkability grids, NPCs, spawns, safe zones, portals, and edit MapRegion coordinates.</p>
+    </div>
+    <div class="toolbar">
+        <button class="btn btn-sm" @onclick='() => SafeJsInvokeAsync("zirconMapViewer.zoomBy", 1.25)'>Zoom +</button>
+        <button class="btn btn-sm" @onclick='() => SafeJsInvokeAsync("zirconMapViewer.zoomBy", 0.8)'>Zoom -</button>
+        <button class="btn btn-sm" @onclick='() => SafeJsInvokeAsync("zirconMapViewer.resetView")'>Fit</button>
+        @if (_editMode && _selectedRegionIndex > 0)
+        {
+            <button class="btn btn-primary" @onclick="SaveActiveRegionAsync">Save Region #@_selectedRegionIndex (@_editablePoints.Count pts)</button>
+        }
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(_status))
+{
+    <div class="alert @(_statusError ? "alert-bad" : "alert-ok")">@_status</div>
+}
+
+<div class="split-grid">
+    <div class="panel">
+        <div class="panel-header">
+            <h3 class="panel-title">Maps (@_FilteredMaps.Count())</h3>
+        </div>
+        <input class="input" style="width:100%; margin-bottom:10px;" placeholder="Filter maps..." @bind="_mapFilter" @bind:event="oninput" />
+        <div class="list-scroll">
+            @foreach (MapSummaryDto m in _FilteredMaps)
+            {
+                <button class="list-btn @(m.Index == _selectedMapIndex ? "active" : "")" @onclick="() => LoadMapAsync(m.Index)">
+                    <span>#@m.Index @m.FileName — @m.Description</span>
+                    <span class="badge @(m.MapFileExists ? "badge-muted" : "badge-bad")">@(m.MapFileExists ? $"{m.Width}x{m.Height}" : "NO MAP")</span>
+                </button>
+            }
+        </div>
+    </div>
+
+    <div style="min-width:0;">
+        <div class="panel">
+            <div class="toolbar" style="justify-content:space-between; margin-bottom:10px;">
+                <div class="toolbar">
+                    <label><input type="checkbox" checked="@_showRegions" @onchange="e => ToggleLayer(nameof(_showRegions), e)" /> Regions</label>
+                    <label><input type="checkbox" checked="@_showSafeZones" @onchange="e => ToggleLayer(nameof(_showSafeZones), e)" /> SafeZones</label>
+                    <label><input type="checkbox" checked="@_showSpawns" @onchange="e => ToggleLayer(nameof(_showSpawns), e)" /> Spawns</label>
+                    <label><input type="checkbox" checked="@_showNpcs" @onchange="e => ToggleLayer(nameof(_showNpcs), e)" /> NPCs</label>
+                    <label><input type="checkbox" checked="@_showMovements" @onchange="e => ToggleLayer(nameof(_showMovements), e)" /> Portals</label>
+                </div>
+                <div class="toolbar">
+                    <label class="badge @(_editMode ? "badge-warn" : "badge-muted")" style="cursor:pointer;">
+                        <input type="checkbox" checked="@_editMode" @onchange="ToggleEditMode" /> Paint Region Mode (L-Click Paint / R-Click Erase)
+                    </label>
+                </div>
+            </div>
+
+            <div class="map-canvas-shell">
+                <canvas id="zircon-map-canvas" class="map-canvas"></canvas>
+            </div>
+
+            <div class="toolbar" style="margin-top:10px; justify-content:space-between;">
+                <div class="mono" style="font-size:12px;">
+                    @if (_overlay != null)
+                    {
+                        <span>@_overlay.FileName (@_overlay.Description) • @_overlay.Width x @_overlay.Height • Walkable @_overlay.WalkableCellCount.ToString("N0") cells</span>
+                    }
+                </div>
+                <div class="mono" style="font-size:12px; color:var(--accent);">@_inspectText</div>
+            </div>
+        </div>
+
+        @if (_overlay != null)
+        {
+            <div class="panel">
+                <div class="panel-header">
+                    <h3 class="panel-title">Map Regions (@_overlay.Regions.Count) • NPCs (@_overlay.Npcs.Count) • Spawns (@_overlay.Spawns.Count) • Portals (@_overlay.Movements.Count)</h3>
+                </div>
+                <div class="table-wrap" style="max-height:28vh;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Select</th>
+                                <th>Region ID</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Points</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (MapOverlayRegionDto r in _overlay.Regions)
+                            {
+                                <tr>
+                                    <td>
+                                        <button class="btn btn-sm @(r.Index == _selectedRegionIndex ? "btn-primary" : "")" @onclick="() => SelectRegionAsync(r.Index)">
+                                            @(r.Index == _selectedRegionIndex ? "Selected" : "Highlight")
+                                        </button>
+                                    </td>
+                                    <td class="mono">#@r.Index</td>
+                                    <td><span class="badge badge-muted">@r.RegionType</span></td>
+                                    <td>@r.Description</td>
+                                    <td class="mono">@(r.Index == _selectedRegionIndex ? _editablePoints.Count : r.PointCount)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public int? MapIndex { get; set; }
+
+    private IReadOnlyList<MapSummaryDto> _maps = Array.Empty<MapSummaryDto>();
+    private string _mapFilter = string.Empty;
+    private int _selectedMapIndex;
+    private MapOverlayDataDto _overlay;
+    private int _selectedRegionIndex;
+    private HashSet<(int X, int Y)> _editablePoints = new();
+    private bool _editMode;
+    private string _inspectText = "Click map cell to inspect overlays";
+    private string _status;
+    private bool _statusError;
+
+    private bool _showRegions = true;
+    private bool _showSafeZones = true;
+    private bool _showSpawns = true;
+    private bool _showNpcs = true;
+    private bool _showMovements = true;
+
+    private DotNetObjectReference<MapViewer> _dotNetRef;
+    private bool _jsInitialized;
+
+    private IEnumerable<MapSummaryDto> _FilteredMaps =>
+        string.IsNullOrWhiteSpace(_mapFilter)
+            ? _maps
+            : _maps.Where(m =>
+                m.FileName.Contains(_mapFilter.Trim(), StringComparison.OrdinalIgnoreCase) ||
+                m.Description.Contains(_mapFilter.Trim(), StringComparison.OrdinalIgnoreCase) ||
+                m.Index.ToString() == _mapFilter.Trim());
+
+    protected override async Task OnInitializedAsync()
+    {
+        _maps = await Maps.GetMapsAsync();
+        int initial = MapIndex ?? _maps.FirstOrDefault(m => m.MapFileExists)?.Index ?? _maps.FirstOrDefault()?.Index ?? 0;
+        if (initial > 0)
+            await LoadMapAsync(initial);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _dotNetRef = DotNetObjectReference.Create(this);
+            _jsInitialized = true;
+            await PushStateToCanvasAsync(init: true);
+        }
+    }
+
+    private async Task LoadMapAsync(int mapIndex)
+    {
+        _selectedMapIndex = mapIndex;
+        _overlay = await Maps.GetMapOverlayAsync(mapIndex);
+        _selectedRegionIndex = _overlay.Regions.FirstOrDefault()?.Index ?? 0;
+        LoadEditablePointsFromSelection();
+        _inspectText = $"Loaded #{mapIndex} {_overlay.FileName}";
+        if (_jsInitialized)
+            await PushStateToCanvasAsync(init: false);
+    }
+
+    private async Task SelectRegionAsync(int regionIndex)
+    {
+        _selectedRegionIndex = regionIndex;
+        LoadEditablePointsFromSelection();
+        if (_jsInitialized)
+            await PushStateToCanvasAsync(init: false);
+    }
+
+    private void LoadEditablePointsFromSelection()
+    {
+        _editablePoints.Clear();
+        MapOverlayRegionDto sel = _overlay?.Regions.FirstOrDefault(r => r.Index == _selectedRegionIndex);
+        if (sel == null) return;
+        foreach (MapPointDto pt in sel.Points)
+            _editablePoints.Add((pt.X, pt.Y));
+    }
+
+    private async Task ToggleLayer(string name, ChangeEventArgs e)
+    {
+        bool val = e.Value is bool b ? b : bool.TryParse(e.Value?.ToString(), out bool parsed) && parsed;
+        switch (name)
+        {
+            case nameof(_showRegions): _showRegions = val; break;
+            case nameof(_showSafeZones): _showSafeZones = val; break;
+            case nameof(_showSpawns): _showSpawns = val; break;
+            case nameof(_showNpcs): _showNpcs = val; break;
+            case nameof(_showMovements): _showMovements = val; break;
+        }
+        await PushStateToCanvasAsync(init: false);
+    }
+
+    private async Task ToggleEditMode(ChangeEventArgs e)
+    {
+        _editMode = e.Value is bool b ? b : bool.TryParse(e.Value?.ToString(), out bool parsed) && parsed;
+        await PushStateToCanvasAsync(init: false);
+    }
+
+    [JSInvokable]
+    public async Task OnCanvasCellAction(int x, int y, bool erase)
+    {
+        if (!_editMode || _overlay == null || _selectedRegionIndex <= 0) return;
+        if (x < 0 || y < 0 || x >= _overlay.Width || y >= _overlay.Height) return;
+
+        bool changed = erase ? _editablePoints.Remove((x, y)) : _editablePoints.Add((x, y));
+        if (!changed) return;
+
+        _inspectText = $"{(erase ? "Erased" : "Painted")} ({x},{y}) • Region #{_selectedRegionIndex}: {_editablePoints.Count} pts";
+        await PushStateToCanvasAsync(init: false);
+        await InvokeAsync(StateHasChanged);
+    }
+
+    [JSInvokable]
+    public void OnCanvasInspect(int x, int y)
+    {
+        if (_overlay == null) return;
+        List<string> hits = new();
+        foreach (MapOverlayRegionDto r in _overlay.Regions)
+        {
+            if (r.Index == _selectedRegionIndex && _editablePoints.Contains((x, y)))
+                hits.Add($"Region #{r.Index} ({r.RegionType})");
+            else if (r.Index != _selectedRegionIndex && r.Points.Any(p => p.X == x && p.Y == y))
+                hits.Add($"Region #{r.Index} ({r.RegionType})");
+        }
+        foreach (MapNpcMarkerDto npc in _overlay.Npcs.Where(n => Math.Abs(n.X - x) <= 2 && Math.Abs(n.Y - y) <= 2))
+            hits.Add($"NPC {npc.NPCName}");
+        foreach (MapMovementMarkerDto mv in _overlay.Movements.Where(m => Math.Abs(m.X - x) <= 2 && Math.Abs(m.Y - y) <= 2))
+            hits.Add($"Portal -> {mv.DestinationMap} ({mv.DestinationDescription})");
+        foreach (MapSpawnMarkerDto sp in _overlay.Spawns.Where(s => Math.Abs(s.X - x) <= 2 && Math.Abs(s.Y - y) <= 2))
+            hits.Add($"Spawn {sp.MonsterName} x{sp.Count}");
+
+        _inspectText = hits.Count > 0 ? $"({x},{y}): {string.Join(" | ", hits)}" : $"Cell ({x},{y})";
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    private async Task SaveActiveRegionAsync()
+    {
+        if (_overlay == null || _selectedRegionIndex <= 0) return;
+        try
+        {
+            List<MapPointDto> pts = _editablePoints.Select(p => new MapPointDto(p.X, p.Y)).ToList();
+            MapOverlayRegionDto updated = await Maps.SaveRegionPointsAsync(_overlay.MapIndex, _selectedRegionIndex, pts);
+            _status = $"Saved Map #{_overlay.MapIndex} Region #{updated.Index} ({updated.PointCount} points) to PostgreSQL.";
+            _statusError = false;
+            await LoadMapAsync(_overlay.MapIndex);
+            await SelectRegionAsync(updated.Index);
+        }
+        catch (Exception ex)
+        {
+            _status = ex.Message;
+            _statusError = true;
+        }
+    }
+
+    private async Task PushStateToCanvasAsync(bool init)
+    {
+        if (!_jsInitialized || _overlay == null) return;
+
+        MapOverlayDataDto effectiveOverlay = _overlay;
+        if (_selectedRegionIndex > 0)
+        {
+            List<MapOverlayRegionDto> patchedRegions = _overlay.Regions
+                .Select(r => r.Index == _selectedRegionIndex
+                    ? r with { PointCount = _editablePoints.Count, Points = _editablePoints.Select(p => new MapPointDto(p.X, p.Y)).ToList() }
+                    : r)
+                .ToList();
+            effectiveOverlay = _overlay with { Regions = patchedRegions };
+        }
+
+        object layers = new
+        {
+            regions = _showRegions,
+            safeZones = _showSafeZones,
+            spawns = _showSpawns,
+            npcs = _showNpcs,
+            movements = _showMovements
+        };
+
+        if (init)
+            await SafeJsInvokeAsync("zirconMapViewer.init", "zircon-map-canvas", _dotNetRef, effectiveOverlay, layers, _selectedRegionIndex, _editMode);
+        else
+            await SafeJsInvokeAsync("zirconMapViewer.updateState", effectiveOverlay, layers, _selectedRegionIndex, _editMode);
+    }
+
+    private async Task SafeJsInvokeAsync(string identifier, params object[] args)
+    {
+        try
+        {
+            await JS.InvokeVoidAsync(identifier, args);
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+        catch (TaskCanceledException)
+        {
+        }
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        _dotNetRef?.Dispose();
+        return ValueTask.CompletedTask;
+    }
+}
