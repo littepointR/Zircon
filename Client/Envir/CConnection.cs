@@ -20,7 +20,7 @@ using S = Library.Network.ServerPackets;
 
 namespace Client.Envir
 {
-    public sealed class CConnection : BaseConnection
+    public sealed partial class CConnection : BaseConnection
     {
         protected override TimeSpan TimeOutDelay => Config.TimeOutDuration;
 

@@ -1,4 +1,5 @@
-﻿using Library.Network;
+using MemoryPack;
+using Library.Network;
 using Library.SystemModels;
 using MirDB;
 using System;
@@ -331,7 +332,8 @@ namespace Library
         }
     }
 
-    public sealed class SelectInfo
+    [MemoryPackable]
+    public sealed partial class SelectInfo
     {
         public int CharacterIndex { get; set; }
         public string CharacterName { get; set; }
@@ -343,14 +345,17 @@ namespace Library
         public DateTime LastLogin { get; set; }
     }
 
-    public sealed class StartInformation
+    [MemoryPackable]
+    public sealed partial class StartInformation
     {
         public int Index { get; set; }
         public uint ObjectID { get; set; }
         public string Name { get; set; }
 
         public string Caption { get; set; }
+        [MemoryPackAllowSerialize]
         public Color CaptionOutlineColour { get; set; }
+        [MemoryPackAllowSerialize]
         public Color NameColour { get; set; }
         public string GuildName { get; set; }
         public string GuildRank { get; set; }
@@ -365,11 +370,13 @@ namespace Library
 
         public int Level { get; set; }
         public int HairType { get; set; }
+        [MemoryPackAllowSerialize]
         public Color HairColour { get; set; }
         public int Weapon { get; set; }
         public int Armour { get; set; }
         public int Costume { get; set; }
         public int Shield { get; set; }
+        [MemoryPackAllowSerialize]
         public Color ArmourColour { get; set; }
 
         public ExteriorEffect ArmourEffect { get; set; }
@@ -427,6 +434,7 @@ namespace Library
         public List<ClientUserQuest> Quests { get; set; }
 
         public List<int> CompanionUnlocks { get; set; }
+        [MemoryPackIgnore]
         public List<CompanionInfo> AvailableCompanions = new List<CompanionInfo>();
 
         public List<ClientUserCompanion> Companions { get; set; }
@@ -449,16 +457,24 @@ namespace Library
         public bool GroupLootEnabled { get; set; }
         public int MaxGemPurity { get; set; }
 
-        [CompleteObject]
+        [MemoryPackOnDeserialized]
         public void OnComplete()
         {
+            if (CompanionUnlocks == null || Globals.CompanionInfoList?.Binding == null) return;
+
             foreach (int index in CompanionUnlocks)
-                AvailableCompanions.Add(Globals.CompanionInfoList.Binding.First(x => x.Index == index));
+            {
+                CompanionInfo info = Globals.CompanionInfoList.Binding.FirstOrDefault(x => x.Index == index);
+                if (info != null)
+                    AvailableCompanions.Add(info);
+            }
         }
     }
 
-    public sealed class ClientUserItem
+    [MemoryPackable]
+    public sealed partial class ClientUserItem
     {
+        [MemoryPackIgnore]
         public ItemInfo Info;
 
         public int Index { get; set; } //ItemID
@@ -474,12 +490,15 @@ namespace Library
         public int Level { get; set; }
         public decimal Experience { get; set; }
 
+        [MemoryPackAllowSerialize]
         public Color Colour { get; set; }
 
         public TimeSpan SpecialRepairCoolDown { get; set; }
         public TimeSpan ResetCoolDown { get; set; }
 
+        [MemoryPackIgnore]
         public bool New;
+        [MemoryPackIgnore]
         public DateTime NextSpecialRepair, NextReset;
 
         public Stats AddedStats { get; set; }
@@ -490,7 +509,7 @@ namespace Library
         public TimeSpan ExpireTime { get; set; }
 
 
-        [IgnorePropertyPacket]
+        [MemoryPackIgnore]
         public int Weight
         {
             get
@@ -506,10 +525,10 @@ namespace Library
             }
         }
 
-        [CompleteObject]
+        [MemoryPackOnDeserialized]
         public void Complete()
         {
-            Info = Globals.ItemInfoList.Binding.FirstOrDefault(x => x.Index == InfoIndex);
+            Info = Globals.ItemInfoList?.Binding?.FirstOrDefault(x => x.Index == InfoIndex);
 
             if (Sockets != null)
                 foreach (ClientUserItemSocket socket in Sockets)
@@ -519,6 +538,7 @@ namespace Library
             NextReset = Time.Now + ResetCoolDown;
         }
 
+        [MemoryPackConstructor]
         public ClientUserItem() { }
 
         public ClientUserItem(ItemInfo info, long count)
@@ -796,11 +816,13 @@ namespace Library
         }
     }
 
-    public sealed class ClientUserItemSocket
+    [MemoryPackable]
+    public sealed partial class ClientUserItemSocket
     {
         public int Slot { get; set; }
         public ClientUserItem Gem { get; set; }
 
+        [MemoryPackConstructor]
         public ClientUserItemSocket() { }
 
         public ClientUserItemSocket(ClientUserItemSocket socket)
@@ -812,14 +834,16 @@ namespace Library
         }
     }
 
-    public sealed class ClientBeltLink
+    [MemoryPackable]
+    public sealed partial class ClientBeltLink
     {
         public int Slot { get; set; }
         public int LinkInfoIndex { get; set; }
         public int LinkItemIndex { get; set; }
     }
 
-    public sealed class ClientAutoPotionLink
+    [MemoryPackable]
+    public sealed partial class ClientAutoPotionLink
     {
         public int Slot { get; set; }
         public int LinkInfoIndex { get; set; }
@@ -828,10 +852,12 @@ namespace Library
         public bool Enabled { get; set; }
     }
 
-    public class ClientUserMagic
+    [MemoryPackable]
+    public partial class ClientUserMagic
     {
         public int Index { get; set; }
         public int InfoIndex { get; set; }
+        [MemoryPackIgnore]
         public MagicInfo Info;
 
         public SpellKey Set1Key { get; set; }
@@ -845,34 +871,38 @@ namespace Library
 
         public TimeSpan Cooldown { get; set; }
 
+        [MemoryPackIgnore]
         public DateTime NextCast;
 
 
-        [IgnorePropertyPacket]
+        [MemoryPackIgnore]
         public int Cost => Info.BaseCost + Level * Info.LevelCost / 3;
 
-        [CompleteObject]
+        [MemoryPackOnDeserialized]
         public void Complete()
         {
             NextCast = Time.Now + Cooldown;
-            Info = Globals.MagicInfoList.Binding.FirstOrDefault(x => x.Index == InfoIndex);
+            Info = Globals.MagicInfoList?.Binding?.FirstOrDefault(x => x.Index == InfoIndex);
         }
     }
 
-    public class ClientNPCValues
+    [MemoryPackable]
+    public partial class ClientNPCValues
     {
         public int ID { get; set; }
         public string Value { get; set; }
     }
 
-    public class CellLinkInfo
+    [MemoryPackable]
+    public partial class CellLinkInfo
     {
         public GridType GridType { get; set; }
         public int Slot { get; set; }
         public long Count { get; set; }
     }
 
-    public class ClientBuffInfo
+    [MemoryPackable]
+    public partial class ClientBuffInfo
     {
         public int Index { get; set; }
         public BuffType Type { get; set; }
@@ -884,7 +914,8 @@ namespace Library
         public int Extra { get; set; }
     }
 
-    public class ClientRefineInfo
+    [MemoryPackable]
+    public partial class ClientRefineInfo
     {
         public int Index { get; set; }
         public ClientUserItem Weapon { get; set; }
@@ -894,9 +925,10 @@ namespace Library
         public int MaxChance { get; set; }
         public TimeSpan ReadyDuration { get; set; }
 
+        [MemoryPackIgnore]
         public DateTime RetrieveTime;
 
-        [CompleteObject]
+        [MemoryPackOnDeserialized]
         public void Complete()
         {
             RetrieveTime = Time.Now + ReadyDuration;
@@ -904,7 +936,8 @@ namespace Library
     }
 
 
-    public sealed class RankInfo
+    [MemoryPackable]
+    public sealed partial class RankInfo
     {
         public int Rank { get; set; }
         public int Index { get; set; }
@@ -919,7 +952,8 @@ namespace Library
         public int RankChange { get; set; }
     }
 
-    public class ClientMarketPlaceInfo
+    [MemoryPackable]
+    public partial class ClientMarketPlaceInfo
     {
         public int Index { get; set; }
         public ClientUserItem Item { get; set; }
@@ -931,10 +965,12 @@ namespace Library
         public string Message { get; set; }
         public bool IsOwner { get; set; }
 
+        [MemoryPackIgnore]
         public bool Loading;
     }
 
-    public class ClientMailInfo
+    [MemoryPackable]
+    public partial class ClientMailInfo
     {
         public int Index { get; set; }
         public bool Opened { get; set; }
@@ -949,7 +985,8 @@ namespace Library
         public List<ClientUserItem> Items { get; set; }
     }
 
-    public class ClientGuildInfo
+    [MemoryPackable]
+    public partial class ClientGuildInfo
     {
         public string GuildName { get; set; }
 
@@ -971,6 +1008,7 @@ namespace Library
         public string DefaultRank { get; set; }
         public GuildPermission DefaultPermission { get; set; }
 
+        [MemoryPackAllowSerialize]
         public Color Colour { get; set; }
         public int Flag { get; set; }
 
@@ -978,11 +1016,12 @@ namespace Library
 
         public List<ClientUserItem> Storage { get; set; }
 
-        [IgnorePropertyPacket]
+        [MemoryPackIgnore]
         public GuildPermission Permission => Members.FirstOrDefault(x => x.Index == UserIndex)?.Permission ?? GuildPermission.None;
     }
 
-    public class ClientGuildMemberInfo
+    [MemoryPackable]
+    public partial class ClientGuildMemberInfo
     {
         public int Index { get; set; }
         public string Name { get; set; }
@@ -993,10 +1032,11 @@ namespace Library
 
         public GuildPermission Permission { get; set; }
 
+        [MemoryPackIgnore]
         public DateTime LastOnline;
         public uint ObjectID { get; set; }
 
-        [CompleteObject]
+        [MemoryPackOnDeserialized]
         public void Complete()
         {
             if (Online == TimeSpan.MinValue)
@@ -1007,11 +1047,12 @@ namespace Library
 
     }
 
-    public class ClientUserQuest
+    [MemoryPackable]
+    public partial class ClientUserQuest
     {
         public int Index { get; set; }
 
-        [IgnorePropertyPacket]
+        [MemoryPackIgnore]
         public QuestInfo Quest { get; set; }
 
         public int QuestIndex { get; set; }
@@ -1025,40 +1066,42 @@ namespace Library
         public DateTime DateTaken { get; set; }
         public DateTime DateCompleted { get; set; }
 
-        [IgnorePropertyPacket]
+        [MemoryPackIgnore]
         public bool IsComplete => Tasks.Count == Quest.Tasks.Count && Tasks.All(x => x.Completed);
 
         public List<ClientUserQuestTask> Tasks { get; set; }
 
-        [CompleteObject]
+        [MemoryPackOnDeserialized]
         public void Complete()
         {
-            Quest = Globals.QuestInfoList.Binding.First(x => x.Index == QuestIndex);
+            Quest = Globals.QuestInfoList?.Binding?.FirstOrDefault(x => x.Index == QuestIndex);
         }
     }
 
-    public class ClientUserQuestTask
+    [MemoryPackable]
+    public partial class ClientUserQuestTask
     {
         public int Index { get; set; }
 
-        [IgnorePropertyPacket]
+        [MemoryPackIgnore]
         public QuestTask Task { get; set; }
 
         public int TaskIndex { get; set; }
 
         public long Amount { get; set; }
 
-        [IgnorePropertyPacket]
+        [MemoryPackIgnore]
         public bool Completed => Amount >= Task.Amount;
 
-        [CompleteObject]
+        [MemoryPackOnDeserialized]
         public void Complete()
         {
-            Task = Globals.QuestTaskList.Binding.First(x => x.Index == TaskIndex);
+            Task = Globals.QuestTaskList?.Binding?.FirstOrDefault(x => x.Index == TaskIndex);
         }
     }
 
-    public class ClientCompanionObject
+    [MemoryPackable]
+    public partial class ClientCompanionObject
     {
         public string Name { get; set; }
 
@@ -1066,12 +1109,14 @@ namespace Library
         public int BackShape { get; set; }
     }
 
-    public class ClientUserCompanion
+    [MemoryPackable]
+    public partial class ClientUserCompanion
     {
         public int Index { get; set; }
         public string Name { get; set; }
 
         public int CompanionIndex { get; set; }
+        [MemoryPackIgnore]
         public CompanionInfo CompanionInfo;
 
         public int Level { get; set; }
@@ -1090,26 +1135,38 @@ namespace Library
 
         public List<ClientUserItem> Items { get; set; }
 
+        [MemoryPackIgnore]
         public ClientUserItem[] EquipmentArray = new ClientUserItem[Globals.CompanionEquipmentSize], InventoryArray = new ClientUserItem[Globals.CompanionInventorySize];
 
 
-        [CompleteObject]
+        [MemoryPackOnDeserialized]
         public void OnComplete()
         {
-            CompanionInfo = Globals.CompanionInfoList.Binding.First(x => x.Index == CompanionIndex);
+            CompanionInfo = Globals.CompanionInfoList?.Binding?.FirstOrDefault(x => x.Index == CompanionIndex);
+
+            if (Items == null) return;
 
             foreach (ClientUserItem item in Items)
             {
+                if (item == null) continue;
                 if (item.Slot < Globals.EquipmentOffSet)
-                    InventoryArray[item.Slot] = item;
+                {
+                    if (item.Slot >= 0 && item.Slot < InventoryArray.Length)
+                        InventoryArray[item.Slot] = item;
+                }
                 else
-                    EquipmentArray[item.Slot - Globals.EquipmentOffSet] = item;
+                {
+                    int equipSlot = item.Slot - Globals.EquipmentOffSet;
+                    if (equipSlot >= 0 && equipSlot < EquipmentArray.Length)
+                        EquipmentArray[equipSlot] = item;
+                }
             }
         }
 
     }
 
-    public class ClientPlayerInfo
+    [MemoryPackable]
+    public partial class ClientPlayerInfo
     {
         public uint ObjectID { get; set; }
 
@@ -1140,7 +1197,8 @@ namespace Library
         public bool Dead;
     }
 
-    public sealed class AutoPathRoute
+    [MemoryPackable]
+    public sealed partial class AutoPathRoute
     {
         public List<AutoPathRouteLeg> Legs { get; set; } = new List<AutoPathRouteLeg>();
         public int DestinationMapIndex { get; set; }
@@ -1149,40 +1207,46 @@ namespace Library
         public int WaypointNumber { get; set; } = 1;
     }
 
-    public sealed class AutoPathRouteLeg
+    [MemoryPackable]
+    public sealed partial class AutoPathRouteLeg
     {
         public int MapIndex { get; set; }
         public List<Point> Points { get; set; } = new List<Point>();
     }
 
-    public class ClientBlockInfo
+    [MemoryPackable]
+    public partial class ClientBlockInfo
     {
         public int Index { get; set; }
         public string Name { get; set; }
     }
 
-    public class ClientFriendInfo
+    [MemoryPackable]
+    public partial class ClientFriendInfo
     {
         public int Index { get; set; }
         public string Name { get; set; }
         public OnlineState State { get; set; }
     }
 
-    public class ClientFortuneInfo
+    [MemoryPackable]
+    public partial class ClientFortuneInfo
     {
         public int ItemIndex { get; set; }
+        [MemoryPackIgnore]
         public ItemInfo ItemInfo;
 
         public TimeSpan CheckTime { get; set; }
         public long DropCount { get; set; }
         public decimal Progress { get; set; }
 
+        [MemoryPackIgnore]
         public DateTime CheckDate;
 
-        [CompleteObject]
+        [MemoryPackOnDeserialized]
         public void OnComplete()
         {
-            ItemInfo = Globals.ItemInfoList.Binding.First(x => x.Index == ItemIndex);
+            ItemInfo = Globals.ItemInfoList?.Binding?.FirstOrDefault(x => x.Index == ItemIndex);
 
             CheckDate = Time.Now - CheckTime;
         }
@@ -1195,82 +1259,92 @@ namespace Library
         public string FilterItemType { get; set; }
     }
 
-    public class ClientUserCurrency
+    [MemoryPackable]
+    public partial class ClientUserCurrency
     {
         public int CurrencyIndex { get; set; }
+        [MemoryPackIgnore]
         public CurrencyInfo Info;
         public long Amount { get; set; }
 
-        [IgnorePropertyPacket]
+        [MemoryPackIgnore]
         public bool CanPickup
         {
             get { return Info != null && Info.DropItem != null && Info.DropItem.CanDrop; }
         }
 
-        [CompleteObject]
+        [MemoryPackOnDeserialized]
         public void Complete()
         {
-            Info = Globals.CurrencyInfoList.Binding.FirstOrDefault(x => x.Index == CurrencyIndex);
+            Info = Globals.CurrencyInfoList?.Binding?.FirstOrDefault(x => x.Index == CurrencyIndex);
         }
     }
 
-    public class ClientUserDiscipline
+    [MemoryPackable]
+    public partial class ClientUserDiscipline
     {
         public int InfoIndex { get; set; }
+        [MemoryPackIgnore]
         public DisciplineInfo DisciplineInfo;
         public int Level { get; set; }
         public long Experience { get; set; }
         public List<ClientUserMagic> Magics { get; set; }
 
-        [CompleteObject]
+        [MemoryPackOnDeserialized]
         public void Complete()
         {
-            DisciplineInfo = Globals.DisciplineInfoList.Binding.FirstOrDefault(x => x.Index == InfoIndex);
+            DisciplineInfo = Globals.DisciplineInfoList?.Binding?.FirstOrDefault(x => x.Index == InfoIndex);
         }
     }
 
-    public class ClientBundleItemInfo
+    [MemoryPackable]
+    public partial class ClientBundleItemInfo
     {
         public int ItemIndex { get; set; }
+        [MemoryPackIgnore]
         public ItemInfo ItemInfo;
         public int Amount { get; set; }
         public int Slot { get; set; }
 
-        [CompleteObject]
+        [MemoryPackOnDeserialized]
         public void OnComplete()
         {
-            ItemInfo = Globals.ItemInfoList.Binding.First(x => x.Index == ItemIndex);
+            ItemInfo = Globals.ItemInfoList?.Binding?.FirstOrDefault(x => x.Index == ItemIndex);
         }
     }
 
-    public class ClientLootBoxItemInfo
+    [MemoryPackable]
+    public partial class ClientLootBoxItemInfo
     {
         public int ItemIndex { get; set; }
+        [MemoryPackIgnore]
         public ItemInfo ItemInfo;
         public int Amount { get; set; }
         public int Slot { get; set; }
 
-        [CompleteObject]
+        [MemoryPackOnDeserialized]
         public void OnComplete()
         {
-            ItemInfo = Globals.ItemInfoList.Binding.FirstOrDefault(x => x.Index == ItemIndex);
+            ItemInfo = Globals.ItemInfoList?.Binding?.FirstOrDefault(x => x.Index == ItemIndex);
         }
     }
 
-    public class ClientLookingForGroup
+    [MemoryPackable]
+    public partial class ClientLookingForGroup
     {
         public string LeaderName { get; set; }
         public string GroupName { get; set; }
         public string GroupType { get; set; }
 
-        [IgnorePropertyPacket]
+        [MemoryPackIgnore]
         public int CurrentCount => MemberInfo.Count;
         public List<string> MemberInfo { get; set; } = new List<string>();
         public int MaxCount { get; set; }
         public bool Enabled { get; set; }
     }
 
-    public class ClientGroupLootInfo
+    [MemoryPackable]
+    public partial class ClientGroupLootInfo
     {
         public GroupLootMode Mode { get; set; }
         public bool BagEnabled { get; set; }
@@ -1284,10 +1358,12 @@ namespace Library
         public bool Sharing { get; set; }
     }
 
-    public class ClientUserMilestone
+    [MemoryPackable]
+    public partial class ClientUserMilestone
     {
         public int Index { get; set; }
         public int InfoIndex { get; set; }
+        [MemoryPackIgnore]
         public MilestoneInfo Info;
         public bool Active { get; set; }
         public bool Claimed { get; set; }
@@ -1295,32 +1371,34 @@ namespace Library
 
         public List<ClientUserMilestoneTask> Tasks { get; set; }
 
-        [IgnorePropertyPacket]
+        [MemoryPackIgnore]
         public DateTime LastSent { get; set; }
 
-        [IgnorePropertyPacket]
+        [MemoryPackIgnore]
         public DateTime LastUpdated { get; set; }
 
-        [IgnorePropertyPacket]
+        [MemoryPackIgnore]
         public bool IsComplete => DateEarned > DateTime.MinValue;
 
-        [CompleteObject]
+        [MemoryPackOnDeserialized]
         public void Complete()
         {
-            Info = Globals.MilestoneInfoList.Binding.FirstOrDefault(x => x.Index == InfoIndex);
+            Info = Globals.MilestoneInfoList?.Binding?.FirstOrDefault(x => x.Index == InfoIndex);
         }
     }
 
-    public class ClientUserMilestoneTask
+    [MemoryPackable]
+    public partial class ClientUserMilestoneTask
     {
         public int InfoTaskIndex { get; set; }
+        [MemoryPackIgnore]
         public MilestoneInfoTask Info;
         public long Count { get; set; }
 
-        [CompleteObject]
+        [MemoryPackOnDeserialized]
         public void Complete()
         {
-            Info = Globals.MilestoneTaskInfoList.Binding.FirstOrDefault(x => x.Index == InfoTaskIndex);
+            Info = Globals.MilestoneTaskInfoList?.Binding?.FirstOrDefault(x => x.Index == InfoTaskIndex);
         }
     }
 }

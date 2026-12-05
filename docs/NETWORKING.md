@@ -2,7 +2,7 @@
 
 ## Start here
 
-`LibraryCore/Network/Packet.cs` defines the wire format; `BaseConnection.cs` owns TCP queues and dispatch. Definitions are `ClientPackets.cs`, `ServerPackets.cs`, `GeneralPackets.cs` in that directory. Endpoints are `Client/Envir/CConnection.cs` and `ServerLibrary/Envir/SConnection.cs`.
+`LibraryCore/Network/Packet.cs`, `PacketOpcode.cs`, and `PacketCodec.cs` define the explicit opcode registry and `MemoryPack` wire codec; `BaseConnection.cs` owns `System.IO.Pipelines` TCP transport (with optional TLS 1.3 helpers) and typed packet dispatch. Definitions are `ClientPackets.cs`, `ServerPackets.cs`, `GeneralPackets.cs` in that directory, plus `PacketOpcodes.Generated.cs`. Endpoints are `Client/Envir/CConnection.cs` (`CConnection.Dispatch.cs`) and `ServerLibrary/Envir/SConnection.cs` (`SConnection.Dispatch.cs`).
 
 C and S name the sending side; G packets handle connection management. Verify direction at the concrete send site and Process handler.
 
@@ -14,13 +14,13 @@ Follow the [four crafting packet steps](CANONICAL_EXAMPLES.md#packet-flow) for c
 
 ```text
 client UI/UserObject → CEnvir.Enqueue → CConnection/BaseConnection.SendList
-→ BaseConnection.Process → Packet.GetPacketBytes → BeginSend
-→ peer ReceiveData → Packet.ReceivePacket → ReceiveList
+→ BaseConnection.Process → PacketCodec.WriteFrame → Stream.WriteAsync
+→ peer PipeReader (RunReceivePipelineAsync) → PacketCodec.TryReadFrame → ReceiveList
 → peer BaseConnection.Process → ProcessPacket
-→ GetMethod("Process", concrete packet type) → public Process(T packet)
+→ DispatchPacket switch (PacketOpcode) → public Process(T packet)
 ```
 
-`ReceiveData` assembles partial/coalesced TCP reads in `_rawData`; its 8 KiB receive buffer is not a packet-size limit. `ReceiveList`/`SendList` are concurrent queues. Socket callbacks enqueue packets; handlers run when the owning environment calls `Connection.Process`. `PacketMethods` caches methods by **connection type and packet type** under a lock. Missing handlers go to `ProcessUnhandledPacket`; the base implementation throws `NotImplementedException`.
+`RunReceivePipelineAsync` reads via `System.IO.Pipelines.PipeReader` over the transport stream (`NetworkStream` or `SslStream`) and parses length-prefixed frames without per-packet receive array reallocations. `ReceiveList`/`SendList` are concurrent queues. Pipeline tasks enqueue packets; handlers run when the owning environment calls `Connection.Process`. Both `SConnection.DispatchPacket` and `CConnection.DispatchPacket` route via compile-time `switch (packet.Opcode)` (zero reflection). Missing handlers go to `ProcessUnhandledPacket`; the base implementation throws `NotImplementedException`.
 
 Server: `SEnvir` drains `NewConnections`, calls each connection's `Process`, then processes game objects. Client: `CEnvir.UpdateRealtime` calls `Connection?.Process` before scene simulation/rendering. Keep game-state changes in those established execution paths.
 
@@ -37,15 +37,12 @@ Spawns, damage, buffs and visibility updates can be unsolicited broadcasts; not 
 
 ## Wire compatibility
 
-Authority: `Packet` static constructor, `GetPacketBytes`, `ReceivePacket`, `WriteObject`, `ReadObject`.
+Authority: `PacketOpcode.cs`, `PacketCodec.cs`, `Packet.cs`, `MemoryPackFormatters.cs`, and `BaseConnection.cs`.
 
-* Packet discovery includes types whose **immediate BaseType is Packet** in the executing shared assembly. IDs are list positions encoded as `short`, not explicit constants. The comparator puts GeneralPackets first, compares names within namespaces, and otherwise compares type names. Adding/renaming a packet can change unrelated IDs; do not invent an opcode registration table.
-* Frame: four-byte total length, two-byte packet ID, reflected property payload. Receive waits for the full declared length. No explicit maximum packet size is enforced in `ReceivePacket`; do not equate the socket buffer with a validated limit.
-* Public properties are walked with `GetProperties()` without a separately declared serialization order. `[IgnorePropertyPacket]` skips a property; fields such as `ObserverPacket` are not part of that property walk.
-* Explicit primitive readers/writers include numeric types, bool, char, string, byte array, Color, Point, Size, DateTime and TimeSpan. Enums use their underlying type. Recursive handling includes objects, `List<>`, `Dictionary<,>` and `SortedDictionary<,>`; inspect both read/write branches before introducing another type. Null class markers, list counts, and dictionary entries are part of the format; strings normalize null to empty.
-* `ReadObject` invokes methods marked `[CompleteObject]` after populating properties. For item completion/definition lookup, see [DATA_MODEL](DATA_MODEL.md#definition--instance--representation). In the recursive object-list reader, a null element marker is skipped rather than added as a null list slot; do not use that encoding to preserve positional holes.
-* This is not a schema-negotiated protocol. Deploy matching packet/property/enum definitions. The handshake's version check is not a serializer migration mechanism.
-* BaseConnection's shown game-packet path directly sends serialized bytes: it does not wrap them in transport encryption or compression. Database encryption and patch gzip are separate boundaries.
+* Packet opcodes are explicitly assigned in `PacketOpcode` (`1..99` GeneralPackets, `1000..1999` ClientPackets, `2000..2999` ServerPackets). Each concrete `Packet` is a `[MemoryPackable]` sealed partial class overriding `Opcode` (with zero reflection assembly scanning or alphabetical position numbering).
+* Frame: 4-byte little-endian `int32` frame length (`HeaderSize + payloadLength`, `HeaderSize = 6`), 2-byte little-endian `uint16` `PacketOpcode`, followed by the `MemoryPack` payload. `TryReadFrame` validates both length (`6 <= frameLength <= MaxPacketSize`, default 4 MiB) and opcode (`IsValidOpcode`) and throws `InvalidDataException` on malformed/unknown frames.
+* `[MemoryPackIgnore]` skips runtime-only fields/properties (such as `ObserverPacket`, lookup metadata pointers, and computed accessors); `[MemoryPackOnDeserialized]` invokes post-deserialization binding/completion methods safely. For item completion/definition lookup, see [DATA_MODEL](DATA_MODEL.md#definition--instance--representation).
+* `BaseConnection.CreateTransportStreamAsync` allows derived endpoints to wrap `NetworkStream` in TLS 1.3 via `AuthenticateAsServerTlsAsync` / `AuthenticateAsClientTlsAsync`. Database encryption and patch gzip remain separate boundaries.
 
 ## Lifecycle and observation
 
@@ -68,14 +65,14 @@ SystemDBSync's caller is **`Server/Views/SyncForm.cs`**, which posts the editor 
 ### Usually required
 
 * For a **packet change**, inspect its definition in `LibraryCore/Network`, concrete sender, receiving public `Process(T)` handler in SConnection or CConnection, and the feature state they read/write. If the feature has a response/update, trace that direction too.
-* Inspect reflected payload compatibility in `Packet.cs`, including nested transfer structures; use the canonical flow above and compatible client/server builds.
+* `MemoryPack` payload compatibility, explicit opcode assignment, and strong-typed dispatch completeness in `LibraryCore/Network` (`PacketOpcode.cs`, `PacketCodec.cs`, `PacketOpcodes.Generated.cs`) and `SConnection.Dispatch.cs` / `CConnection.Dispatch.cs` — verified by `Tests/Zircon.UnitTests`.
 
 ### Usually NOT required
 
 * Unrelated Views dialogs or DBModels: open only the UI consuming/triggering the changed feature and persistence actually storing its state.
 * `BaseConnection` transport, WebServer HTTP paths or an invented opcode registry for an ordinary supported packet property. Inspect transport/serialization implementation changes only if the requested wire behavior or property type requires them.
 
-1. Add a direct Packet subclass with supported public properties to ClientPackets.
+1. Add a `[MemoryPackable]` direct `sealed partial class` Packet subclass with an explicit value in `PacketOpcode` (plus codec/dispatch entries).
 2. Follow the closest client send site through `CEnvir.Enqueue`.
 3. Add `public void Process(C.NewAction p)` to SConnection; follow stage, observer and player validation from the adjacent feature.
 4. Delegate player behavior to PlayerObject/the appropriate partial; preserve synchronous state ownership.

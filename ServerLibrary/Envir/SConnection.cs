@@ -16,7 +16,7 @@ using S = Library.Network.ServerPackets;
 
 namespace Server.Envir
 {
-    public sealed class SConnection : BaseConnection
+    public sealed partial class SConnection : BaseConnection
     {
         private static int SessionCount;
 

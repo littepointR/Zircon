@@ -4,4 +4,8 @@
     <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="MemoryPack" Version="1.22.0" />
+  </ItemGroup>
+
 </Project>

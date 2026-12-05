@@ -1,4 +1,5 @@
 ﻿using Library.Network;
+using MemoryPack;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -7,9 +8,12 @@ using System.Reflection;
 
 namespace Library
 {
-    public sealed class Stats
+    [MemoryPackable]
+    public sealed partial class Stats
     {
+        [MemoryPackIgnore]
         public static Func<Stat, string> TitleResolver { get; set; }
+        [MemoryPackIgnore]
         public static Func<string, string> LabelResolver { get; set; }
 
         private static string ResolveTitle(Stat stat, StatDescription description)
@@ -20,10 +24,10 @@ namespace Library
 
         public SortedDictionary<Stat, int> Values { get; set; } = new SortedDictionary<Stat, int>();
 
-        [IgnorePropertyPacket]
+        [MemoryPackIgnore]
         public int Count => Values.Sum(pair => Math.Abs(pair.Value));
 
-        [IgnorePropertyPacket]
+        [MemoryPackIgnore]
         public int this[Stat stat]
         {
             get
@@ -45,6 +49,7 @@ namespace Library
             }
         }
 
+        [MemoryPackConstructor]
         public Stats()
         { }
 
