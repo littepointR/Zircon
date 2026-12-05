@@ -1,4 +1,6 @@
 ﻿using Client.Controls;
+using Client.Envir;
+using Client.Envir.Translations;
 using Client.Models;
 using Client.UserModels;
 using Library;
@@ -278,38 +280,57 @@ namespace Client.Scenes.Views
             switch (buff.Type)
             {
                 case BuffType.Server:
-                    text = $"Server Settings\n";
-                    break;
                 case BuffType.HuntGold:
-                    text = $"Hunt Gold\n";
+                case BuffType.Veteran:
+                case BuffType.Brown:
+                case BuffType.PKPoint:
+                case BuffType.Redemption:
+                case BuffType.Castle:
+                case BuffType.Guild:
+                case BuffType.MapEffect:
+                case BuffType.InstanceEffect:
+                case BuffType.ItemBuffPermanent:
+                case BuffType.Companion:
+                case BuffType.Defiance:
+                case BuffType.Might:
+                case BuffType.Endurance:
+                case BuffType.ReflectDamage:
+                case BuffType.Renounce:
+                case BuffType.MagicShield:
+                case BuffType.FrostBite:
+                case BuffType.JudgementOfHeaven:
+                case BuffType.Heal:
+                case BuffType.MagicResistance:
+                case BuffType.Resilience:
+                case BuffType.ElementalSuperiority:
+                case BuffType.BloodLust:
+                case BuffType.StrengthOfFaith:
+                case BuffType.CelestialLight:
+                case BuffType.Transparency:
+                case BuffType.LifeSteal:
+                case BuffType.Spiritualism:
+                case BuffType.PoisonousCloud:
+                case BuffType.FullBloom:
+                case BuffType.WhiteLotus:
+                case BuffType.RedLotus:
+                case BuffType.Cloak:
+                case BuffType.TheNewBeginning:
+                case BuffType.DarkConversion:
+                case BuffType.DragonRepulse:
+                case BuffType.Evasion:
+                case BuffType.RagingWind:
+                case BuffType.Concentration:
+                case BuffType.LastStand:
+                case BuffType.Invincibility:
+                case BuffType.ElementalHurricane:
+                case BuffType.SuperiorMagicShield:
+                case BuffType.DefensiveBlow:
+                case BuffType.SoulResonance:
+                    text = $"{ClientLocalization.GetBuffTitle(buff.Type)}\n";
                     break;
                 case BuffType.Observable:
-                    text = $"Observable\n\n" +
-                           $"You are allowing people to watch you play.\n";
-                    break;
-                case BuffType.Veteran:
-                    text = $"Veteran\n";
-                    break;
-                case BuffType.Brown:
-                    text = $"Brown\n";
-                    break;
-                case BuffType.PKPoint:
-                    text = $"PK Points\n";
-                    break;
-                case BuffType.Redemption:
-                    text = $"Redemption Key Stone\n";
-                    break;
-                case BuffType.Castle:
-                    text = $"Castle Owner\n";
-                    break;
-                case BuffType.Guild:
-                    text = $"Guild\n";
-                    break;
-                case BuffType.MapEffect:
-                    text = $"Map Effect\n";
-                    break;
-                case BuffType.InstanceEffect:
-                    text = $"Instance Effect\n";
+                    text = $"{ClientLocalization.GetBuffTitle(buff.Type)}\n\n" +
+                           $"{CEnvir.Language.BuffObservableDescription}\n";
                     break;
                 case BuffType.ItemBuff:
                     {
@@ -317,12 +338,6 @@ namespace Client.Scenes.Views
                         text = info.ItemName + "\n";
                         stats = info.Stats;
                     }
-                    break;
-                case BuffType.ItemBuffPermanent:
-                    text = "Permanent Item Buffs\n";
-                    break;
-                case BuffType.Companion:
-                    text = $"Companion\n";
                     break;
                 case BuffType.Fame:
                     {
@@ -336,137 +351,31 @@ namespace Client.Scenes.Views
                     }
                     break;
                 case BuffType.RedGem:
-                    text = "Red Gem\n\n" +
-                        "Your weapon gains a red aura.";
+                    text = $"{ClientLocalization.GetBuffTitle(buff.Type)}\n\n" +
+                        CEnvir.Language.BuffRedGemDescription;
                     break;
                 case BuffType.BlueGem:
-                    text = "Blue Gem\n\n" +
-                        "Your armour gains a blue aura.";
+                    text = $"{ClientLocalization.GetBuffTitle(buff.Type)}\n\n" +
+                        CEnvir.Language.BuffBlueGemDescription;
                     break;
                 case BuffType.CursedGem:
-                    text = "Cursed Gem\n\n" +
-                        "Your equipment gains a cursed aura.";
-                    break;
-
-                case BuffType.Defiance:
-                    text = $"Defiance\n";
-                    break;
-                case BuffType.Might:
-                    text = $"Might\n";
-                    break;
-                case BuffType.Endurance:
-                    text = $"Endurance\n";
-                    break;
-                case BuffType.ReflectDamage:
-                    text = $"Reflect Damage\n";
-                    break;
-                case BuffType.Renounce:
-                    text = $"Renounce\n";
-                    break;
-                case BuffType.MagicShield:
-                    text = $"Magic Shield\n";
-                    break;
-                case BuffType.FrostBite:
-                    text = $"Frost Bite\n";
-                    break;
-                case BuffType.JudgementOfHeaven:
-                    text = $"Judgement Of Heaven\n";
-                    break;
-                case BuffType.Heal:
-                    text = $"Heal\n";
+                    text = $"{ClientLocalization.GetBuffTitle(buff.Type)}\n\n" +
+                        CEnvir.Language.BuffCursedGemDescription;
                     break;
                 case BuffType.Invisibility:
-                    text = $"Invisibility\n";
-                    text += $"Hide in plain sight.\n";
-                    break;
-                case BuffType.MagicResistance:
-                    text = $"Magic Resistance\n";
-                    break;
-                case BuffType.Resilience:
-                    text = $"Resilience\n";
-                    break;
-                case BuffType.ElementalSuperiority:
-                    text = $"Elemental Superiority\n";
-                    break;
-                case BuffType.BloodLust:
-                    text = $"Blood Lust\n";
-                    break;
-                case BuffType.StrengthOfFaith:
-                    text = $"Strength Of Faith\n";
-                    break;
-                case BuffType.CelestialLight:
-                    text = $"Celestial Light\n";
-                    break;
-                case BuffType.Transparency:
-                    text = $"Transparency\n";
-                    break;
-                case BuffType.LifeSteal:
-                    text = $"Life Steal\n";
-                    break;
-                case BuffType.Spiritualism:
-                    text = $"Spiritualism\n";
-                    break;
-                case BuffType.PoisonousCloud:
-                    text = $"Poisonous Cloud\n";
-                    break;
-                case BuffType.FullBloom:
-                    text = $"Full Bloom\n";
-                    break;
-                case BuffType.WhiteLotus:
-                    text = $"White Lotus\n";
-                    break;
-                case BuffType.RedLotus:
-                    text = $"Red Lotus\n";
-                    break;
-                case BuffType.Cloak:
-                    text = $"Cloak\n";
+                    text = $"{ClientLocalization.GetBuffTitle(buff.Type)}\n" +
+                           $"{CEnvir.Language.BuffInvisibilityDescription}\n";
                     break;
                 case BuffType.GhostWalk:
-                    text = $"Ghost Walk\n\n" +
-                           $"Allows you to move faster whilst cloaked.";
-                    break;
-                case BuffType.TheNewBeginning:
-                    text = $"The New Beginning\n";
-                    break;
-                case BuffType.DarkConversion:
-                    text = $"Dark Conversion\n";
-                    break;
-                case BuffType.DragonRepulse:
-                    text = $"Dragon Repulse\n";
-                    break;
-                case BuffType.Evasion:
-                    text = $"Evasion\n";
-                    break;
-                case BuffType.RagingWind:
-                    text = $"Raging Wind\n";
-                    break;
-                case BuffType.Concentration:
-                    text = $"Concentration\n";
-                    break;
-                case BuffType.LastStand:
-                    text = $"Last Stand\n";
-                    break;
-                case BuffType.Invincibility:
-                    text = $"Invincibility\n";
-                    break;
-                case BuffType.ElementalHurricane:
-                    text = $"Elemental Hurricane\n";
-                    break;
-                case BuffType.SuperiorMagicShield:
-                    text = $"Superior Magic Shield\n";
-                    break;
-                case BuffType.DefensiveBlow:
-                    text = $"Defensive Blow\n";
-                    break;
-                case BuffType.SoulResonance:
-                    text = $"Soul Resonance\n";
+                    text = $"{ClientLocalization.GetBuffTitle(buff.Type)}\n\n" +
+                           CEnvir.Language.BuffGhostWalkDescription;
                     break;
                 case BuffType.MagicWeakness:
-                    text = $"Magic Weakness\n\n" +
-                           $"Your Magic Resistance has been greatly reduced.\n";
+                    text = $"{ClientLocalization.GetBuffTitle(buff.Type)}\n\n" +
+                           $"{CEnvir.Language.BuffMagicWeaknessDescription}\n";
                     break;
                 default:
-                    text = $"{buff.Type}\n";
+                    text = $"{ClientLocalization.GetBuffTitle(buff.Type)}\n";
                     break;
             }
 
@@ -487,9 +396,9 @@ namespace Client.Scenes.Views
             }
 
             if (buff.RemainingTime != TimeSpan.MaxValue)
-                text += $"\nDuration: {Functions.ToString(buff.RemainingTime, true)}";
+                text += "\n" + string.Format(CEnvir.Language.BuffDurationLabel, Functions.ToString(buff.RemainingTime, true));
 
-            if (buff.Pause) text += "\nPaused (Not in Effect).";
+            if (buff.Pause) text += "\n" + CEnvir.Language.BuffPausedLabel;
 
             return text;
         }

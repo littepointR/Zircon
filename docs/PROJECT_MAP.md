@@ -45,7 +45,7 @@ Launcher compiles linked `LibraryCore/ConfigReader.cs` and `LibraryCore/Time.cs`
 
 ## Supporting folders and checks
 
-* `Components`: ManagedSquish/native Squish/SlimDX binaries; no project file. Inspect actual assembly references before changing an asset codec dependency.
+* `Components`: ManagedSquish and native Squish binaries; no project file. Inspect actual assembly references before changing an asset codec dependency.
 * `Tools/RenderingCacheChecks/RenderingCacheChecks.csproj`: standalone graphics/cache check executable, outside the main solution's project list.
 * `Tools/LabelRenderingChecks/LabelRenderingChecks.csproj`: Windows executable referencing Client; `Program.Main` initializes client controls and a rendering session for label checks. It is outside the main solution.
 * `Tests/GroundLootChecks/GroundLootChecks.csproj`: standalone linked-source checks for ground loot/render helpers; its README describes execution/scope.

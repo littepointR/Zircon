@@ -1,5 +1,6 @@
 using Client.Controls;
 using Client.Envir;
+using Client.Envir.Translations;
 using Client.Models;
 using Client.UserModels;
 using Library;
@@ -169,15 +170,12 @@ namespace Client.Scenes.Views
                 Size = new Size(105, DXComboBox.DefaultNormalHeight),
                 Border = false
             };
-            Type sortType = typeof(MarketPlaceSort);
             for (MarketPlaceSort sort = MarketPlaceSort.Newest; sort <= MarketPlaceSort.LowestPrice; sort++)
             {
-                MemberInfo member = sortType.GetMember(sort.ToString())[0];
-                DescriptionAttribute description = member.GetCustomAttribute<DescriptionAttribute>();
                 new DXListBoxItem
                 {
                     Parent = SortBox.ListBox,
-                    Label = { Text = description?.Description ?? sort.ToString() },
+                    Label = { Text = ClientLocalization.GetEnumDescription(sort) },
                     Item = sort,
                 };
             }
@@ -944,14 +942,11 @@ namespace Client.Scenes.Views
             ScrollBar.ValueChanged += (o, e) => UpdateLocations();
 
             Add(CEnvir.Language.ConsignmentDialogAllLabel, null);
-            Type enumType = typeof(ItemType);
-            foreach (ItemType itemType in Enum.GetValues(enumType))
+            foreach (ItemType itemType in Enum.GetValues(typeof(ItemType)))
             {
                 if (itemType == ItemType.Nothing) continue;
 
-                MemberInfo member = enumType.GetMember(itemType.ToString())[0];
-                DescriptionAttribute description = member.GetCustomAttribute<DescriptionAttribute>();
-                Add(description?.Description ?? itemType.ToString(), itemType);
+                Add(ClientLocalization.GetEnumDescription(itemType), itemType);
             }
 
             Select(null);

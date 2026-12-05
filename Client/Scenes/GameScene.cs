@@ -1,5 +1,6 @@
 ﻿using Client.Controls;
 using Client.Envir;
+using Client.Envir.Translations;
 using Client.Models;
 using Client.Scenes.Views;
 using Client.UserModels;
@@ -2472,10 +2473,7 @@ namespace Client.Scenes
         {
             if (displayInfo.ItemType != ItemType.Nothing)
             {
-                MemberInfo member = typeof(ItemType).GetMember(displayInfo.ItemType.ToString()).FirstOrDefault();
-                DescriptionAttribute description = member?.GetCustomAttribute<DescriptionAttribute>();
-
-                builder.AddLine($"Type: {description?.Description ?? displayInfo.ItemType.ToString()}", Color.White);
+                builder.AddLine(string.Format(CEnvir.Language.ItemLabelType, ClientLocalization.GetEnumDescription(displayInfo.ItemType)), Color.White);
             }
 
             if (MouseItem.Info.Durability > 0)
@@ -2485,58 +2483,58 @@ namespace Client.Scenes
                 switch (displayInfo.ItemType)
                 {
                     case ItemType.Book:
-                        builder.AddLine($"Pages: {MouseItem.CurrentDurability}/{MouseItem.MaxDurability}", durabilityColour);
+                        builder.AddLine(string.Format(CEnvir.Language.ItemLabelPages, MouseItem.CurrentDurability, MouseItem.MaxDurability), durabilityColour);
                         break;
                     case ItemType.Meat:
-                        builder.AddLine($"Quality: {Math.Round(MouseItem.CurrentDurability / 1000M)}/{Math.Round(MouseItem.MaxDurability / 1000M)}", durabilityColour);
+                        builder.AddLine(string.Format(CEnvir.Language.ItemLabelQuality, Math.Round(MouseItem.CurrentDurability / 1000M), Math.Round(MouseItem.MaxDurability / 1000M)), durabilityColour);
                         break;
                     case ItemType.Ore:
-                        builder.AddLine($"Purity: {Math.Round(MouseItem.CurrentDurability / 1000M)}", MouseItem.CurrentDurability == 0 ? Color.Red : Color.White);
+                        builder.AddLine(string.Format(CEnvir.Language.ItemLabelPurity, Math.Round(MouseItem.CurrentDurability / 1000M)), MouseItem.CurrentDurability == 0 ? Color.Red : Color.White);
                         break;
                     case ItemType.SocketGem:
 
                         string gemType = MouseItem.Info.Shape switch
                         {
-                            0 => "Piercing",
-                            1 => "Weapon",
-                            2 => "Armour",
-                            3 => "Curse",
-                            4 => "Reset",
-                            _ => "Unknown"
+                            0 => CEnvir.Language.ItemLabelGemPiercing,
+                            1 => CEnvir.Language.ItemLabelGemWeapon,
+                            2 => CEnvir.Language.ItemLabelGemArmour,
+                            3 => CEnvir.Language.ItemLabelGemCurse,
+                            4 => CEnvir.Language.ItemLabelGemReset,
+                            _ => CEnvir.Language.ItemLabelGemUnknown
                         };
 
-                        builder.AddLine($"Gem Type: {gemType}", Color.Aquamarine);
+                        builder.AddLine(string.Format(CEnvir.Language.ItemLabelGemType, gemType), Color.Aquamarine);
 
                         decimal socketPurity = MouseItem.CurrentDurability / 1000M;
                         decimal maximumSocketPurity = Math.Max(0, Globals.MaxGemPurity);
                         string socketPurityText;
 
                         if (socketPurity <= maximumSocketPurity * 0.2M)
-                            socketPurityText = "Lowest";
+                            socketPurityText = CEnvir.Language.ItemLabelPurityLowest;
                         else if (socketPurity <= maximumSocketPurity * 0.4M)
-                            socketPurityText = "Low";
+                            socketPurityText = CEnvir.Language.ItemLabelPurityLow;
                         else if (socketPurity <= maximumSocketPurity * 0.6M)
-                            socketPurityText = "Medium";
+                            socketPurityText = CEnvir.Language.ItemLabelPurityMedium;
                         else if (socketPurity <= maximumSocketPurity * 0.8M)
-                            socketPurityText = "High";
+                            socketPurityText = CEnvir.Language.ItemLabelPurityHigh;
                         else
-                            socketPurityText = "Supreme";
+                            socketPurityText = CEnvir.Language.ItemLabelPuritySupreme;
 
-                        builder.AddLine($"Purity: {socketPurityText}", MouseItem.CurrentDurability == 0 ? Color.Red : Color.White);
+                        builder.AddLine(string.Format(CEnvir.Language.ItemLabelPurity, socketPurityText), MouseItem.CurrentDurability == 0 ? Color.Red : Color.White);
                         break;
                     default:
                         if (MouseItem.Info.StackSize == 1)
-                            builder.AddLine($"Durability: {Math.Round(MouseItem.CurrentDurability / 1000M)}/{Math.Round(MouseItem.MaxDurability / 1000M)}", durabilityColour);
+                            builder.AddLine(string.Format(CEnvir.Language.ItemLabelDurability, Math.Round(MouseItem.CurrentDurability / 1000M), Math.Round(MouseItem.MaxDurability / 1000M)), durabilityColour);
                         break;
                 }
             }
 
             if (CEnvir.IsCurrencyItem(MouseItem.Info) || MouseItem.Info.ItemEffect == ItemEffect.Experience)
-                builder.AddLine($"Amount: {MouseItem.Count:#,##0}", Color.White);
+                builder.AddLine(string.Format(CEnvir.Language.ItemLabelAmount, MouseItem.Count), Color.White);
             else if (MouseItem.Info.ItemEffect == ItemEffect.ItemPart)
-                builder.AddLine($"Parts: {MouseItem.Count}/{displayInfo.PartCount}.", Color.White);
+                builder.AddLine(string.Format(CEnvir.Language.ItemLabelParts, MouseItem.Count, displayInfo.PartCount), Color.White);
             else if (MouseItem.Info.StackSize > 1)
-                builder.AddLine($"Count: {MouseItem.Count}/{MouseItem.Info.StackSize}", Color.White);
+                builder.AddLine(string.Format(CEnvir.Language.ItemLabelCount, MouseItem.Count, MouseItem.Info.StackSize), Color.White);
 
             if (displayInfo.ItemType == ItemType.LootBox)
             {
@@ -2553,16 +2551,16 @@ namespace Client.Scenes
                             openCount++;
                     }
 
-                    builder.AddLine($"Open Count: {openCount}/{LootBoxInfo.SlotSize}", Color.White);
+                    builder.AddLine(string.Format(CEnvir.Language.ItemLabelOpenCount, openCount, LootBoxInfo.SlotSize), Color.White);
                 }
                 else
                 {
-                    builder.AddLine($"Reroll Count: {remainingRerolls}/{Globals.LootBoxRerollCount}", Color.White);
+                    builder.AddLine(string.Format(CEnvir.Language.ItemLabelRerollCount, remainingRerolls, Globals.LootBoxRerollCount), Color.White);
                 }
             }
 
             if (MouseItem.Info.Weight > 0)
-                builder.AddLine($"Weight: {MouseItem.Info.Weight}", GetItemLabelWeightColour());
+                builder.AddLine(string.Format(CEnvir.Language.ItemLabelWeight, MouseItem.Info.Weight), GetItemLabelWeightColour());
         }
 
         private void AddItemLabelSocketInfo(ItemLabelBuilder builder, ItemInfo displayInfo)
@@ -2583,7 +2581,7 @@ namespace Client.Scenes
                         sectionStarted = true;
                     }
 
-                    builder.AddLine("Empty Socket", Color.Gray);
+                    builder.AddLine(CEnvir.Language.ItemLabelEmptySocket, Color.Gray);
                     continue;
                 }
 
@@ -2732,20 +2730,21 @@ namespace Client.Scenes
 
         private void AddItemLabelTrainingInfo(ItemLabelBuilder builder, ItemInfo displayInfo)
         {
+            string typeName = ClientLocalization.GetEnumDescription(displayInfo.ItemType);
             switch (displayInfo.ItemType)
             {
                 case ItemType.Weapon:
                     if ((MouseItem.Flags & UserItemFlags.NonRefinable) == UserItemFlags.NonRefinable) return;
 
                     builder.StartSection();
-                    builder.AddLine($"{displayInfo.ItemType} Level: " + (MouseItem.Level < Globals.WeaponExperienceList.Count ? MouseItem.Level.ToString() : "Max"), Color.White);
+                    builder.AddLine(string.Format(CEnvir.Language.ItemLabelLevel, typeName, MouseItem.Level < Globals.WeaponExperienceList.Count ? MouseItem.Level.ToString() : CEnvir.Language.ItemLabelMax), Color.White);
 
                     if (MouseItem.Level >= Globals.WeaponExperienceList.Count) return;
 
                     if ((MouseItem.Flags & UserItemFlags.Refinable) == UserItemFlags.Refinable)
-                        builder.AddLine("Ready for Refine", Color.LightGreen);
+                        builder.AddLine(CEnvir.Language.ItemLabelReadyForRefine, Color.LightGreen);
                     else
-                        builder.AddLine($"{displayInfo.ItemType} Training Points: {MouseItem.Experience / Globals.WeaponExperienceList[MouseItem.Level]:0.##%}", Color.White);
+                        builder.AddLine(string.Format(CEnvir.Language.ItemLabelTrainingPoints, typeName, MouseItem.Experience / Globals.WeaponExperienceList[MouseItem.Level]), Color.White);
                     break;
                 case ItemType.Necklace:
                 case ItemType.Bracelet:
@@ -2753,14 +2752,14 @@ namespace Client.Scenes
                     if ((MouseItem.Flags & UserItemFlags.NonRefinable) == UserItemFlags.NonRefinable) return;
 
                     builder.StartSection();
-                    builder.AddLine($"{displayInfo.ItemType} Level: " + (MouseItem.Level < Globals.AccessoryExperienceList.Count ? MouseItem.Level.ToString() : "Max"), Color.White);
+                    builder.AddLine(string.Format(CEnvir.Language.ItemLabelLevel, typeName, MouseItem.Level < Globals.AccessoryExperienceList.Count ? MouseItem.Level.ToString() : CEnvir.Language.ItemLabelMax), Color.White);
 
                     if (MouseItem.Level >= Globals.AccessoryExperienceList.Count) return;
 
                     if ((MouseItem.Flags & UserItemFlags.Refinable) == UserItemFlags.Refinable)
-                        builder.AddLine("Ready for Refine", Color.LightGreen);
+                        builder.AddLine(CEnvir.Language.ItemLabelReadyForRefine, Color.LightGreen);
                     else
-                        builder.AddLine($"{displayInfo.ItemType} Training Points: {MouseItem.Experience / Globals.AccessoryExperienceList[MouseItem.Level]:0.##%}", Color.White);
+                        builder.AddLine(string.Format(CEnvir.Language.ItemLabelTrainingPoints, typeName, MouseItem.Experience / Globals.AccessoryExperienceList[MouseItem.Level]), Color.White);
                     break;
             }
         }
@@ -2794,7 +2793,7 @@ namespace Client.Scenes
             }
 
             if (MouseItem.Info.Durability > 0)
-                builder.AddLine($"Cooldown: {Functions.ToString(TimeSpan.FromMilliseconds(MouseItem.Info.Durability), true)}", Color.White);
+                builder.AddLine(string.Format(CEnvir.Language.ItemLabelCooldown, Functions.ToString(TimeSpan.FromMilliseconds(MouseItem.Info.Durability), true)), Color.White);
         }
 
         private void AddItemLabelRequirements(ItemLabelBuilder builder, ItemInfo displayInfo)
@@ -2822,7 +2821,7 @@ namespace Client.Scenes
                         break;
                 }
 
-                builder.AddLine($"Required Gender: {displayInfo.RequiredGender}", colour);
+                builder.AddLine(string.Format(CEnvir.Language.ItemLabelRequiredGender, ClientLocalization.GetEnumDescription(displayInfo.RequiredGender)), colour);
             }
 
             if (displayInfo.RequiredClass != RequiredClass.All)
@@ -2854,11 +2853,7 @@ namespace Client.Scenes
                         break;
                 }
 
-                Type type = displayInfo.RequiredClass.GetType();
-                MemberInfo[] infos = type.GetMember(displayInfo.RequiredClass.ToString());
-                DescriptionAttribute description = infos[0].GetCustomAttribute<DescriptionAttribute>();
-
-                builder.AddLine($"Required Class: {description?.Description ?? displayInfo.RequiredClass.ToString()}", colour);
+                builder.AddLine(string.Format(CEnvir.Language.ItemLabelRequiredClass, ClientLocalization.GetEnumDescription(displayInfo.RequiredClass)), colour);
             }
 
             if (displayInfo.RequiredAmount <= 0) return;
@@ -2871,72 +2866,72 @@ namespace Client.Scenes
             switch (displayInfo.RequiredType)
             {
                 case RequiredType.Level:
-                    text = $"Required Level: {displayInfo.RequiredAmount}";
+                    text = string.Format(CEnvir.Language.ItemLabelRequiredLevel, displayInfo.RequiredAmount);
                     if (User.Level < displayInfo.RequiredAmount && User.Stats[Stat.Rebirth] == 0)
                         requiredColour = Color.Red;
                     break;
                 case RequiredType.MaxLevel:
-                    text = $"Max Level: {displayInfo.RequiredAmount}";
+                    text = string.Format(CEnvir.Language.ItemLabelRequiredMaxLevel, displayInfo.RequiredAmount);
                     if (User.Level > displayInfo.RequiredAmount || User.Stats[Stat.Rebirth] > 0)
                         requiredColour = Color.Red;
                     break;
                 case RequiredType.AC:
-                    text = $"Required AC: {displayInfo.RequiredAmount}";
+                    text = string.Format(CEnvir.Language.ItemLabelRequiredAC, displayInfo.RequiredAmount);
                     if (User.Stats[Stat.MaxAC] < displayInfo.RequiredAmount)
                         requiredColour = Color.Red;
                     break;
                 case RequiredType.MR:
-                    text = $"Required MR: {displayInfo.RequiredAmount}";
+                    text = string.Format(CEnvir.Language.ItemLabelRequiredMR, displayInfo.RequiredAmount);
                     if (User.Stats[Stat.MaxMR] < displayInfo.RequiredAmount)
                         requiredColour = Color.Red;
                     break;
                 case RequiredType.DC:
-                    text = $"Required DC: {displayInfo.RequiredAmount}";
+                    text = string.Format(CEnvir.Language.ItemLabelRequiredDC, displayInfo.RequiredAmount);
                     if (User.Stats[Stat.MaxDC] < displayInfo.RequiredAmount)
                         requiredColour = Color.Red;
                     break;
                 case RequiredType.MC:
-                    text = $"Required MC: {displayInfo.RequiredAmount}";
+                    text = string.Format(CEnvir.Language.ItemLabelRequiredMC, displayInfo.RequiredAmount);
                     if (User.Stats[Stat.MaxMC] < displayInfo.RequiredAmount)
                         requiredColour = Color.Red;
                     break;
                 case RequiredType.SC:
-                    text = $"Required SC: {displayInfo.RequiredAmount}";
+                    text = string.Format(CEnvir.Language.ItemLabelRequiredSC, displayInfo.RequiredAmount);
                     if (User.Stats[Stat.MaxSC] < displayInfo.RequiredAmount)
                         requiredColour = Color.Red;
                     break;
                 case RequiredType.Health:
-                    text = $"Required Health: {displayInfo.RequiredAmount}";
+                    text = string.Format(CEnvir.Language.ItemLabelRequiredHealth, displayInfo.RequiredAmount);
                     if (User.Stats[Stat.Health] < displayInfo.RequiredAmount)
                         requiredColour = Color.Red;
                     break;
                 case RequiredType.Mana:
-                    text = $"Required Mana: {displayInfo.RequiredAmount}";
+                    text = string.Format(CEnvir.Language.ItemLabelRequiredMana, displayInfo.RequiredAmount);
                     if (User.Stats[Stat.Mana] < displayInfo.RequiredAmount)
                         requiredColour = Color.Red;
                     break;
                 case RequiredType.CompanionLevel:
-                    text = $"Companion Level: {displayInfo.RequiredAmount}";
+                    text = string.Format(CEnvir.Language.ItemLabelRequiredCompanionLevel, displayInfo.RequiredAmount);
                     if (Companion == null || Companion.Level < displayInfo.RequiredAmount)
                         requiredColour = Color.Red;
                     break;
                 case RequiredType.MaxCompanionLevel:
-                    text = $"Max Companion Level: {displayInfo.RequiredAmount}";
+                    text = string.Format(CEnvir.Language.ItemLabelRequiredMaxCompanionLevel, displayInfo.RequiredAmount);
                     if (Companion == null || Companion.Level > displayInfo.RequiredAmount)
                         requiredColour = Color.Red;
                     break;
                 case RequiredType.RebirthLevel:
-                    text = $"Rebirth Level: {displayInfo.RequiredAmount}";
+                    text = string.Format(CEnvir.Language.ItemLabelRequiredRebirthLevel, displayInfo.RequiredAmount);
                     if (User.Stats[Stat.Rebirth] < displayInfo.RequiredAmount)
                         requiredColour = Color.Red;
                     break;
                 case RequiredType.MaxRebirthLevel:
-                    text = $"Rebirth Level: {displayInfo.RequiredAmount}";
+                    text = string.Format(CEnvir.Language.ItemLabelRequiredMaxRebirthLevel, displayInfo.RequiredAmount);
                     if (User.Stats[Stat.Rebirth] > displayInfo.RequiredAmount)
                         requiredColour = Color.Red;
                     break;
                 default:
-                    text = "Unknown Type Required";
+                    text = CEnvir.Language.ItemLabelRequiredUnknown;
                     break;
             }
 
@@ -2952,7 +2947,7 @@ namespace Client.Scenes
             {
                 builder.StartSection();
                 hasLines = true;
-                builder.AddLine($"Sell Value: {sale}", Color.LightGoldenrodYellow);
+                builder.AddLine(string.Format(CEnvir.Language.ItemLabelSellValue, sale), Color.LightGoldenrodYellow);
             }
 
             if (MouseItem.Info.Durability > 0 && !MouseItem.Info.CanRepair && MouseItem.Info.StackSize == 1)
@@ -2972,7 +2967,7 @@ namespace Client.Scenes
                             builder.StartSection();
                             hasLines = true;
                         }
-                        builder.AddLine("Cannot be repaired.", Color.Yellow);
+                        builder.AddLine(CEnvir.Language.ItemLabelCannotRepair, Color.Yellow);
                         break;
                 }
             }
@@ -2984,7 +2979,7 @@ namespace Client.Scenes
                     builder.StartSection();
                     hasLines = true;
                 }
-                builder.AddLine("Cannot be sold.", Color.Yellow);
+                builder.AddLine(CEnvir.Language.ItemLabelCannotSell, Color.Yellow);
             }
 
             if (!MouseItem.Info.CanStore)
@@ -2994,7 +2989,7 @@ namespace Client.Scenes
                     builder.StartSection();
                     hasLines = true;
                 }
-                builder.AddLine("Cannot be stored.", Color.Yellow);
+                builder.AddLine(CEnvir.Language.ItemLabelCannotStore, Color.Yellow);
             }
 
             if (!MouseItem.Info.CanTrade || (MouseItem.Flags & UserItemFlags.Bound) == UserItemFlags.Bound)
@@ -3004,7 +2999,7 @@ namespace Client.Scenes
                     builder.StartSection();
                     hasLines = true;
                 }
-                builder.AddLine("Cannot be traded.", Color.Yellow);
+                builder.AddLine(CEnvir.Language.ItemLabelCannotTrade, Color.Yellow);
             }
 
             if (!MouseItem.Info.CanDrop)
@@ -3014,7 +3009,7 @@ namespace Client.Scenes
                     builder.StartSection();
                     hasLines = true;
                 }
-                builder.AddLine("Cannot be dropped.", Color.Yellow);
+                builder.AddLine(CEnvir.Language.ItemLabelCannotDrop, Color.Yellow);
             }
 
             if (!MouseItem.Info.CanDeathDrop || (MouseItem.Flags & UserItemFlags.Worthless) == UserItemFlags.Worthless || (MouseItem.Flags & UserItemFlags.Bound) == UserItemFlags.Bound)
@@ -3024,7 +3019,7 @@ namespace Client.Scenes
                     builder.StartSection();
                     hasLines = true;
                 }
-                builder.AddLine("Cannot be dropped on death.", Color.Yellow);
+                builder.AddLine(CEnvir.Language.ItemLabelCannotDeathDrop, Color.Yellow);
             }
 
             if ((MouseItem.Flags & UserItemFlags.Bound) == UserItemFlags.Bound)
@@ -3034,7 +3029,7 @@ namespace Client.Scenes
                     builder.StartSection();
                     hasLines = true;
                 }
-                builder.AddLine("Bound Item.", Color.Yellow);
+                builder.AddLine(CEnvir.Language.ItemLabelBound, Color.Yellow);
             }
 
             if ((MouseItem.Flags & UserItemFlags.NonRefinable) == UserItemFlags.NonRefinable)
@@ -3046,9 +3041,9 @@ namespace Client.Scenes
                 }
 
                 if (MouseItem.Info.ItemType == ItemType.Book)
-                    builder.AddLine("Does not contain Level 4 Pages.", Color.Red);
+                    builder.AddLine(CEnvir.Language.ItemLabelNoLevel4Pages, Color.Red);
                 else
-                    builder.AddLine("Cannot be Refined or Upgraded.", Color.Yellow);
+                    builder.AddLine(CEnvir.Language.ItemLabelCannotRefine, Color.Yellow);
             }
             else if (MouseItem.Info.ItemType == ItemType.Book)
             {
@@ -3057,7 +3052,7 @@ namespace Client.Scenes
                     builder.StartSection();
                     hasLines = true;
                 }
-                builder.AddLine("Contains high level Pages.", Color.Green);
+                builder.AddLine(CEnvir.Language.ItemLabelHasHighLevelPages, Color.Green);
             }
 
             AddItemLabelDescription(builder, displayInfo, hasLines);
@@ -3080,9 +3075,9 @@ namespace Client.Scenes
 
         private void AddSetItemInfo(ItemLabelBuilder builder, SetInfo set)
         {
-            builder.AddLine("Item Set:", Color.LimeGreen);
+            builder.AddLine(CEnvir.Language.ItemLabelItemSet, Color.LimeGreen);
             builder.AddLine($"    {set.SetName}", Color.LimeGreen);
-            builder.AddLine("Parts:", Color.LimeGreen);
+            builder.AddLine(CEnvir.Language.ItemLabelSetParts, Color.LimeGreen);
 
             bool hasFullSet = true;
             List<int> counted = new List<int>();
@@ -3159,7 +3154,7 @@ namespace Client.Scenes
 
                 if (!setBonusTitleAdded)
                 {
-                    builder.AddLine("Set Bonus:", Color.LimeGreen);
+                    builder.AddLine(CEnvir.Language.ItemLabelSetBonus, Color.LimeGreen);
                     setBonusTitleAdded = true;
                 }
 
@@ -4219,25 +4214,13 @@ namespace Client.Scenes
         {
             if (User == null) return;
 
-            Type type = typeof(AttackMode);
-
-            MemberInfo[] infos = type.GetMember(User.AttackMode.ToString());
-
-            DescriptionAttribute description = infos[0].GetCustomAttribute<DescriptionAttribute>();
-
-            MainPanel.AttackModeLabel.Text = description?.Description ?? User.AttackMode.ToString();
+            MainPanel.AttackModeLabel.Text = ClientLocalization.GetEnumDescription(User.AttackMode);
         }
         public void PetModeChanged()
         {
             if (User == null) return;
 
-            Type type = typeof(PetMode);
-
-            MemberInfo[] infos = type.GetMember(User.PetMode.ToString());
-
-            DescriptionAttribute description = infos[0].GetCustomAttribute<DescriptionAttribute>();
-
-            MainPanel.PetModeLabel.Text = description?.Description ?? User.PetMode.ToString();
+            MainPanel.PetModeLabel.Text = ClientLocalization.GetEnumDescription(User.PetMode);
         }
         public void CurrencyChanged()
         {
@@ -4270,7 +4253,7 @@ namespace Client.Scenes
         {
             if (User == null) return;
 
-            InventoryBox.WeightLabel.Text = $"{User.BagWeight} of {User.Stats[Stat.BagWeight]}";
+            InventoryBox.WeightLabel.Text = string.Format(CEnvir.Language.InventoryWeightFormat, User.BagWeight, User.Stats[Stat.BagWeight]);
 
             InventoryBox.WeightLabel.ForeColour = User.BagWeight > User.Stats[Stat.BagWeight] ? Color.Red : Color.White;
 

@@ -107,6 +107,7 @@ namespace Client.Envir
                     break;
             }
 
+            ClientLocalization.Apply(Language);
         }
 
         private static void A()

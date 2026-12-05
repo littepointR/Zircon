@@ -899,6 +899,103 @@ namespace Client.Envir.Translations
         public abstract string CraftingCancelledLabel { get; set; }
         public abstract string CraftingRetryButtonLabel { get; set; }
 
+        public abstract string DatabaseLoading { get; set; }
+        public abstract string DatabaseWaiting { get; set; }
+        public abstract string DatabaseMissing { get; set; }
+        public abstract string DatabaseMissingServer { get; set; }
+        public abstract string DatabaseUnversioned { get; set; }
+        public abstract string DatabaseUnversionedExpected { get; set; }
+        public abstract string DatabaseServerVersionMissing { get; set; }
+        public abstract string DatabaseOutdated { get; set; }
+        public abstract string DatabaseNewer { get; set; }
+        public abstract string DatabaseVersion { get; set; }
+
+        public abstract string SelectDeleteConfirmReady { get; set; }
+        public abstract string SelectDeleteConfirmCountdown { get; set; }
+
+        public abstract string CommonControlConfigWindowUITabHideChatBarHint { get; set; }
+        public abstract string DisciplineExperienceMaxLabel { get; set; }
+
+        public abstract string ItemLabelType { get; set; }
+        public abstract string ItemLabelPages { get; set; }
+        public abstract string ItemLabelQuality { get; set; }
+        public abstract string ItemLabelPurity { get; set; }
+        public abstract string ItemLabelGemType { get; set; }
+        public abstract string ItemLabelGemPiercing { get; set; }
+        public abstract string ItemLabelGemWeapon { get; set; }
+        public abstract string ItemLabelGemArmour { get; set; }
+        public abstract string ItemLabelGemCurse { get; set; }
+        public abstract string ItemLabelGemReset { get; set; }
+        public abstract string ItemLabelGemUnknown { get; set; }
+        public abstract string ItemLabelPurityLowest { get; set; }
+        public abstract string ItemLabelPurityLow { get; set; }
+        public abstract string ItemLabelPurityMedium { get; set; }
+        public abstract string ItemLabelPurityHigh { get; set; }
+        public abstract string ItemLabelPuritySupreme { get; set; }
+        public abstract string ItemLabelDurability { get; set; }
+        public abstract string ItemLabelAmount { get; set; }
+        public abstract string ItemLabelParts { get; set; }
+        public abstract string ItemLabelCount { get; set; }
+        public abstract string ItemLabelOpenCount { get; set; }
+        public abstract string ItemLabelRerollCount { get; set; }
+        public abstract string ItemLabelWeight { get; set; }
+        public abstract string ItemLabelEmptySocket { get; set; }
+        public abstract string ItemLabelLevel { get; set; }
+        public abstract string ItemLabelMax { get; set; }
+        public abstract string ItemLabelReadyForRefine { get; set; }
+        public abstract string ItemLabelTrainingPoints { get; set; }
+        public abstract string ItemLabelCooldown { get; set; }
+        public abstract string ItemLabelRequiredGender { get; set; }
+        public abstract string ItemLabelRequiredClass { get; set; }
+        public abstract string ItemLabelRequiredLevel { get; set; }
+        public abstract string ItemLabelRequiredMaxLevel { get; set; }
+        public abstract string ItemLabelRequiredAC { get; set; }
+        public abstract string ItemLabelRequiredMR { get; set; }
+        public abstract string ItemLabelRequiredDC { get; set; }
+        public abstract string ItemLabelRequiredMC { get; set; }
+        public abstract string ItemLabelRequiredSC { get; set; }
+        public abstract string ItemLabelRequiredHealth { get; set; }
+        public abstract string ItemLabelRequiredMana { get; set; }
+        public abstract string ItemLabelRequiredCompanionLevel { get; set; }
+        public abstract string ItemLabelRequiredMaxCompanionLevel { get; set; }
+        public abstract string ItemLabelRequiredRebirthLevel { get; set; }
+        public abstract string ItemLabelRequiredMaxRebirthLevel { get; set; }
+        public abstract string ItemLabelRequiredUnknown { get; set; }
+        public abstract string ItemLabelSellValue { get; set; }
+        public abstract string ItemLabelCannotRepair { get; set; }
+        public abstract string ItemLabelCannotSell { get; set; }
+        public abstract string ItemLabelCannotStore { get; set; }
+        public abstract string ItemLabelCannotTrade { get; set; }
+        public abstract string ItemLabelCannotDrop { get; set; }
+        public abstract string ItemLabelCannotDeathDrop { get; set; }
+        public abstract string ItemLabelBound { get; set; }
+        public abstract string ItemLabelNoLevel4Pages { get; set; }
+        public abstract string ItemLabelCannotRefine { get; set; }
+        public abstract string ItemLabelHasHighLevelPages { get; set; }
+        public abstract string ItemLabelItemSet { get; set; }
+        public abstract string ItemLabelSetParts { get; set; }
+        public abstract string ItemLabelSetBonus { get; set; }
+        public abstract string InventoryWeightFormat { get; set; }
+
+        public abstract string BuffDurationLabel { get; set; }
+        public abstract string BuffPausedLabel { get; set; }
+        public abstract string BuffObservableDescription { get; set; }
+        public abstract string BuffRedGemDescription { get; set; }
+        public abstract string BuffBlueGemDescription { get; set; }
+        public abstract string BuffCursedGemDescription { get; set; }
+        public abstract string BuffInvisibilityDescription { get; set; }
+        public abstract string BuffGhostWalkDescription { get; set; }
+        public abstract string BuffMagicWeaknessDescription { get; set; }
+
+        public abstract string CompanionFilterClassLabel { get; set; }
+        public abstract string CompanionFilterRarityLabel { get; set; }
+        public abstract string CompanionFilterItemTypeLabel { get; set; }
+        public abstract string CompanionBonusLevelLabel { get; set; }
+        public abstract string CompanionBonusNotGained { get; set; }
+        public abstract string CompanionSkillLevelLabel { get; set; }
+        public abstract string CompanionHungerFormat { get; set; }
+        public abstract string CompanionPickItemHint { get; set; }
+
         public string GetClassName(MirClass mirClass) => mirClass switch
         {
             MirClass.Warrior => ClassWarrior,

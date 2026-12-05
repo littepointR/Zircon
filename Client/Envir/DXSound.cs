@@ -1,261 +1,204 @@
 ﻿using Shared.Rendering;
-using SharpDX.DirectSound;
+using Silk.NET.OpenAL;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using NAudioWave = NAudio.Wave;
-using NAudioVorbis = NAudio.Vorbis;
-using SharpDXMultimedia = SharpDX.Multimedia;
 
 namespace Client.Envir
 {
-    public sealed class DXSound : ISoundCacheItem
+    public sealed unsafe class DXSound : ISoundCacheItem
     {
         public string FileName { get; set; }
 
-        public List<SecondarySoundBuffer> BufferList = new List<SecondarySoundBuffer>();
-
-        private SharpDXMultimedia.WaveFormat Format;
-        private byte[] RawData;
-
+        private uint _bufferId;
+        private readonly List<uint> _sourceIds = new List<uint>();
 
         public DateTime ExpireTime { get; set; }
         public bool Loop { get; set; }
 
         public SoundType SoundType { get; set; }
 
-        public int Volume { get; set; }
+        public float Gain { get; set; }
 
         public DXSound(string fileName, SoundType type)
         {
             FileName = fileName;
             SoundType = type;
 
-            Volume = DXSoundManager.GetVolume(SoundType);
+            Gain = DXSoundManager.GetGain(SoundType);
         }
+
         public void Play()
         {
-            if (RawData == null)
-            {
-                string soundFileName = GetResolvedFileName();
+            if (!DXSoundManager.IsReady)
+                return;
 
-                if (soundFileName == null)
+            lock (DXSoundManager.SyncRoot)
+            {
+                if (!DXSoundManager.IsReady)
+                    return;
+
+                AL al = DXSoundManager.Al;
+
+                if (_bufferId == 0)
                 {
+                    string soundFileName = GetResolvedFileName();
+                    if (soundFileName == null)
+                        return;
+
+                    DecodedAudio? decoded = AudioDecoder.Decode(soundFileName);
+                    if (decoded == null || decoded.Value.PcmData.Length == 0)
+                        return;
+
+                    al.GetError();
+                    _bufferId = al.GenBuffer();
+                    fixed (byte* ptr = decoded.Value.PcmData)
+                    {
+                        al.BufferData(_bufferId, decoded.Value.Format, ptr, decoded.Value.PcmData.Length, decoded.Value.SampleRate);
+                    }
+
+                    if (al.GetError() != AudioError.NoError)
+                    {
+                        if (_bufferId != 0)
+                        {
+                            al.DeleteBuffer(_bufferId);
+                            _bufferId = 0;
+                        }
+                        return;
+                    }
+
+                    RenderingPipelineManager.RegisterSoundCache(this);
+                }
+
+                if (_sourceIds.Count == 0)
+                {
+                    CreateSource(al);
+                }
+
+                if (Loop)
+                {
+                    uint source = _sourceIds[0];
+                    al.SetSourceProperty(source, SourceBoolean.Looping, true);
+                    al.SetSourceProperty(source, SourceFloat.Gain, Gain);
+
+                    if (!IsSourcePlaying(al, source))
+                    {
+                        al.SourcePlay(source);
+                    }
+
+                    ExpireTime = DateTime.MaxValue;
                     return;
                 }
 
-                if (string.Equals(Path.GetExtension(soundFileName), ".mp3", StringComparison.OrdinalIgnoreCase))
-                {
-                    using (var mp3 = new NAudioWave.Mp3FileReader(soundFileName))
-                    {
-                        Format = ConvertWaveFormat(mp3.WaveFormat);
+                ExpireTime = CEnvir.Now + Config.CacheDuration;
 
-                        RawData = ReadAllBytes(mp3);
-                    }
-                }
-                else if (string.Equals(Path.GetExtension(soundFileName), ".ogg", StringComparison.OrdinalIgnoreCase))
+                for (int i = _sourceIds.Count - 1; i >= 0; i--)
                 {
-                    using (var ogg = new NAudioVorbis.VorbisWaveReader(soundFileName))
-                    {
-                        Format = ConvertWaveFormat(ogg.WaveFormat);
-                        RawData = ReadAllBytes(ogg);
-                    }
+                    uint source = _sourceIds[i];
+                    if (IsSourcePlaying(al, source))
+                        continue;
+
+                    al.SetSourceProperty(source, SourceBoolean.Looping, false);
+                    al.SetSourceProperty(source, SourceFloat.Gain, Gain);
+                    al.SourcePlay(source);
+                    return;
                 }
-                else
-                {
-                    using (var waveReader = new NAudioWave.WaveFileReader(soundFileName))
-                    {
-                        Format = ConvertWaveFormat(waveReader.WaveFormat);
-                        RawData = ReadAllBytes(waveReader);
-                    }
-                }
-                RenderingPipelineManager.RegisterSoundCache(this);
+
+                if (_sourceIds.Count >= Math.Max(1, Config.SoundOverLap))
+                    return;
+
+                uint newSource = CreateSource(al);
+                al.SourcePlay(newSource);
             }
-
-
-            if (BufferList.Count == 0)
-            {
-                CreateBuffer();
-            }
-
-            if (Loop)
-            {
-                if (!IsBufferPlaying(BufferList[0]))
-                {
-                    BufferList[0].Play(0, PlayFlags.Looping);
-                }
-
-                ExpireTime = DateTime.MaxValue;
-                return;
-            }
-            ExpireTime = CEnvir.Now + Config.CacheDuration;
-
-            for (int i = BufferList.Count - 1; i >= 0; i--)
-            {
-                if (BufferList[i].IsDisposed)
-                {
-                    BufferList.RemoveAt(i);
-                    continue;
-                }
-
-                if (IsBufferPlaying(BufferList[i]))
-                {
-                    continue;
-                }
-
-                BufferList[i].Play(0, PlayFlags.None);
-                return;
-            }
-
-            if (BufferList.Count >= Config.SoundOverLap)
-            {
-                return;
-            }
-
-            SecondarySoundBuffer buff = CreateBuffer();
-            buff.Play(0, PlayFlags.None);
         }
+
         public void Stop()
         {
-            if (BufferList == null)
+            lock (DXSoundManager.SyncRoot)
             {
-                return;
-            }
-
-            if (Loop)
-            {
-                ExpireTime = CEnvir.Now + Config.CacheDuration;
-            }
-
-            for (int i = BufferList.Count - 1; i >= 0; i--)
-            {
-                if (BufferList[i].IsDisposed)
+                if (Loop)
                 {
-                    BufferList.RemoveAt(i);
-                    continue;
+                    ExpireTime = CEnvir.Now + Config.CacheDuration;
                 }
-                BufferList[i].CurrentPosition = 0;
-                BufferList[i].Stop();
+
+                if (!DXSoundManager.IsReady)
+                    return;
+
+                AL al = DXSoundManager.Al;
+                for (int i = _sourceIds.Count - 1; i >= 0; i--)
+                {
+                    uint source = _sourceIds[i];
+                    al.SourceStop(source);
+                    al.SourceRewind(source);
+                }
             }
         }
 
-        private SecondarySoundBuffer CreateBuffer()
+        private uint CreateSource(AL al)
         {
-            SecondarySoundBuffer buff;
-            BufferFlags flags = BufferFlags.ControlVolume;
-
-            if (Config.SoundInBackground)
-            {
-                flags |= BufferFlags.GlobalFocus;
-            }
-
-            var description = new SoundBufferDescription
-            {
-                Format = Format,
-                BufferBytes = RawData.Length,
-                Flags = flags
-            };
-
-            BufferList.Add(buff = new SecondarySoundBuffer(DXSoundManager.Device, description)
-            {
-                Volume = Volume
-            });
-
-            buff.Write(RawData, 0, LockFlags.EntireBuffer);
-
-            return buff;
+            uint source = al.GenSource();
+            al.SetSourceProperty(source, SourceInteger.Buffer, _bufferId);
+            al.SetSourceProperty(source, SourceFloat.Gain, Gain);
+            al.SetSourceProperty(source, SourceBoolean.Looping, Loop);
+            _sourceIds.Add(source);
+            return source;
         }
+
         public void DisposeSoundBuffer()
         {
-            RawData = null;
-
-            for (int i = BufferList.Count - 1; i >= 0; i--)
+            lock (DXSoundManager.SyncRoot)
             {
-                if (!BufferList[i].IsDisposed)
+                if (DXSoundManager.IsReady)
                 {
-                    BufferList[i].Dispose();
+                    AL al = DXSoundManager.Al;
+                    for (int i = _sourceIds.Count - 1; i >= 0; i--)
+                    {
+                        uint source = _sourceIds[i];
+                        al.SourceStop(source);
+                        al.SetSourceProperty(source, SourceInteger.Buffer, 0);
+                        al.DeleteSource(source);
+                    }
+
+                    if (_bufferId != 0)
+                    {
+                        al.DeleteBuffer(_bufferId);
+                    }
                 }
 
-                BufferList.RemoveAt(i);
-            }
+                _sourceIds.Clear();
+                _bufferId = 0;
 
-            RenderingPipelineManager.UnregisterSoundCache(this);
-            ExpireTime = DateTime.MinValue;
+                RenderingPipelineManager.UnregisterSoundCache(this);
+                ExpireTime = DateTime.MinValue;
+            }
         }
 
         public void SetVolume()
         {
-            Volume = DXSoundManager.GetVolume(SoundType);
-
-            for (int i = BufferList.Count - 1; i >= 0; i--)
+            lock (DXSoundManager.SyncRoot)
             {
-                if (BufferList[i].IsDisposed)
-                {
-                    BufferList.RemoveAt(i);
-                    continue;
-                }
+                Gain = DXSoundManager.GetGain(SoundType);
 
-                BufferList[i].Volume = Volume;
+                if (!DXSoundManager.IsReady)
+                    return;
+
+                AL al = DXSoundManager.Al;
+                for (int i = _sourceIds.Count - 1; i >= 0; i--)
+                {
+                    al.SetSourceProperty(_sourceIds[i], SourceFloat.Gain, Gain);
+                }
             }
         }
 
         public void UpdateFlags()
         {
-            for (int i = BufferList.Count - 1; i >= 0; i--)
-            {
-                SecondarySoundBuffer buffer = CreateBuffer();
-
-                buffer.CurrentPosition = GetCurrentPlayPosition(BufferList[0]);
-
-                if (IsBufferPlaying(BufferList[0]))
-                {
-                    buffer.Play(0, Loop ? PlayFlags.Looping : PlayFlags.None);
-                }
-
-                if (!BufferList[0].IsDisposed)
-                {
-                    BufferList[0].Dispose();
-                }
-
-                BufferList.RemoveAt(0);
-            }
-
+            // OpenAL controls focus muting globally via listener gain in DXSoundManager.UpdateListenerGain().
         }
 
-        private static bool IsBufferPlaying(SecondarySoundBuffer buffer)
+        private static bool IsSourcePlaying(AL al, uint source)
         {
-            return ((BufferStatus)buffer.Status).HasFlag(BufferStatus.Playing);
-        }
-
-        private static int GetCurrentPlayPosition(SecondarySoundBuffer buffer)
-        {
-            buffer.GetCurrentPosition(out int playCursor, out _);
-            return playCursor;
-        }
-
-        private static SharpDXMultimedia.WaveFormat ConvertWaveFormat(global::NAudio.Wave.WaveFormat sourceFormat)
-        {
-            if (!Enum.TryParse(sourceFormat.Encoding.ToString(), out SharpDXMultimedia.WaveFormatEncoding encoding))
-                encoding = SharpDXMultimedia.WaveFormatEncoding.Pcm;
-
-            return SharpDXMultimedia.WaveFormat.CreateCustomFormat(
-                encoding,
-                sourceFormat.SampleRate,
-                sourceFormat.Channels,
-                sourceFormat.AverageBytesPerSecond,
-                sourceFormat.BlockAlign,
-                sourceFormat.BitsPerSample);
-        }
-
-        private static byte[] ReadAllBytes(NAudioWave.WaveStream stream)
-        {
-            stream.Position = 0;
-
-            using (var memory = new MemoryStream())
-            {
-                stream.CopyTo(memory);
-                return memory.ToArray();
-            }
+            al.GetSourceProperty(source, GetSourceInteger.SourceState, out int state);
+            return (SourceState)state == SourceState.Playing;
         }
 
         private string GetResolvedFileName()

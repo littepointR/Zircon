@@ -1,11 +1,10 @@
 using Client.Envir;
+using Client.Envir.Translations;
 using Client.UserModels;
 using Library;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Drawing;
-using System.Reflection;
 using System.Windows.Forms;
 
 namespace Client.Controls
@@ -793,12 +792,7 @@ namespace Client.Controls
             KeyBindInfoChanged?.Invoke(this, EventArgs.Empty);
 
 
-            Type type = KeyBindInfo.Action.GetType();
-
-            MemberInfo[] infos = type.GetMember(KeyBindInfo.Action.ToString());
-
-            DescriptionAttribute description = infos[0].GetCustomAttribute<DescriptionAttribute>();
-            Actionlabel.Text = description?.Description ?? KeyBindInfo.Action.ToString();
+            Actionlabel.Text = ClientLocalization.GetEnumDescription(KeyBindInfo.Action);
 
             RefreshKeyLabel();
         }

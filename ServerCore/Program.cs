@@ -1,51 +1,108 @@
 ﻿using Library;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using Server.Envir;
 using System;
 using System.Reflection;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace Server
 {
     class Program
     {
-        static void Main(string[] args)
+        static async Task Main(string[] args)
         {
-            var assembly = Assembly.GetAssembly(typeof(Config));
-            ConfigReader.Load(assembly);
-            Config.LoadVersion();
+            HostApplicationBuilder builder = Host.CreateApplicationBuilder(args);
+
+            builder.Logging.ClearProviders();
+            builder.Logging.AddSimpleConsole(options =>
+            {
+                options.SingleLine = true;
+                options.TimestampFormat = "[yyyy-MM-dd HH:mm:ss] ";
+            });
+
+            builder.Services.Configure<HostOptions>(options =>
+            {
+                options.ShutdownTimeout = TimeSpan.FromSeconds(30);
+            });
+
+            builder.Services.AddHostedService<ZirconServerHostedService>();
+
+            using IHost host = builder.Build();
+            await host.RunAsync();
+        }
+    }
+
+    internal sealed class ZirconServerHostedService(
+        ILogger<ZirconServerHostedService> logger,
+        IHostApplicationLifetime lifetime) : BackgroundService
+    {
+        protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+        {
             try
             {
-                if (!string.IsNullOrEmpty(Config.EncryptionKey))
-                    SEnvir.CryptoKey = Convert.FromBase64String(Config.EncryptionKey);
+                Assembly assembly = Assembly.GetAssembly(typeof(Config));
+                ConfigReader.Load(assembly);
+                Config.LoadVersion();
+
+                try
+                {
+                    if (!string.IsNullOrEmpty(Config.EncryptionKey))
+                        SEnvir.CryptoKey = Convert.FromBase64String(Config.EncryptionKey);
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException("Invalid format encryption key, expected a base64 with 32 bytes", ex);
+                }
+
+                if (Config.EncryptionEnabled && SEnvir.CryptoKey == null)
+                    throw new ApplicationException("Encryption is enabled but not specified key [System] => DatabaseKey");
+
+                if (Config.EncryptionEnabled)
+                    Encryption.SetKey(SEnvir.CryptoKey);
+
+                SEnvir.LogSink = message => logger.LogInformation("{Message}", message);
+                SEnvir.StartServer();
+
+                for (int i = 0; i < 20 && SEnvir.EnvirThread == null && !stoppingToken.IsCancellationRequested; i++)
+                {
+                    await Task.Delay(50, stoppingToken);
+                }
+
+                while (!stoppingToken.IsCancellationRequested && SEnvir.EnvirThread != null)
+                {
+                    await Task.Delay(250, stoppingToken);
+                }
+
+                if (!stoppingToken.IsCancellationRequested)
+                {
+                    logger.LogWarning("Server loop exited unexpectedly; stopping host.");
+                    lifetime.StopApplication();
+                }
             }
-            catch (Exception)
+            catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
             {
-                throw new ApplicationException($"Invalid format encryption key, expected a base64 with 32 bytes");
             }
-
-            if (Config.EncryptionEnabled && SEnvir.CryptoKey == null)
-                throw new ApplicationException($"Encryption is enabled but not specified key [System] => DatabaseKey");
-
-            if (Config.EncryptionEnabled)
-                Encryption.SetKey(SEnvir.CryptoKey);
-
-            SEnvir.UseLogConsole = true;
-            SEnvir.StartServer();
-
-            Console.CancelKeyPress += Console_CancelKeyPress;
-
-            // We check EnvirThread why when SEnvir is full stoped, set this to null...
-            while (SEnvir.EnvirThread != null)
+            catch (Exception ex)
             {
-                var command = Console.ReadLine();
-
+                logger.LogCritical(ex, "Fatal error in Zircon server host.");
+                lifetime.StopApplication();
+                throw;
             }
+            finally
+            {
+                logger.LogInformation("Stopping Zircon server...");
+                bool stopped = SEnvir.StopServer(TimeSpan.FromSeconds(25));
+                if (!stopped)
+                    logger.LogWarning("Timed out waiting for Zircon server thread to stop.");
+                else
+                    logger.LogInformation("Zircon server stopped cleanly.");
 
-            ConfigReader.Save(typeof(Config).Assembly);
-        }
-
-        private static void Console_CancelKeyPress(object sender, ConsoleCancelEventArgs e)
-        {
-            SEnvir.Started = false;
+                ConfigReader.Save(typeof(Config).Assembly);
+                SEnvir.LogSink = null;
+            }
         }
     }
 }

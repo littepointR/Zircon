@@ -166,8 +166,17 @@ namespace Client
             return base.IsInputKey(keyData);
         }
 
+        protected override void OnActivated(EventArgs e)
+        {
+            base.OnActivated(e);
+            DXSoundManager.SetWindowFocused(true);
+        }
+
         protected override void OnDeactivate(EventArgs e)
         {
+            base.OnDeactivate(e);
+            DXSoundManager.SetWindowFocused(false);
+
             if (GameScene.Game != null)
                 GameScene.Game.MapControl.MapButtons = MouseButtons.None;
 

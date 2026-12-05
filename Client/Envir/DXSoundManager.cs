@@ -1,18 +1,26 @@
-﻿using Shared.Rendering;
-using Library;
-using SharpDX.DirectSound;
+﻿using Library;
+using Shared.Rendering;
+using Silk.NET.OpenAL;
 using System;
 using System.Collections.Generic;
 
 
 namespace Client.Envir
 {
-    public static class DXSoundManager
+    public static unsafe class DXSoundManager
     {
         private const string SoundPath = @".\Sound\";
 
-        public static DirectSound Device;
+        internal static readonly object SyncRoot = new object();
+        internal static AL Al;
+        internal static ALContext Alc;
+        internal static Device* Device;
+        internal static Context* Context;
         public static bool Error;
+
+        private static bool _windowFocused = true;
+
+        internal static bool IsReady => !Error && Al != null && Alc != null && Context != null;
 
         #region SoundList
 
@@ -1059,16 +1067,49 @@ namespace Client.Envir
 
         public static void Create()
         {
-            try
+            lock (SyncRoot)
             {
-                Device = new DirectSound();
-                Device.SetCooperativeLevel(CEnvir.Target.Handle, CooperativeLevel.Normal);
-                AdjustVolume();
-            }
-            catch (Exception ex)
-            {
-                CEnvir.SaveException(ex);
-                Error = true;
+                try
+                {
+                    try
+                    {
+                        Alc = ALContext.GetApi(true);
+                        Al = AL.GetApi(true);
+                    }
+                    catch
+                    {
+                        Alc?.Dispose();
+                        Al?.Dispose();
+                        Alc = ALContext.GetApi(false);
+                        Al = AL.GetApi(false);
+                    }
+
+                    Device = Alc.OpenDevice(string.Empty);
+                    if (Device == null)
+                    {
+                        Error = true;
+                        CleanupNativeHandles();
+                        return;
+                    }
+
+                    Context = Alc.CreateContext(Device, null);
+                    if (Context == null || !Alc.MakeContextCurrent(Context))
+                    {
+                        Error = true;
+                        CleanupNativeHandles();
+                        return;
+                    }
+
+                    Error = false;
+                    UpdateListenerGain();
+                    AdjustVolume();
+                }
+                catch (Exception ex)
+                {
+                    CEnvir.SaveException(ex);
+                    Error = true;
+                    CleanupNativeHandles();
+                }
             }
         }
 
@@ -1106,13 +1147,31 @@ namespace Client.Envir
             foreach (KeyValuePair<SoundIndex, DXSound> pair in SoundList)
                 pair.Value.SetVolume();
         }
+        public static void SetWindowFocused(bool focused)
+        {
+            _windowFocused = focused;
+            UpdateListenerGain();
+        }
         public static void UpdateFlags()
         {
+            UpdateListenerGain();
+
             List<ISoundCacheItem> sounds = new List<ISoundCacheItem>(RenderingPipelineManager.GetRegisteredSoundCaches());
 
             for (int i = sounds.Count - 1; i >= 0; i--)
             {
                 sounds[i].UpdateFlags();
+            }
+        }
+
+        private static void UpdateListenerGain()
+        {
+            lock (SyncRoot)
+            {
+                if (!IsReady) return;
+
+                float gain = (_windowFocused || Config.SoundInBackground) ? 1f : 0f;
+                Al.SetListenerProperty(ListenerFloat.Gain, gain);
             }
         }
 
@@ -1142,30 +1201,58 @@ namespace Client.Envir
                     break;
             }
 
-            if (volume == 0)
-                return -10000;
+            return volume;
+        }
 
-            return (int)Math.Floor(2000D * Math.Log10(volume / 100D) + 0.5D);
+        public static float GetGain(SoundType type)
+        {
+            int volume = GetVolume(type);
+            return volume <= 0 ? 0f : volume / 100f;
         }
 
         public static void Unload()
         {
-            List<ISoundCacheItem> sounds = new List<ISoundCacheItem>(RenderingPipelineManager.GetRegisteredSoundCaches());
-
-            for (int i = sounds.Count - 1; i >= 0; i--)
+            lock (SyncRoot)
             {
-                sounds[i].DisposeSoundBuffer();
-            }
+                List<ISoundCacheItem> sounds = new List<ISoundCacheItem>(RenderingPipelineManager.GetRegisteredSoundCaches());
 
-            if (Device != null)
-            {
-                if (!Device.IsDisposed)
+                for (int i = sounds.Count - 1; i >= 0; i--)
                 {
-                    Device.Dispose();
+                    sounds[i].DisposeSoundBuffer();
                 }
 
-                Device = null;
+                foreach (DXSound sound in SoundList.Values)
+                {
+                    sound.DisposeSoundBuffer();
+                }
+
+                CleanupNativeHandles();
             }
+        }
+
+        private static void CleanupNativeHandles()
+        {
+            if (Alc != null)
+            {
+                if (Context != null)
+                {
+                    Alc.MakeContextCurrent(null);
+                    Alc.DestroyContext(Context);
+                    Context = null;
+                }
+
+                if (Device != null)
+                {
+                    Alc.CloseDevice(Device);
+                    Device = null;
+                }
+            }
+
+            Al?.Dispose();
+            Al = null;
+
+            Alc?.Dispose();
+            Alc = null;
         }
     }
 

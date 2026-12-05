@@ -1,5 +1,6 @@
 using Client.Controls;
 using Client.Envir;
+using Client.Envir.Translations;
 using Client.Models;
 using Client.UserModels;
 using Library;
@@ -583,7 +584,7 @@ namespace Client.Scenes.Views
                 ForeColour = Constants.PrimaryColour,
                 OutlineColour = Color.Black,
                 IsControl = false,
-                Text = "Class",
+                Text = CEnvir.Language.CompanionFilterClassLabel,
             };
             label.Location = new Point(10, 10);
 
@@ -597,7 +598,7 @@ namespace Client.Scenes.Views
                 ForeColour = Constants.PrimaryColour,
                 OutlineColour = Color.Black,
                 IsControl = false,
-                Text = "Rarity Type",
+                Text = CEnvir.Language.CompanionFilterRarityLabel,
             };
             label.Location = new Point(10, 70);
 
@@ -611,7 +612,7 @@ namespace Client.Scenes.Views
                 ForeColour = Constants.PrimaryColour,
                 OutlineColour = Color.Black,
                 IsControl = false,
-                Text = "Item Type",
+                Text = CEnvir.Language.CompanionFilterItemTypeLabel,
             };
             label.Location = new Point(10, 130);
 
@@ -715,8 +716,8 @@ namespace Client.Scenes.Views
 
             if (bonus == null) return;
 
-            bonus.LevelLabel.Text = $"Lv. {level} Bonus";
-            bonus.StatLabel.Text = stats == null ? "Not Gained" : stats.GetDisplay(stats.Values.Keys.First());
+            bonus.LevelLabel.Text = string.Format(CEnvir.Language.CompanionBonusLevelLabel, level);
+            bonus.StatLabel.Text = stats == null ? CEnvir.Language.CompanionBonusNotGained : stats.GetDisplay(stats.Values.Keys.First());
             bonus.StatLabel.ForeColour = stats == null ? Color.Red : Color.LimeGreen;
         }
 
@@ -841,7 +842,7 @@ namespace Client.Scenes.Views
 
             ExperienceLabel.Text = Info.MaxExperience > 0 ? $"{GameScene.Game.Companion.Experience / (decimal)Info.MaxExperience:p2}" : "100%";
 
-            HungerLabel.Text = $"{GameScene.Game.Companion.Hunger} of {Info.MaxHunger}";
+            HungerLabel.Text = string.Format(CEnvir.Language.CompanionHungerFormat, GameScene.Game.Companion.Hunger, Info.MaxHunger);
 
             WeightLabel.Text = $"{BagWeight} / {MaxBagWeight}";
             WeightLabel.ForeColour = BagWeight >= MaxBagWeight ? Color.Red : Color.White;
@@ -914,10 +915,11 @@ namespace Client.Scenes.Views
                     continue;
                 }
 
+                string display = ClientLocalization.GetEnumDescription(itemType);
                 FilterType[itemType] = new DXCheckBox
                 {
                     Parent = FilterControl,
-                    Hint = "Pick " + item.ToLower() + " items",
+                    Hint = string.Format(CEnvir.Language.CompanionPickItemHint, display),
                 };
                 FilterType[itemType].Location = new Point(10 + (110 * index), 150 + (18 * row));
 
@@ -928,7 +930,7 @@ namespace Client.Scenes.Views
                     ForeColour = Color.AntiqueWhite,
                     OutlineColour = Color.Black,
                     IsControl = false,
-                    Text = char.ToUpper(item[0]) + item.Substring(1)
+                    Text = display
                 };
                 label.Location = new Point(25 + (110 * index++), 150 + (18 * row));
                 if (index % 2 == 0)
@@ -946,10 +948,11 @@ namespace Client.Scenes.Views
 
             foreach (MirClass mirClass in classes)
             {
+                string display = ClientLocalization.GetEnumDescription(mirClass);
                 FilterClass[mirClass] = new DXCheckBox
                 {
                     Parent = FilterControl,
-                    Hint = "Pick " + mirClass.ToString().ToLower() + " items",
+                    Hint = string.Format(CEnvir.Language.CompanionPickItemHint, display),
                 };
                 FilterClass[mirClass].Location = new Point(10 + (110 * index), 30 + (18 * row));
 
@@ -960,7 +963,7 @@ namespace Client.Scenes.Views
                     ForeColour = Color.AntiqueWhite,
                     OutlineColour = Color.Black,
                     IsControl = false,
-                    Text = char.ToUpper(mirClass.ToString()[0]) + mirClass.ToString().Substring(1)
+                    Text = display
                 };
                 label.Location = new Point(25 + (110 * index++), 30 + (18 * row));
 
@@ -979,10 +982,11 @@ namespace Client.Scenes.Views
 
             foreach (Rarity rarity in rarities)
             {
+                string display = ClientLocalization.GetEnumDescription(rarity);
                 FilterRarity[rarity] = new DXCheckBox
                 {
                     Parent = FilterControl,
-                    Hint = "Pick " + rarity.ToString().ToLower() + " items",
+                    Hint = string.Format(CEnvir.Language.CompanionPickItemHint, display),
                 };
                 FilterRarity[rarity].Location = new Point(10 + (110 * index), 90 + (18 * row));
 
@@ -1003,7 +1007,7 @@ namespace Client.Scenes.Views
                     ForeColour = rarityLabelColor,
                     OutlineColour = Color.Black,
                     IsControl = false,
-                    Text = char.ToUpper(rarity.ToString()[0]) + rarity.ToString().Substring(1)
+                    Text = display
                 };
                 label.Location = new Point(25 + (110 * index++), 90 + (18 * row));
 
@@ -1427,7 +1431,7 @@ namespace Client.Scenes.Views
 
         public void Update(int level, Stats stat)
         {
-            LevelLabel.Text = $"Lv. {level} Skill";
+            LevelLabel.Text = string.Format(CEnvir.Language.CompanionSkillLevelLabel, level);
             StatLabel.Text = stat.GetDisplay(stat.Values.Keys.FirstOrDefault());
         }
 

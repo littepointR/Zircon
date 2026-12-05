@@ -600,13 +600,12 @@ namespace Client.Scenes
                 {
                     if (CEnvir.Now > deleteTime)
                     {
-                        box.Label.Text = $"Are you sure you want to delete the character {character.CharacterName}.";
+                        box.Label.Text = string.Format(CEnvir.Language.SelectDeleteConfirmReady, character.CharacterName);
                         box.YesButton.Enabled = true;
                         box.ProcessAction = null;
                     }
                     else
-                        box.Label.Text = $"Are you sure you want to delete the character {character.CharacterName}\n" +
-                                         $"Please wait {(deleteTime - CEnvir.Now).TotalSeconds:0.0} seconds before confirming.";
+                        box.Label.Text = string.Format(CEnvir.Language.SelectDeleteConfirmCountdown, character.CharacterName, (deleteTime - CEnvir.Now).TotalSeconds);
                 };
             }
 

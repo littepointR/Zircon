@@ -984,7 +984,7 @@ namespace Client.Controls
             HideChatBarCheckBox = new DXCheckBox
             {
                 Label = { Text = CEnvir.Language.CommonControlConfigWindowUITabHideChatBarLabel },
-                Hint = "Hide chat bar when not active"
+                Hint = CEnvir.Language.CommonControlConfigWindowUITabHideChatBarHint
             };
             HideChatBarCheckBox.MouseClick += (o, e) =>
             {

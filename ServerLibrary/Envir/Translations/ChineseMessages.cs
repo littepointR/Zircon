@@ -54,7 +54,7 @@ namespace Server.Envir.Translations
         public override string NeedLevel { get; set; } = "你需要达到{0}等级才能进入";
         public override string NeedItem { get; set; } = "你需要一个'{0}'才能进入";
         public override string NeedMonster { get; set; } = "入口被封印了...";
-        public override string NeedClass { get; set; } = "You need to be class {0} to proceed.";
+        public override string NeedClass { get; set; } = "你的职业必须为{0}才能继续";
 
 
         public override string ConquestStarted { get; set; } = "{0}攻城战开始了";
@@ -62,9 +62,9 @@ namespace Server.Envir.Translations
         public override string ConquestCapture { get; set; } = "{0}占领了{1}";
         public override string ConquestOwner { get; set; } = "{0}是{1}的占领者";
         public override string ConquestLost { get; set; } = "{0}失去了{1}";
-        public override string ConquestTakingFlag { get; set; } = "{0} is taking the flag for {1}. They must hold it for {2} seconds.";
-        public override string ConquestPreventingFlag { get; set; } = "{0} is preventing {1} from taking the flag for {2}.";
-        public override string ConquestNotTakingFlag { get; set; } = "{0} is no longer taking the flag for {1}.";
+        public override string ConquestTakingFlag { get; set; } = "{0} 正在为 {1} 夺取战旗，需守住 {2} 秒。";
+        public override string ConquestPreventingFlag { get; set; } = "{0} 正在阻止 {1} 为 {2} 夺取战旗。";
+        public override string ConquestNotTakingFlag { get; set; } = "{0} 已停止为 {1} 夺取战旗。";
 
 
         public override string BossSpawn { get; set; } = "领主刷新在{0}";
@@ -93,8 +93,8 @@ namespace Server.Envir.Translations
         public override string CompanionNoRoom { get; set; } = "你的宠物已经无法携带更多物品";
         public override string StorageLimit { get; set; } = "你不能再扩展存储空间了";
         public override string NotEnoughBagSpaceAvailable { get; set; } = "行李空间不足";
-        public override string CannotUseItemWithSafeZone { get; set; } = "You cannot use [{0}] with maps that have a SafeZone.";
-        public override string NoEmptyInventorySlot { get; set; } = "You do not have any empty inventory slot";
+        public override string CannotUseItemWithSafeZone { get; set; } = "你不能在包含安全区的地图使用 [{0}]。";
+        public override string NoEmptyInventorySlot { get; set; } = "你的背包没有空闲格位";
 
 
         public override string MarryAlreadyMarried { get; set; } = "你已经结婚了";
@@ -109,8 +109,8 @@ namespace Server.Envir.Translations
         public override string MarryComplete { get; set; } = "恭喜你，你现在和{0}结婚了";
         public override string MarryDivorce { get; set; } = "你和{0}离婚了";
         public override string MarryDivorced { get; set; } = "{0}和你离婚了";
-        public override string NotMarried { get; set; } = "You are not married";
-        public override string MarryNotRing { get; set; } = "Your ring is not married ring";
+        public override string NotMarried { get; set; } = "你尚未结婚";
+        public override string MarryNotRing { get; set; } = "该戒指不是结婚戒指";
         public override string MarryTeleportDead { get; set; } = "你处于死亡状态，无法传送到你的配偶身边";
         public override string MarryTeleportPK { get; set; } = "你处于红名状态，无法传送到你的配偶身边";
         public override string MarryTeleportDelay { get; set; } = "你需要等待{0}才能传送到你的配偶身边";
@@ -122,15 +122,15 @@ namespace Server.Envir.Translations
 
         public override string CompanionAppearanceAlready { get; set; } = "新的宠物{0}已经可以领养";
         public override string CompanionNeedTicket { get; set; } = "你需要在商城购买一张宠物解锁券来解锁这只新宠物";
-        public override string CompanionNeedItem { get; set; } = "You need to have a {0} to unlock a new appearance.";
+        public override string CompanionNeedItem { get; set; } = "你需要拥有 {0} 才能解锁新的宠物外观。";
         public override string CompanionSkillEnabled { get; set; } = "宠物可以使用{0}级的技能";
         public override string CompanionSkillDisabled { get; set; } = "宠物不能使用{0}级的技能";
         public override string CompanionAppearanceLocked { get; set; } = "新宠物{0}目前尚未解锁，你无法购买";
         public override string CompanionNeedCurrency { get; set; } = "当前金币不足无法购买宠物";
         public override string CompanionBadName { get; set; } = "该名称不符合宠物命名的规则";
-        public override string CompanionFiltersUpdated { get; set; } = "Companion filters have been updated";
+        public override string CompanionFiltersUpdated { get; set; } = "宠物拾取过滤设置已更新";
         public override string CompanionRetrieveFailed { get; set; } = "无法获得{0}宠物，该宠物当前跟随{1}";
-        public override string CompanionReleaseFailed { get; set; } = "Unable to release {0} because it is currently with {1}.";
+        public override string CompanionReleaseFailed { get; set; } = "无法放生{0}宠物，该宠物当前正跟随{1}。";
         public override string QuestSelectReward { get; set; } = "你必须选择任务奖励";
         public override string QuestNeedSpace { get; set; } = "无法完成任务，你的背包空间不足";
 
@@ -181,9 +181,9 @@ namespace Server.Envir.Translations
         public override string GuildMemberKicked { get; set; } = "{0}被{1}驱逐出行会";
         public override string GuildKicked { get; set; } = "你被{0}驱逐出行会";
         public override string GuildManagePermission { get; set; } = "你没有管理行会的权限";
-        public override string GuildCastleRepairPermission { get; set; } = "You do not have permission to Repair Castle Defenses.";
-        public override string GuildGateClosed { get; set; } = "{0} {1} has been closed";
-        public override string GuildGateOpened { get; set; } = "{0} {1} has been opened";
+        public override string GuildCastleRepairPermission { get; set; } = "你没有权限修复城堡防御设施。";
+        public override string GuildGateClosed { get; set; } = "{0} 的 {1} 已关闭";
+        public override string GuildGateOpened { get; set; } = "{0} 的 {1} 已开启";
         public override string GuildMemberLimit { get; set; } = "行会已达到最大成员上限";
         public override string GuildMemberCost { get; set; } = "行会没有足够的资金来扩展行会成员上限";
         public override string GuildStorageLimit { get; set; } = "行会仓库已达到最大空间上限";
@@ -219,8 +219,8 @@ namespace Server.Envir.Translations
         public override string GuildLeave { get; set; } = "你已经离开了行会";
         public override string GuildMemberLeave { get; set; } = "{0}已经离开行会";
         public override string GuildWarDeath { get; set; } = "{3}行会的{2}在行会战里击败{1}行会的{0}";
-        public override string GuildRepairCastleGatesCost { get; set; } = "Unable to repair gates, Your Guild needs another {0:#,##0} Gold.";
-        public override string GuildRepairCastleGuardsCost { get; set; } = "Unable to repair guards, Your Guild needs another {0:#,##0} Gold.";
+        public override string GuildRepairCastleGatesCost { get; set; } = "无法修复城门，你的行会还需要 {0:#,##0} 金币。";
+        public override string GuildRepairCastleGuardsCost { get; set; } = "无法修复守卫，你的行会还需要 {0:#,##0} 金币。";
 
         public override string GroupNoGroup { get; set; } = "你不在一个队伍中";
         public override string GroupNotLeader { get; set; } = "你不是队长";
@@ -236,9 +236,9 @@ namespace Server.Envir.Translations
         public override string GroupRecallMemberNotAllowed { get; set; } = "{0}当前拒绝天地合一";
         public override string GroupRecallFromMap { get; set; } = "你所在的地图无法使用天地合一";
         public override string GroupRecallMemberFromMap { get; set; } = "{0}无法从该地图天地合一传送出去";
-        public override string GroupLFGEnabled { get; set; } = "LFG has been enabled for {0} minutes.";
-        public override string GroupLFGExpired { get; set; } = "LFG has now expired.";
-        public override string GroupRequestDeclined { get; set; } = "Request to join group has been declined.";
+        public override string GroupLFGEnabled { get; set; } = "寻找队伍状态已开启，持续 {0} 分钟。";
+        public override string GroupLFGExpired { get; set; } = "寻找队伍状态已过期。";
+        public override string GroupRequestDeclined { get; set; } = "加入队伍的申请已被拒绝。";
 
 
         public override string TradeAlreadyTrading { get; set; } = "你已经在和别人交易了";
@@ -265,7 +265,7 @@ namespace Server.Envir.Translations
         public override string NPCFundsGuild { get; set; } = "你无法使用行会基金，因为你还没有行会";
         public override string NPCFundsPermission { get; set; } = "你无法使用行会基金，因为你没有权限";
         public override string NPCFundsCost { get; set; } = "无法购买商品，你的行会需要支付{0:#,##0}金币";
-        public override string NPCFundsCurrency { get; set; } = "Unable to buy items, Guild Funds can only be used for Gold merchants.";
+        public override string NPCFundsCurrency { get; set; } = "无法购买物品，行会基金仅可用于金币商人。";
         public override string NPCCost { get; set; } = "无法购买商品，你需要支付{0:#,##0}金币";
 
         public override string NPCNoRoom { get; set; } = "你的背包空间不足";
@@ -299,8 +299,8 @@ namespace Server.Envir.Translations
         public override string NPCMasterRefineGold { get; set; } = "你的金币不足无法完成大师级炼制成功率评估，需要支付:{0:#,##0}";
         public override string NPCMasterRefineChance { get; set; } = "你的成功率是:{0}%";
 
-        public override string AccessoryRefineSuccess { get; set; } = "Congratulations your {0} has been refined with {1} + {2}.";
-        public override string AccessoryRefineFailed { get; set; } = "The refine failed and your {0}'s have been destroyed";
+        public override string AccessoryRefineSuccess { get; set; } = "恭喜你的 {0} 精炼成功，{1} +{2}。";
+        public override string AccessoryRefineFailed { get; set; } = "精炼失败，你的 {0} 已经破碎。";
         public override string NPCSocketUnlockSuccess { get; set; } = "镶嵌孔解锁成功。";
         public override string NPCSocketUnlockFailed { get; set; } = "镶嵌孔解锁失败。";
         public override string NPCSocketInsertSuccess { get; set; } = "宝石镶嵌成功。";
@@ -328,28 +328,28 @@ namespace Server.Envir.Translations
         public override string HorseTameSuccess { get; set; } = "{0} 已被驯服。";
         public override string AutoPathNoRoute { get; set; } = "无法找到自动寻路路线。";
         public override string AutoPathWaypointLimit { get; set; } = "无法添加更多路径点。";
-        public override string InstanceNoAction { get; set; } = "Cannot perform this action whilst on an instance.";
-        public override string InstanceInvalid { get; set; } = "You cannot move to instance.";
-        public override string InstanceInsufficientLevel { get; set; } = "You must be between level {0} and {1} to join instance.";
-        public override string InstanceSafeZoneOnly { get; set; } = "You must be in a safe zone to join instance.";
-        public override string InstanceNotInGroup { get; set; } = "You must be in a group to join instance.";
-        public override string InstanceNotInGuild { get; set; } = "You must be in a guild to join instance.";
-        public override string InstanceNotInCastle { get; set; } = "Your guild must own a castle to join instance.";
-        public override string InstanceTooFewInGroup { get; set; } = "Minimum {0} people required to join instance.";
-        public override string InstanceTooManyInGroup { get; set; } = "Maximum {0} people required to join instance.";
-        public override string InstanceConnectRegionNotSet { get; set; } = "Connect region has not been setup for instance.";
-        public override string InstanceUserCooldown { get; set; } = "Cannot re-enter instance until {0:ddd, dd MMM HH:mm} UTC.";
-        public override string InstanceGuildCooldown { get; set; } = "Cannot re-enter instance until {0:ddd, dd MMM HH:mm} UTC.";
-        public override string InstanceNoSlots { get; set; } = "No more free slots on instance.";
-        public override string InstanceNoRejoin { get; set; } = "Cannot rejoin instance.";
-        public override string InstanceMissingItem { get; set; } = "You must be carrying a {0} to join instance.";
-        public override string InstanceNotGroupLeader { get; set; } = "You must be the group leader to start instance.";
-        public override string InstanceNoMap { get; set; } = "Failed to move to instance.";
-        public override string DisciplineMaxLevel { get; set; } = "Maximum discipline level already reached.";
-        public override string DisciplineRequiredLevel { get; set; } = "Required level for next discipline is {0}.";
-        public override string DisciplineRequiredGold { get; set; } = "Required gold for next discipline is {0:#,##0}.";
-        public override string DisciplineRequiredExp { get; set; } = "Required experience for next discipline is {0}.";
-        public override string FameNeedSpace { get; set; } = "Unable to promote fame, Not enough space in your inventory.";
+        public override string InstanceNoAction { get; set; } = "在副本中无法执行此操作。";
+        public override string InstanceInvalid { get; set; } = "你无法前往该副本。";
+        public override string InstanceInsufficientLevel { get; set; } = "你必须处于 {0} 至 {1} 级之间才能进入副本。";
+        public override string InstanceSafeZoneOnly { get; set; } = "你必须在安全区内才能进入副本。";
+        public override string InstanceNotInGroup { get; set; } = "你必须在队伍中才能进入副本。";
+        public override string InstanceNotInGuild { get; set; } = "你必须加入行会才能进入副本。";
+        public override string InstanceNotInCastle { get; set; } = "你的行会必须占领城堡才能进入副本。";
+        public override string InstanceTooFewInGroup { get; set; } = "进入副本至少需要 {0} 名玩家。";
+        public override string InstanceTooManyInGroup { get; set; } = "进入副本最多允许 {0} 名玩家。";
+        public override string InstanceConnectRegionNotSet { get; set; } = "该副本尚未配置连接区域。";
+        public override string InstanceUserCooldown { get; set; } = "你在 {0:ddd, dd MMM HH:mm} UTC 之前无法再次进入副本。";
+        public override string InstanceGuildCooldown { get; set; } = "你的行会在 {0:ddd, dd MMM HH:mm} UTC 之前无法再次进入副本。";
+        public override string InstanceNoSlots { get; set; } = "副本名额已满。";
+        public override string InstanceNoRejoin { get; set; } = "无法重新加入该副本。";
+        public override string InstanceMissingItem { get; set; } = "你必须携带 {0} 才能进入副本。";
+        public override string InstanceNotGroupLeader { get; set; } = "你必须是队长才能开启副本。";
+        public override string InstanceNoMap { get; set; } = "前往副本失败。";
+        public override string DisciplineMaxLevel { get; set; } = "已达到最高修行等级。";
+        public override string DisciplineRequiredLevel { get; set; } = "下一重修行需要等级 {0}。";
+        public override string DisciplineRequiredGold { get; set; } = "下一重修行需要金币 {0:#,##0}。";
+        public override string DisciplineRequiredExp { get; set; } = "下一重修行需要经验 {0}。";
+        public override string FameNeedSpace { get; set; } = "无法提升声望，你的背包空间不足。";
         public override string CraftingCannotStart { get; set; } = "无法制作该配方。请检查制作等级、金币、材料和背包空间。";
         public override string CraftingInterrupted { get; set; } = "制造被中断。";
     }

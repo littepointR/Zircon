@@ -1,5 +1,6 @@
 using Client.Controls;
 using Client.Envir;
+using Client.Envir.Translations;
 using Client.Models;
 using Client.UserModels;
 using Library;
@@ -170,17 +171,12 @@ namespace Client.Scenes.Views
                 Size = new Size(100, DXComboBox.DefaultNormalHeight)
             };
 
-            Type storeType = typeof(DungeonFinderSort);
-
             for (DungeonFinderSort i = DungeonFinderSort.Name; i <= DungeonFinderSort.PlayerCount; i++)
             {
-                MemberInfo[] infos = storeType.GetMember(i.ToString());
-
-                DescriptionAttribute description = infos[0].GetCustomAttribute<DescriptionAttribute>();
                 new DXListBoxItem
                 {
                     Parent = SortBox.ListBox,
-                    Label = { Text = description?.Description ?? i.ToString() },
+                    Label = { Text = ClientLocalization.GetEnumDescription(i) },
                     Item = i
                 };
             }

@@ -37,22 +37,30 @@ namespace Server.Envir
         public static ConcurrentQueue<string> DisplayLogs = [];
         public static ConcurrentQueue<string> Logs = [];
         public static bool UseLogConsole = false;
+        public static Action<string> LogSink;
 
         public static void Log(string log, bool hardLog = true)
         {
-            log = string.Format("[{0:F}]: {1}", Time.Now, log);
+            string formatted = string.Format("[{0:F}]: {1}", Time.Now, log);
 
-            if (UseLogConsole)
+            if (LogSink != null)
             {
-                Console.WriteLine(log);
+                LogSink(log);
+
+                if (hardLog && Logs.Count < 1000)
+                    Logs.Enqueue(formatted);
+            }
+            else if (UseLogConsole)
+            {
+                Console.WriteLine(formatted);
             }
             else
             {
                 if (DisplayLogs.Count < 100)
-                    DisplayLogs.Enqueue(log);
+                    DisplayLogs.Enqueue(formatted);
 
                 if (hardLog && Logs.Count < 1000)
-                    Logs.Enqueue(log);
+                    Logs.Enqueue(formatted);
             }
         }
 
@@ -214,6 +222,7 @@ namespace Server.Envir
         #endregion
 
         public static bool Started { get; set; }
+        private static volatile bool _stopRequested;
         public static bool NetworkStarted { get; set; }
         public static bool Saving { get; private set; }
         public static Thread EnvirThread { get; private set; }
@@ -393,8 +402,20 @@ namespace Server.Envir
         {
             if (Started || EnvirThread != null) return;
 
+            _stopRequested = false;
             EnvirThread = new Thread(() => EnvirLoop()) { IsBackground = true };
             EnvirThread.Start();
+        }
+
+        public static bool StopServer(TimeSpan timeout)
+        {
+            _stopRequested = true;
+            Thread thread = EnvirThread;
+            Started = false;
+
+            if (thread == null) return true;
+
+            return thread.Join(timeout) || EnvirThread == null;
         }
 
         public static void LoadExperienceList()
@@ -1386,11 +1407,12 @@ namespace Server.Envir
 
             WebServer.StartWebServer();
 
-            Started = NetworkStarted;
+            Started = NetworkStarted && !_stopRequested;
 
             int count = 0, loopCount = 0;
             DateTime nextCount = Now.AddSeconds(1), UserCountTime = Now.AddMinutes(5), EventTimerTime = Now.AddMinutes(1), saveTime;
             long previousTotalSent = 0, previousTotalReceived = 0;
+            long previousLoopBytesSent = 0, previousLoopBytesReceived = 0;
             int lastindex = 0;
             long conDelay = 0;
             Thread logThread = new Thread(WriteLogsLoop) { IsBackground = true };
@@ -1407,11 +1429,13 @@ namespace Server.Envir
 
                 try
                 {
+                    bool acceptedConnections = false;
                     SConnection connection;
                     while (!NewConnections.IsEmpty)
                     {
                         if (!NewConnections.TryDequeue(out connection)) break;
 
+                        acceptedConnections = true;
                         IPCount.TryGetValue(connection.IPAddress, out var ipCount);
 
                         IPCount[connection.IPAddress] = ipCount + 1;
@@ -1617,6 +1641,17 @@ namespace Server.Envir
 
                             StartConquest(info, false);
                         }
+                    }
+
+                    bool hasTraffic = acceptedConnections || bytesReceived != previousLoopBytesReceived || bytesSent != previousLoopBytesSent;
+                    previousLoopBytesReceived = bytesReceived;
+                    previousLoopBytesSent = bytesSent;
+                    bool hasRemainingActiveObjects = lastindex >= 0;
+
+                    if (Config.IdleLoopSleepMs > 0 && !hasTraffic && !hasRemainingActiveObjects && (NewConnections == null || NewConnections.IsEmpty))
+                    {
+                        int sleepMs = Connections.Count == 0 ? Math.Max(Config.IdleLoopSleepMs, 5) : Config.IdleLoopSleepMs;
+                        Thread.Sleep(sleepMs);
                     }
                 }
                 catch (Exception ex)
@@ -1826,13 +1861,21 @@ namespace Server.Envir
             {
                 if (Now < NextLogTime)
                 {
-                    Thread.Sleep(1);
+                    Thread.Sleep(250);
                     continue;
                 }
 
                 WriteLogs();
 
                 NextLogTime = Now.AddSeconds(10);
+            }
+
+            try
+            {
+                WriteLogs();
+            }
+            catch
+            {
             }
         }
         private static void WriteLogs()

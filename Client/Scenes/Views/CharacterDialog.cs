@@ -2972,7 +2972,7 @@ namespace Client.Scenes.Views
                 if (nextLevel != null)
                     DisciplineExperienceLabel.Text = $"{userDiscipline.Experience}/{nextLevel.RequiredExperience}";
                 else
-                    DisciplineExperienceLabel.Text = $"{userDiscipline.Experience}/Max";
+                    DisciplineExperienceLabel.Text = string.Format(CEnvir.Language.DisciplineExperienceMaxLabel, userDiscipline.Experience);
             }
 
             int x = 51;

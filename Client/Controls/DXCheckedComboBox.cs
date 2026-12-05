@@ -1,10 +1,9 @@
+using Client.Envir.Translations;
 using Library;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
-using System.Reflection;
 using System.Windows.Forms;
 
 namespace Client.Controls
@@ -40,10 +39,7 @@ namespace Client.Controls
 
         public static string GetEnumDisplayText(Enum value)
         {
-            if (value == null) return string.Empty;
-
-            MemberInfo member = value.GetType().GetMember(value.ToString()).FirstOrDefault();
-            return member?.GetCustomAttribute<DescriptionAttribute>()?.Description ?? value.ToString();
+            return ClientLocalization.GetEnumDescription(value);
         }
 
         public DXCheckedComboBoxSection AddSection(string text)

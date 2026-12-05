@@ -1,5 +1,6 @@
 using Client.Controls;
 using Client.Envir;
+using Client.Envir.Translations;
 using Client.UserModels;
 using Library;
 using Library.SystemModels;
@@ -89,18 +90,12 @@ namespace Client.Scenes.Views
                 Item = null
             };
 
-            Type itemType = typeof(ItemType);
-
             for (ItemType i = ItemType.Nothing; i <= ItemType.Reel; i++)
             {
-                MemberInfo[] infos = itemType.GetMember(i.ToString());
-
-                DescriptionAttribute description = infos[0].GetCustomAttribute<DescriptionAttribute>();
-
                 new DXListBoxItem
                 {
                     Parent = ItemTypeBox.ListBox,
-                    Label = { Text = description?.Description ?? i.ToString() },
+                    Label = { Text = ClientLocalization.GetEnumDescription(i) },
                     Item = i
                 };
             }

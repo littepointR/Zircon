@@ -409,31 +409,31 @@ namespace Client.Scenes
 
             if (CEnvir.Loading)
             {
-                SystemDatabaseVersionLabel.Text = "Database: Loading";
+                SystemDatabaseVersionLabel.Text = CEnvir.Language.DatabaseLoading;
                 SystemDatabaseVersionLabel.ForeColour = Color.Yellow;
             }
             else if (!CEnvir.DatabaseLoadAttempted)
             {
-                SystemDatabaseVersionLabel.Text = "Database: Waiting";
+                SystemDatabaseVersionLabel.Text = CEnvir.Language.DatabaseWaiting;
                 SystemDatabaseVersionLabel.ForeColour = Color.Yellow;
             }
             else if (!CEnvir.ClientSystemDatabaseExists)
             {
                 SystemDatabaseVersionLabel.Text = string.IsNullOrWhiteSpace(serverVersion)
-                    ? "Database: Missing"
-                    : $"Database: Missing (Server {serverVersion})";
+                    ? CEnvir.Language.DatabaseMissing
+                    : string.Format(CEnvir.Language.DatabaseMissingServer, serverVersion);
                 SystemDatabaseVersionLabel.ForeColour = Color.Red;
             }
             else if (string.IsNullOrWhiteSpace(clientVersion))
             {
                 SystemDatabaseVersionLabel.Text = string.IsNullOrWhiteSpace(serverVersion)
-                    ? "Database: Unversioned"
-                    : $"Database: Unversioned (Expected {serverVersion})";
+                    ? CEnvir.Language.DatabaseUnversioned
+                    : string.Format(CEnvir.Language.DatabaseUnversionedExpected, serverVersion);
                 SystemDatabaseVersionLabel.ForeColour = Color.Red;
             }
             else if (string.IsNullOrWhiteSpace(serverVersion))
             {
-                SystemDatabaseVersionLabel.Text = $"Database: {clientVersion} (Server Version Missing)";
+                SystemDatabaseVersionLabel.Text = string.Format(CEnvir.Language.DatabaseServerVersionMissing, clientVersion);
                 SystemDatabaseVersionLabel.ForeColour = Color.Yellow;
             }
             else
@@ -442,17 +442,17 @@ namespace Client.Scenes
 
                 if (result < 0)
                 {
-                    SystemDatabaseVersionLabel.Text = $"Database: {clientVersion} (Outdated, Expected {serverVersion})";
+                    SystemDatabaseVersionLabel.Text = string.Format(CEnvir.Language.DatabaseOutdated, clientVersion, serverVersion);
                     SystemDatabaseVersionLabel.ForeColour = Color.OrangeRed;
                 }
                 else if (result > 0)
                 {
-                    SystemDatabaseVersionLabel.Text = $"Database: {clientVersion} (Newer {serverVersion})";
+                    SystemDatabaseVersionLabel.Text = string.Format(CEnvir.Language.DatabaseNewer, clientVersion, serverVersion);
                     SystemDatabaseVersionLabel.ForeColour = Color.Yellow;
                 }
                 else
                 {
-                    SystemDatabaseVersionLabel.Text = $"Database: {clientVersion}";
+                    SystemDatabaseVersionLabel.Text = string.Format(CEnvir.Language.DatabaseVersion, clientVersion);
                     SystemDatabaseVersionLabel.ForeColour = Color.LimeGreen;
                 }
             }

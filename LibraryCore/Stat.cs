@@ -9,6 +9,15 @@ namespace Library
 {
     public sealed class Stats
     {
+        public static Func<Stat, string> TitleResolver { get; set; }
+        public static Func<string, string> LabelResolver { get; set; }
+
+        private static string ResolveTitle(Stat stat, StatDescription description)
+            => TitleResolver?.Invoke(stat) ?? description.Title;
+
+        private static string ResolveLabel(string text)
+            => LabelResolver?.Invoke(text) ?? text;
+
         public SortedDictionary<Stat, int> Values { get; set; } = new SortedDictionary<Stat, int>();
 
         [IgnorePropertyPacket]
@@ -117,33 +126,33 @@ namespace Library
                 case StatType.None:
                     return null;
                 case StatType.Default:
-                    return description.Title;
+                    return ResolveTitle(stat, description);
                 case StatType.Min:
                     if (this[description.MaxStat] != 0) return null;
 
-                    return description.Title;
+                    return ResolveTitle(stat, description);
                 case StatType.Max:
-                    return description.Title;
+                    return ResolveTitle(stat, description);
                 case StatType.Percent:
-                    return description.Title;
+                    return ResolveTitle(stat, description);
                 case StatType.Text:
-                    return description.Title;
+                    return ResolveTitle(stat, description);
                 case StatType.Time:
                     if (this[stat] < 0)
-                        return description.Title;
+                        return ResolveTitle(stat, description);
 
-                    return description.Title;
+                    return ResolveTitle(stat, description);
                 case StatType.SpellPower:
                     if (description.MinStat == stat && this[description.MaxStat] != 0) return null;
 
                     if (this[Stat.MinMC] != this[Stat.MinSC] || this[Stat.MaxMC] != this[Stat.MaxSC] || !groupSpellPower)
-                        return description.Title;
+                        return ResolveTitle(stat, description);
 
                     if (stat != Stat.MaxSC) return null;
 
-                    return "Spell Power";
+                    return ResolveLabel("Spell Power");
                 case StatType.AttackElement:
-                    return $"E. Atk";
+                    return ResolveLabel("E. Atk");
                 case StatType.ElementResistance:
 
                     list = new List<Stat>();
@@ -182,7 +191,7 @@ namespace Library
                         if (!ei && list[1] != stat) return null; //Impossible to be false and have less than 2 stats.
                     }
 
-                    value = ei ? $"E. Adv" : $"E. Dis";
+                    value = ei ? ResolveLabel("E. Adv") : ResolveLabel("E. Dis");
 
                     return value;
                 default: return null;
@@ -202,32 +211,34 @@ namespace Library
             List<Stat> list;
             string value;
             bool neecComma;
+            string resolvedTitle = ResolveTitle(stat, description);
+            string resolvedFormat = ResolveLabel(description.Format);
             switch (description.Mode)
             {
                 case StatType.None:
                     return null;
                 case StatType.Default:
-                    return description.Title + ": " + string.Format(description.Format, this[stat]);
+                    return resolvedTitle + ": " + string.Format(resolvedFormat, this[stat]);
                 case StatType.Min:
                     if (this[description.MaxStat] != 0) return null;
 
-                    return description.Title + ": " + string.Format(description.Format, this[stat]);
+                    return resolvedTitle + ": " + string.Format(resolvedFormat, this[stat]);
                 case StatType.Max:
-                    return description.Title + ": " + string.Format(description.Format, this[description.MinStat], this[stat]);
+                    return resolvedTitle + ": " + string.Format(resolvedFormat, this[description.MinStat], this[stat]);
                 case StatType.Percent:
-                    return description.Title + ": " + string.Format(description.Format, this[stat] / 100D);
+                    return resolvedTitle + ": " + string.Format(resolvedFormat, this[stat] / 100D);
                 case StatType.Text:
-                    return description.Title;
+                    return resolvedTitle;
                 case StatType.Time:
                     if (this[stat] < 0)
-                        return description.Title + ": Permanent";
+                        return resolvedTitle + ": " + ResolveLabel("Permanent");
 
-                    return description.Title + ": " + Functions.ToString(TimeSpan.FromSeconds(this[stat]), true);
+                    return resolvedTitle + ": " + Functions.ToString(TimeSpan.FromSeconds(this[stat]), true);
                 case StatType.SpellPower:
                     if (description.MinStat == stat && this[description.MaxStat] != 0) return null;
 
                     if (this[Stat.MinMC] != this[Stat.MinSC] || this[Stat.MaxMC] != this[Stat.MaxSC])
-                        return description.Title + ": " + string.Format(description.Format, this[description.MinStat], this[stat]);
+                        return resolvedTitle + ": " + string.Format(resolvedFormat, this[description.MinStat], this[stat]);
 
                     if (this[Stat.MaxSC] != 0)
                     {
@@ -238,7 +249,7 @@ namespace Library
                         if (stat != Stat.MinSC) return null;
                     }
 
-                    return "Spell Power: " + string.Format(description.Format, this[description.MinStat], this[stat]);
+                    return ResolveLabel("Spell Power") + ": " + string.Format(resolvedFormat, this[description.MinStat], this[stat]);
                 case StatType.AttackElement:
 
                     list = new List<Stat>();
@@ -248,7 +259,7 @@ namespace Library
                     if (list.Count == 0 || list[0] != stat)
                         return null;
 
-                    value = $"E. Atk: ";
+                    value = ResolveLabel("E. Atk") + ": ";
 
                     neecComma = false;
                     foreach (Stat s in list)
@@ -258,7 +269,7 @@ namespace Library
                         if (neecComma)
                             value += $", ";
 
-                        value += $"{description.Title} +" + this[s];
+                        value += $"{ResolveTitle(s, description)} +" + this[s];
                         neecComma = true;
                     }
                     return value;
@@ -301,7 +312,7 @@ namespace Library
                     }
 
 
-                    value = ei ? $"E. Adv: " : $"E. Dis: ";
+                    value = (ei ? ResolveLabel("E. Adv") : ResolveLabel("E. Dis")) + ": ";
 
                     neecComma = false;
 
@@ -315,7 +326,7 @@ namespace Library
                         if (neecComma)
                             value += $", ";
 
-                        value += $"{description.Title} x" + Math.Abs(this[s]);
+                        value += $"{ResolveTitle(s, description)} x" + Math.Abs(this[s]);
                         neecComma = true;
                     }
 
@@ -334,22 +345,23 @@ namespace Library
 
             if (description == null) return null;
 
+            string resolvedFormat = ResolveLabel(description.Format);
             switch (description.Mode)
             {
                 case StatType.Default:
-                    return string.Format(description.Format, this[stat]);
+                    return string.Format(resolvedFormat, this[stat]);
                 case StatType.Min:
-                    return this[description.MaxStat] == 0 ? (string.Format(description.Format, this[stat])) : null;
+                    return this[description.MaxStat] == 0 ? string.Format(resolvedFormat, this[stat]) : null;
                 case StatType.Max:
                 case StatType.SpellPower:
-                    return string.Format(description.Format, this[description.MinStat], this[stat]);
+                    return string.Format(resolvedFormat, this[description.MinStat], this[stat]);
                 case StatType.Percent:
-                    return string.Format(description.Format, this[stat] / 100D);
+                    return string.Format(resolvedFormat, this[stat] / 100D);
                 case StatType.Text:
-                    return description.Format;
+                    return resolvedFormat;
                 case StatType.Time:
                     if (this[stat] < 0)
-                        return "Permanent";
+                        return ResolveLabel("Permanent");
 
                     return Functions.ToString(TimeSpan.FromSeconds(this[stat]), true);
                 default: return null;
