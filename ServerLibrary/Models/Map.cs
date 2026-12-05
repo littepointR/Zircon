@@ -4,6 +4,7 @@ using Library.SystemModels;
 using Server.DBModels;
 using Server.Envir;
 using Server.Models.Monsters;
+using Server.Runtime;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -36,6 +37,7 @@ namespace Server.Models
         public List<CastleGuard> CastleGuards { get; } = new List<CastleGuard>();
         public List<NPCObject> NPCs { get; } = new List<NPCObject>();
         public HashSet<MapObject>[] OrderedObjects;
+        public MapSpatialIndex SpatialIndex { get; private set; }
 
         public DateTime LastProcess, LastPlayer;
         public DateTime InstanceExpiry;
@@ -87,6 +89,29 @@ namespace Server.Models
             OrderedObjects = new HashSet<MapObject>[Width];
             for (int i = 0; i < OrderedObjects.Length; i++)
                 OrderedObjects[i] = new HashSet<MapObject>();
+
+            SpatialIndex = new MapSpatialIndex(Width, Height, Math.Max(16, Config.AoiChunkSize));
+        }
+
+        public void InitializeEmptyGrid(int width, int height, int chunkSize = 0)
+        {
+            Width = Math.Max(1, width);
+            Height = Math.Max(1, height);
+            Cells = new Cell[Width, Height];
+            ValidCells.Clear();
+
+            for (int x = 0; x < Width; x++)
+            {
+                for (int y = 0; y < Height; y++)
+                    ValidCells.Add(Cells[x, y] = new Cell(new Point(x, y)) { Map = this });
+            }
+
+            OrderedObjects = new HashSet<MapObject>[Width];
+            for (int i = 0; i < OrderedObjects.Length; i++)
+                OrderedObjects[i] = new HashSet<MapObject>();
+
+            int resolvedChunk = chunkSize > 0 ? chunkSize : Math.Max(16, Config.AoiChunkSize);
+            SpatialIndex = new MapSpatialIndex(Width, Height, resolvedChunk);
         }
         public void Setup()
         {
@@ -358,6 +383,12 @@ namespace Server.Models
 
         public void Broadcast(Point location, Packet p)
         {
+            if (SpatialIndex != null)
+            {
+                SpatialIndex.ForEachPlayerInRange(location, Config.MaxViewRange, player => player.Enqueue(p), SEnvir.Telemetry);
+                return;
+            }
+
             foreach (PlayerObject player in Players)
             {
                 if (!Functions.InRange(location, player.CurrentLocation, Config.MaxViewRange)) continue;
@@ -514,6 +545,7 @@ namespace Server.Models
             ob.CurrentLocation = Location;
 
             Map.OrderedObjects[Location.X].Add(ob);
+            Map.SpatialIndex?.Add(ob, Location);
         }
         public void RemoveObject(MapObject ob)
         {
@@ -523,6 +555,7 @@ namespace Server.Models
                 Objects = null;
 
             Map.OrderedObjects[Location.X].Remove(ob);
+            Map.SpatialIndex?.Remove(ob, Location);
         }
         public bool IsBlocking(MapObject checker, bool cellTime)
         {

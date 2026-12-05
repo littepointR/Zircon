@@ -54,6 +54,27 @@
     </div>
 </div>
 
+@if (_snap?.Runtime != null)
+{
+    <div class="grid-cards">
+        <div class="card">
+            <div class="card-label">ServerCore Loop / Tick</div>
+            <div class="card-value">@_snap.Runtime.TicksPerSecond TPS</div>
+            <div class="card-foot">P50 @_snap.Runtime.TickP50Ms ms • P95 @_snap.Runtime.TickP95Ms ms • P99 @_snap.Runtime.TickP99Ms ms</div>
+        </div>
+        <div class="card">
+            <div class="card-label">Map Shards &amp; AOI</div>
+            <div class="card-value">@_snap.Runtime.MapShardsActive Shards</div>
+            <div class="card-foot">@_snap.Runtime.MapsLoaded maps • @_snap.Runtime.AoiQueriesTotal.ToString("N0") AOI queries</div>
+        </div>
+        <div class="card">
+            <div class="card-label">Online &amp; Active Actors</div>
+            <div class="card-value">@_snap.Runtime.PlayersOnline / @_snap.Runtime.ConnectionsActive</div>
+            <div class="card-foot">@_snap.Runtime.ActiveObjects active • @_snap.Runtime.CrossMapTransfersTotal transfers • GC @_snap.Runtime.GcHeapMb MB</div>
+        </div>
+    </div>
+}
+
 <div class="panel">
     <div class="panel-header">
         <h2 class="panel-title">Largest System &amp; User Collections</h2>

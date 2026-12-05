@@ -2,7 +2,7 @@
 
 ## Entry and central ownership
 
-Start with `ServerLibrary/Envir/SEnvir.cs`, `SConnection.cs`, `ServerLibrary/Models/MapObject.cs` and `Map.cs`. `ServerCore/Program.cs` (`.NET 11` Generic Host via `ZirconServerHostedService`) hosts this simulation; `ServerAdmin` ([ADMIN_WEB.md](ADMIN_WEB.md)) provides separate ASP.NET Core / Blazor web administration directly against PostgreSQL.
+Start with `ServerLibrary/Envir/SEnvir.cs`, `SConnection.cs`, `ServerLibrary/Models/MapObject.cs`, `Map.cs`, and [RUNTIME_ARCHITECTURE](RUNTIME_ARCHITECTURE.md) (`ServerWorldHost`, `MapShardScheduler`, `MapSpatialIndex`, `EconomyService`, `ServerTelemetry`). `ServerCore/Program.cs` (`.NET 11` Generic Host via DI `AddZirconWorldHost`, `OpenTelemetry.Extensions.Hosting`, and `/healthz` + `/telemetry.json` + `/metrics` HTTP endpoint) hosts this simulation; `ServerAdmin` ([ADMIN_WEB.md](ADMIN_WEB.md)) provides separate ASP.NET Core / Blazor web administration directly against PostgreSQL and `ServerCore` runtime telemetry.
 
 `SEnvir` is process-global state: Session and system/user collections, connections/new-connection queue, maps/instances, Players, linked-list Objects, ActiveObjects, Random, Now, rankings, conquest wars, event handling, logs and network listeners. `StartServer` starts its environment thread. Startup initializes data, calls `StartEnvir`, creates/loads maps and associated regions/movements/NPCs, and starts networking and WebServer. `StopEnvir` unwinds world state and registries. See individual methods rather than reading the whole file.
 
@@ -48,9 +48,9 @@ Server.Models.MapObject (ServerLibrary/Models/MapObject.cs)
 
 ## Maps and broadcasts
 
-`Map.Load` reads `Config.MapPath + MapInfo.FileName + .map`, dimensions and movement flags into `Cell[,]`/ValidCells. Missing maps log and return. `SEnvir` supports both eager and lazy loading; instance map dictionaries are keyed separately from ordinary maps.
+`Map.Load` reads `Config.MapPath + MapInfo.FileName + .map`, dimensions and movement flags into `Cell[,]`/ValidCells, and initializes `MapSpatialIndex` (`Config.AoiChunkSize`, default `20`). Missing maps log and return. `SEnvir` supports both eager and lazy loading and registers each loaded map or instance map as a `MapShard` (`Channel<MapCommand>`) inside `ServerWorldHost.MapShards`.
 
-`Map` maintains Objects, Players, Bosses, NPCs, castle-specific lists and OrderedObjects. `SpawnInfo.DoSpawn` uses respawn content and `MonsterObject.GetMonster`. A cell's occupancy and map lists are not interchangeable. `Map.Process` handles map-level timed work; object AI runs through the environment's active-object path.
+`Map` maintains Objects, Players, Bosses, NPCs, castle-specific lists, OrderedObjects, and `SpatialIndex`. `SpawnInfo.DoSpawn` uses respawn content and `MonsterObject.GetMonster`. `Map.Broadcast(Point, Packet)` and AOI queries (`MapObject.AddAllObjects`, `PlayerObject.AddAllObjects`) traverse 9-cell chunks (`Config.MaxViewRange`) while preserving out-of-AOI data visibility (`BossTracker`, `PlayerTracker`, Group, Guild, Partner). `MapShardScheduler` ticks active shards in parallel across worker cores while preserving single-shard serial execution.
 
 `PlayerObject.AddObject/RemoveObject` and object `GetInfoPacket/GetDataPacket` determine which representation reaches a player. Nearby/full visibility and data-object visibility have separate packet families; do not turn a targeted notification into a global broadcast without inspecting its recipients.
 

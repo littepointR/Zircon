@@ -10,7 +10,19 @@ public sealed class AdminOptions
     public string SnapshotOutputPath { get; set; } = @"..\Debug\Client\Data\System.snapshot";
     public string ServerCoreHost { get; set; } = "127.0.0.1";
     public int ServerCorePort { get; set; } = 7000;
+    public string ServerCoreMetricsUrl { get; set; } = "http://127.0.0.1:9464/telemetry.json";
     public int TelemetryPollIntervalMs { get; set; } = 2000;
+
+    public string ResolveServerCoreMetricsUrl()
+    {
+        string envUrl = Environment.GetEnvironmentVariable("ZIRCON_SERVER_METRICS_URL");
+        if (!string.IsNullOrWhiteSpace(envUrl))
+            return envUrl.Trim();
+
+        return string.IsNullOrWhiteSpace(ServerCoreMetricsUrl)
+            ? "http://127.0.0.1:9464/telemetry.json"
+            : ServerCoreMetricsUrl.Trim();
+    }
 
     public string ResolveServerIniPath() => ResolveExistingOrDefault(ServerIniPath, @"Debug\ServerCore\Server.ini", expectDirectory: false);
 

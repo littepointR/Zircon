@@ -162,6 +162,13 @@ namespace Server.Envir
         public static int FishPointFailureRewardMin { get; set; } = 0;
         public static int FishPointFailureRewardMax { get; set; } = 5;
 
+        [ConfigSection("Runtime")]
+        public static bool EnableMapShardParallelism { get; set; } = true;
+        public static int MapShardWorkerCount { get; set; } = 0;
+        public static int AoiChunkSize { get; set; } = 20;
+        public static bool EnableMetricsEndpoint { get; set; } = true;
+        public static int MetricsHttpPort { get; set; } = 9464;
+
         public static void LoadVersion()
         {
             try

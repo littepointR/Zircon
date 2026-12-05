@@ -9,6 +9,7 @@ using System.Collections;
 using System.Diagnostics;
 using System.Drawing;
 using System.Globalization;
+using System.Net.Http.Json;
 using System.Net.Sockets;
 using System.Reflection;
 using System.Text.Json;
@@ -18,6 +19,14 @@ namespace ServerAdmin.Services;
 
 public sealed class AdminDatabaseService : IDisposable
 {
+    private static readonly HttpClient RuntimeMetricsHttpClient = new()
+    {
+        Timeout = TimeSpan.FromMilliseconds(350)
+    };
+    private static readonly JsonSerializerOptions RuntimeMetricsJsonOptions = new()
+    {
+        PropertyNameCaseInsensitive = true
+    };
     private readonly AdminOptions _options;
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly NpgsqlDataSource _dataSource;
@@ -97,6 +106,9 @@ SELECT version(),
         }
 
         (bool tcpOk, double tcpLatencyMs) = await ProbeServerCoreTcpAsync(_options.ServerCoreHost, _options.ServerCorePort, ct).ConfigureAwait(false);
+        ServerCoreRuntimeMetricsDto runtimeMetrics = tcpOk
+            ? await FetchRuntimeMetricsAsync(_options.ResolveServerCoreMetricsUrl(), ct).ConfigureAwait(false)
+            : null;
 
         await _gate.WaitAsync(ct).ConfigureAwait(false);
         try
@@ -143,7 +155,8 @@ SELECT version(),
                 LocalizationCount: locCount,
                 ProcessMemoryMb: Math.Round(Process.GetCurrentProcess().WorkingSet64 / (1024d * 1024d), 1),
                 DatabaseSizePretty: dbSizePretty,
-                LastError: pgError ?? _lastConnectionError);
+                LastError: pgError ?? _lastConnectionError,
+                Runtime: runtimeMetrics);
         }
         finally
         {
@@ -1015,6 +1028,23 @@ LIMIT 100;";
         catch
         {
             return (false, 0);
+        }
+    }
+
+    private static async Task<ServerCoreRuntimeMetricsDto> FetchRuntimeMetricsAsync(string metricsUrl, CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(metricsUrl))
+            return null;
+
+        try
+        {
+            using CancellationTokenSource timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeoutCts.CancelAfter(TimeSpan.FromMilliseconds(350));
+            return await RuntimeMetricsHttpClient.GetFromJsonAsync<ServerCoreRuntimeMetricsDto>(metricsUrl, RuntimeMetricsJsonOptions, timeoutCts.Token).ConfigureAwait(false);
+        }
+        catch
+        {
+            return null;
         }
     }
 

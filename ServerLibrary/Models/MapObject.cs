@@ -963,6 +963,72 @@ namespace Server.Models
 
         public virtual void AddAllObjects()
         {
+            if (CurrentMap?.SpatialIndex != null)
+            {
+                CurrentMap.SpatialIndex.ForEachPlayerInRange(CurrentLocation, Config.MaxViewRange, ob =>
+                {
+                    if (CanBeSeenBy(ob))
+                        ob.AddObject(this);
+
+                    if (IsNearBy(ob))
+                        ob.AddNearBy(this);
+
+                    if (CanDataBeSeenBy(ob))
+                        ob.AddDataObject(this);
+                }, SEnvir.Telemetry);
+
+                switch (Race)
+                {
+                    case ObjectType.Monster:
+                        MonsterObject mob = (MonsterObject)this;
+                        if (mob.MonsterInfo?.IsBoss == true)
+                        {
+                            foreach (PlayerObject ob in CurrentMap.Players)
+                            {
+                                if (ob.Stats[Stat.BossTracker] > 0 && CanDataBeSeenBy(ob))
+                                    ob.AddDataObject(this);
+                            }
+                        }
+                        break;
+
+                    case ObjectType.Player:
+                        PlayerObject self = (PlayerObject)this;
+                        self.AddDataObject(self);
+                        if (!self.Observer)
+                        {
+                            if (self.GroupMembers != null)
+                            {
+                                foreach (PlayerObject member in self.GroupMembers)
+                                    if (CanDataBeSeenBy(member))
+                                        member.AddDataObject(this);
+                            }
+
+                            var guildMembers = self.Character?.Account?.GuildMember?.Guild?.Members;
+                            if (guildMembers != null)
+                            {
+                                foreach (GuildMemberInfo gm in guildMembers)
+                                {
+                                    PlayerObject member = gm.Account?.Connection?.Player;
+                                    if (member != null && CanDataBeSeenBy(member))
+                                        member.AddDataObject(this);
+                                }
+                            }
+
+                            PlayerObject partner = self.Character?.Partner?.Player;
+                            if (partner != null && CanDataBeSeenBy(partner))
+                                partner.AddDataObject(this);
+
+                            foreach (PlayerObject ob in CurrentMap.Players)
+                            {
+                                if (ob.Stats[Stat.PlayerTracker] > 0 && CanDataBeSeenBy(ob))
+                                    ob.AddDataObject(this);
+                            }
+                        }
+                        break;
+                }
+                return;
+            }
+
             foreach (PlayerObject ob in CurrentMap.Players)
             {
                 if (CanBeSeenBy(ob))

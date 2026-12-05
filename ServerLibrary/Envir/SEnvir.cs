@@ -8,9 +8,11 @@ using Server.Envir.Commands.Handler;
 using Server.Envir.Events;
 using Server.Envir.Events.Triggers;
 using Server.Models;
+using Server.Runtime;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
@@ -250,6 +252,51 @@ namespace Server.Envir
         public static bool ServerBuffChanged;
 
         public static EventInfoHandler EventHandler = new EventInfoHandler();
+
+        private static readonly AsyncLocal<ServerWorldHost> _scopedHost = new();
+        public static ServerWorldHost DefaultHost { get; private set; }
+        public static ServerWorldHost CurrentHost => _scopedHost.Value ?? DefaultHost;
+        public static IServerTelemetry Telemetry => CurrentHost?.Telemetry;
+
+        public static void AttachHost(ServerWorldHost host)
+        {
+            DefaultHost = host;
+        }
+
+        public static ServerWorldHost EnsureDefaultHost()
+        {
+            if (DefaultHost != null) return DefaultHost;
+
+            DefaultHost = ServerWorldHost.CreateStandalone(o =>
+            {
+                o.EnableMapShardParallelism = Config.EnableMapShardParallelism;
+                o.MapShardWorkerCount = Config.MapShardWorkerCount;
+                o.AoiChunkSize = Config.AoiChunkSize;
+            });
+            return DefaultHost;
+        }
+
+        public static IDisposable UseHostScope(ServerWorldHost host)
+        {
+            ServerWorldHost previous = _scopedHost.Value;
+            _scopedHost.Value = host;
+            return new HostScopeReset(previous);
+        }
+
+        private sealed class HostScopeReset : IDisposable
+        {
+            private readonly ServerWorldHost _previous;
+            private bool _disposed;
+
+            public HostScopeReset(ServerWorldHost previous) => _previous = previous;
+
+            public void Dispose()
+            {
+                if (_disposed) return;
+                _disposed = true;
+                _scopedHost.Value = _previous;
+            }
+        }
 
         #region Database
 
@@ -777,6 +824,7 @@ namespace Server.Envir
 
         private static void StartEnvir()
         {
+            EnsureDefaultHost();
             LoadDatabase();
             LoadExperienceList();
 
@@ -806,7 +854,10 @@ namespace Server.Envir
                 });
 
                 foreach (Map map in Maps.Values)
+                {
                     map.Setup();
+                    CurrentHost?.MapShards.GetOrCreateShard(map);
+                }
 
                 CreateSafeZones();
                 CreateMovements();
@@ -1396,6 +1447,8 @@ namespace Server.Envir
             Random = null;
 
 
+            CurrentHost?.MapShards.Clear();
+
             Maps.Clear();
             Instances.Clear();
             Objects.Clear();
@@ -1445,6 +1498,7 @@ namespace Server.Envir
 
             while (Started)
             {
+                long tickStartStamp = Stopwatch.GetTimestamp();
                 Now = Time.Now;
                 loopCount++;
 
@@ -1539,6 +1593,9 @@ namespace Server.Envir
                         }
                     }
 
+                    if (CurrentHost?.MapShards.HasAnyPendingCommands() == true)
+                        CurrentHost.MapShards.DrainAllPendingCommands(Now);
+
                     if (Now >= nextCount)
                     {
                         if ((Session?.Backend == null || !Session.Backend.SupportsIncrementalDeltas) && Now >= DBTime && !Saving)
@@ -1602,8 +1659,19 @@ namespace Server.Envir
 
                         CheckGuildWars();
 
-                        foreach (KeyValuePair<MapInfo, Map> pair in Maps)
-                            pair.Value.Process();
+                        if (CurrentHost?.MapShards.ShardCount > 0)
+                        {
+                            CurrentHost.MapShards.TickAllShardsAsync(
+                                Now,
+                                Config.EnableMapShardParallelism,
+                                Config.MapShardWorkerCount,
+                                CancellationToken.None).GetAwaiter().GetResult();
+                        }
+                        else
+                        {
+                            foreach (KeyValuePair<MapInfo, Map> pair in Maps)
+                                pair.Value.Process();
+                        }
 
                         foreach (var instance in Instances)
                         {
@@ -1615,7 +1683,8 @@ namespace Server.Envir
 
                                 foreach (KeyValuePair<MapInfo, Map> pair in instance.Value[instanceSequence])
                                 {
-                                    pair.Value.Process();
+                                    if (CurrentHost?.MapShards.ShardCount == 0)
+                                        pair.Value.Process();
 
                                     if (pair.Value.InstanceExpiry != DateTime.MinValue && pair.Value.InstanceExpiry < Now)
                                     {
@@ -1679,6 +1748,16 @@ namespace Server.Envir
                     previousLoopBytesReceived = bytesReceived;
                     previousLoopBytesSent = bytesSent;
                     bool hasRemainingActiveObjects = lastindex >= 0;
+                    double tickMs = Stopwatch.GetElapsedTime(tickStartStamp).TotalMilliseconds;
+                    CurrentHost?.Telemetry.RecordTick(
+                        tickMs,
+                        Connections.Count,
+                        Players.Count,
+                        Maps.Count,
+                        CurrentHost.MapShards.ShardCount,
+                        ActiveObjects.Count,
+                        TotalBytesReceived,
+                        TotalBytesSent);
 
                     if (Config.IdleLoopSleepMs > 0 && !hasTraffic && !hasRemainingActiveObjects && (NewConnections == null || NewConnections.IsEmpty))
                     {
@@ -4343,6 +4422,8 @@ namespace Server.Envir
             CreateSpawns(map.Instance, map.InstanceSequence, map.Info);
             CreateQuestRegions(map.Instance, map.InstanceSequence, map.Info);
 
+            CurrentHost?.MapShards.GetOrCreateShard(map);
+
             var scope = map.Instance == null
                 ? $"{map.Info.Description} [{map.Info.FileName}]"
                 : $"{map.Info.Description} [{map.Instance.Name}:{map.InstanceSequence}:{map.Info.FileName}]";
@@ -4455,6 +4536,8 @@ namespace Server.Envir
                         continue;
                     }
                 }
+
+                CurrentHost?.MapShards.RemoveShard(map);
             }
 
             RemoveSpawns(instance, instanceSequence);

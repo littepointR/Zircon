@@ -203,11 +203,18 @@ namespace Server.Envir
                 return;
             }
 
+            int incomingCount = ReceiveList.Count;
+            if (incomingCount > 0)
+                SEnvir.Telemetry?.AddPacketsReceived(incomingCount);
+
             base.Process();
         }
 
         public override void Enqueue(Packet p)
         {
+            if (p != null)
+                SEnvir.Telemetry?.AddPacketsSent();
+
             base.Enqueue(p);
 
             if (p == null || !p.ObserverPacket) return;

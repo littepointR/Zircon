@@ -1,5 +1,21 @@
 namespace ServerAdmin.Services;
 
+public sealed record ServerCoreRuntimeMetricsDto(
+    string WorldId,
+    double UptimeSeconds,
+    double TicksPerSecond,
+    double TickP50Ms,
+    double TickP95Ms,
+    double TickP99Ms,
+    int ConnectionsActive,
+    int PlayersOnline,
+    int MapsLoaded,
+    int MapShardsActive,
+    int ActiveObjects,
+    long AoiQueriesTotal,
+    long CrossMapTransfersTotal,
+    double GcHeapMb);
+
 public sealed record ServerTelemetrySnapshot(
     DateTime TimestampUtc,
     bool PostgresConnected,
@@ -21,7 +37,8 @@ public sealed record ServerTelemetrySnapshot(
     int LocalizationCount,
     double ProcessMemoryMb,
     string DatabaseSizePretty,
-    string LastError = null);
+    string LastError = null,
+    ServerCoreRuntimeMetricsDto Runtime = null);
 
 public sealed record ColumnDescriptor(
     string Name,

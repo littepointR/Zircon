@@ -2656,15 +2656,26 @@ namespace Server.Models
         {
             base.AddAllObjects();
 
-            int minX = Math.Max(0, CurrentLocation.X - Config.MaxViewRange);
-            int maxX = Math.Min(CurrentMap.Width - 1, CurrentLocation.X + Config.MaxViewRange);
-
-            for (int i = minX; i <= maxX; i++)
-                foreach (MapObject ob in CurrentMap.OrderedObjects[i])
+            if (CurrentMap?.SpatialIndex != null)
+            {
+                CurrentMap.SpatialIndex.ForEachObjectInRange(CurrentLocation, Config.MaxViewRange, ob =>
                 {
                     if (ob.IsNearBy(this))
                         AddNearBy(ob);
-                }
+                }, SEnvir.Telemetry);
+            }
+            else
+            {
+                int minX = Math.Max(0, CurrentLocation.X - Config.MaxViewRange);
+                int maxX = Math.Min(CurrentMap.Width - 1, CurrentLocation.X + Config.MaxViewRange);
+
+                for (int i = minX; i <= maxX; i++)
+                    foreach (MapObject ob in CurrentMap.OrderedObjects[i])
+                    {
+                        if (ob.IsNearBy(this))
+                            AddNearBy(ob);
+                    }
+            }
 
             foreach (MapObject ob in NearByObjects)
             {
@@ -2684,11 +2695,48 @@ namespace Server.Models
                 }
             }
 
-
-            foreach (PlayerObject ob in SEnvir.Players)
+            if (CurrentMap?.SpatialIndex != null)
             {
-                if (ob.CanDataBeSeenBy(this))
-                    AddDataObject(ob);
+                AddDataObject(this);
+
+                if (Stats[Stat.PlayerTracker] > 0)
+                {
+                    foreach (PlayerObject ob in CurrentMap.Players)
+                    {
+                        if (ob.CanDataBeSeenBy(this))
+                            AddDataObject(ob);
+                    }
+                }
+
+                if (GroupMembers != null)
+                {
+                    foreach (PlayerObject ob in GroupMembers)
+                        if (ob.CanDataBeSeenBy(this))
+                            AddDataObject(ob);
+                }
+
+                var guildMembers = Character?.Account?.GuildMember?.Guild?.Members;
+                if (guildMembers != null)
+                {
+                    foreach (GuildMemberInfo gm in guildMembers)
+                    {
+                        PlayerObject ob = gm.Account?.Connection?.Player;
+                        if (ob != null && ob.CanDataBeSeenBy(this))
+                            AddDataObject(ob);
+                    }
+                }
+
+                PlayerObject partner = Character?.Partner?.Player;
+                if (partner != null && partner.CanDataBeSeenBy(this))
+                    AddDataObject(partner);
+            }
+            else
+            {
+                foreach (PlayerObject ob in SEnvir.Players)
+                {
+                    if (ob.CanDataBeSeenBy(this))
+                        AddDataObject(ob);
+                }
             }
         }
         public override void RemoveAllObjects()

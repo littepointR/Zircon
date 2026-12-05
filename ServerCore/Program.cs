@@ -2,7 +2,11 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using OpenTelemetry.Metrics;
+using OpenTelemetry.Resources;
+using OpenTelemetry.Trace;
 using Server.Envir;
+using Server.Runtime;
 using System;
 using System.Reflection;
 using System.Threading;
@@ -28,7 +32,27 @@ namespace Server
                 options.ShutdownTimeout = TimeSpan.FromSeconds(30);
             });
 
+            builder.Services.AddZirconWorldHost(o =>
+            {
+                o.WorldId = Environment.GetEnvironmentVariable("ZIRCON_WORLD_ID") ?? "zircon-main";
+            });
+
+            bool enableOtlp = !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("OTEL_EXPORTER_OTLP_ENDPOINT"));
+            var otel = builder.Services.AddOpenTelemetry()
+                .ConfigureResource(r => r.AddService("Zircon.ServerCore"))
+                .WithMetrics(m =>
+                {
+                    m.AddMeter(ServerTelemetry.MeterName);
+                    if (enableOtlp) m.AddOtlpExporter();
+                })
+                .WithTracing(t =>
+                {
+                    t.AddSource(ServerTelemetry.ActivitySourceName);
+                    if (enableOtlp) t.AddOtlpExporter();
+                });
+
             builder.Services.AddHostedService<ZirconServerHostedService>();
+            builder.Services.AddHostedService<RuntimeObservabilityHttpService>();
 
             using IHost host = builder.Build();
             await host.RunAsync();
@@ -36,6 +60,7 @@ namespace Server
     }
 
     internal sealed class ZirconServerHostedService(
+        ServerWorldHost worldHost,
         ILogger<ZirconServerHostedService> logger,
         IHostApplicationLifetime lifetime) : BackgroundService
     {
@@ -59,6 +84,7 @@ namespace Server
                 if (!string.IsNullOrWhiteSpace(envFlushMs) && int.TryParse(envFlushMs, out int parsedFlushMs) && parsedFlushMs > 0)
                     Config.PostgresFlushIntervalMs = parsedFlushMs;
 
+                SEnvir.AttachHost(worldHost);
                 logger.LogInformation("Database provider configured: {DatabaseProvider}", Config.DatabaseProvider);
 
                 try
