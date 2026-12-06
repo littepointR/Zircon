@@ -31,7 +31,8 @@ namespace Server.Envir.Commands.Handler
 
         public virtual bool CommandExists(string command)
         {
-            return Commands.Exists(userCommand => userCommand.VALUE.Equals(command.ToUpper()));
+            string upper = command.ToUpper();
+            return Commands.Exists(userCommand => userCommand.Matches(upper));
         }
 
         public virtual void Handle(PlayerObject player, string[] input)
@@ -40,9 +41,9 @@ namespace Server.Envir.Commands.Handler
             {
                 string CommandInput = input[0].ToUpper();
 
-                ICommand command = Commands.Find(userCommand => userCommand.VALUE.Equals(CommandInput));
+                ICommand command = Commands.Find(userCommand => userCommand.Matches(CommandInput));
                 if (command == null)
-                    throw new UserCommandException(string.Format("Command @{0} does not exist.", CommandInput));
+                    throw new UserCommandException(string.Format(player.Connection.Language.CommandNotFound, CommandInput));
 
                 if (command is AbstractParameterizedCommand<CommandType>)
                     (command as AbstractParameterizedCommand<CommandType>).Action(player, input);

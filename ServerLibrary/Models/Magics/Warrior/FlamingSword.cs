@@ -26,7 +26,7 @@ namespace Server.Models.Magics
                 CanFlamingSword = false;
                 Player.Enqueue(new S.MagicToggle { Magic = Type, CanUse = CanFlamingSword });
 
-                Player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ChargeExpire, Magic.Info.Name), MessageType.System);
+                Player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ChargeExpire, con.Localize(Magic.Info)), MessageType.System);
             }
         }
 
@@ -39,7 +39,7 @@ namespace Server.Models.Magics
 
             if (CanFlamingSword)
             {
-                Player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ChargeFail, Magic.Info.Name), MessageType.System);
+                Player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ChargeFail, con.Localize(Magic.Info)), MessageType.System);
             }
             else
             {

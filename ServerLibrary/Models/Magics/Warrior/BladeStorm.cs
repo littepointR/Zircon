@@ -27,7 +27,7 @@ namespace Server.Models.Magics
                 CanBladeStorm = false;
                 Player.Enqueue(new S.MagicToggle { Magic = MagicType.BladeStorm, CanUse = CanBladeStorm });
 
-                Player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ChargeExpire, Magic.Info.Name), MessageType.System);
+                Player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ChargeExpire, con.Localize(Magic.Info)), MessageType.System);
             }
         }
 
@@ -40,7 +40,7 @@ namespace Server.Models.Magics
 
             if (CanBladeStorm)
             {
-                Player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ChargeFail, Magic.Info.Name), MessageType.System);
+                Player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ChargeFail, con.Localize(Magic.Info)), MessageType.System);
             }
             else
             {

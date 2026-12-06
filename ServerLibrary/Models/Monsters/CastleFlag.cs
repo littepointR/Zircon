@@ -73,7 +73,7 @@ namespace Server.Models.Monsters
             if (Target == null && Contester != null)
             {
                 foreach (SConnection con in SEnvir.Connections)
-                    con.ReceiveChat(string.Format(con.Language.ConquestNotTakingFlag, Contester.GuildName, War.Castle.Name), MessageType.System);
+                    con.ReceiveChat(string.Format(con.Language.ConquestNotTakingFlag, Contester.GuildName, con.Localize(War.Castle)), MessageType.System);
 
                 Contester = null;
                 ContesterTime = DateTime.MaxValue;
@@ -130,7 +130,7 @@ namespace Server.Models.Monsters
                 ContesterTime = SEnvir.Now.Add(ContesterDelay);
 
                 foreach (SConnection con in SEnvir.Connections)
-                    con.ReceiveChat(string.Format(con.Language.ConquestTakingFlag, Contester.GuildName, War.Castle.Name, _takeDuration), MessageType.System);
+                    con.ReceiveChat(string.Format(con.Language.ConquestTakingFlag, Contester.GuildName, con.Localize(War.Castle), _takeDuration), MessageType.System);
 
                 return;
             }
@@ -157,7 +157,7 @@ namespace Server.Models.Monsters
                         ContesterTime = SEnvir.Now.Add(ContesterDelay);
 
                         foreach (SConnection con in SEnvir.Connections)
-                            con.ReceiveChat(string.Format(con.Language.ConquestPreventingFlag, player.Character.Account.GuildMember.Guild.GuildName, Contester.GuildName, War.Castle.Name), MessageType.System);
+                            con.ReceiveChat(string.Format(con.Language.ConquestPreventingFlag, player.Character.Account.GuildMember.Guild.GuildName, Contester.GuildName, con.Localize(War.Castle)), MessageType.System);
 
                         return;
                     }
@@ -170,7 +170,7 @@ namespace Server.Models.Monsters
                 if (!contestGuildNear)
                 {
                     foreach (SConnection con in SEnvir.Connections)
-                        con.ReceiveChat(string.Format(con.Language.ConquestNotTakingFlag, Contester.GuildName, War.Castle.Name), MessageType.System);
+                        con.ReceiveChat(string.Format(con.Language.ConquestNotTakingFlag, Contester.GuildName, con.Localize(War.Castle)), MessageType.System);
 
                     Contester = null;
                     ContesterTime = DateTime.MaxValue;
@@ -182,7 +182,7 @@ namespace Server.Models.Monsters
                     var difference = (ContesterTime - SEnvir.Now).Seconds;
 
                     foreach (SConnection con in SEnvir.Connections)
-                        con.ReceiveChat(string.Format(con.Language.ConquestTakingFlag, Contester.GuildName, War.Castle.Name, difference), MessageType.System);
+                        con.ReceiveChat(string.Format(con.Language.ConquestTakingFlag, Contester.GuildName, con.Localize(War.Castle), difference), MessageType.System);
                 }
             }
 
@@ -198,7 +198,7 @@ namespace Server.Models.Monsters
             Contester.Castle = War.Castle;
 
             foreach (SConnection con in SEnvir.Connections)
-                con.ReceiveChat(string.Format(con.Language.ConquestCapture, Contester.GuildName, War.Castle.Name), MessageType.System);
+                con.ReceiveChat(string.Format(con.Language.ConquestCapture, Contester.GuildName, con.Localize(War.Castle)), MessageType.System);
 
             SEnvir.Broadcast(new S.GuildCastleInfo
             {

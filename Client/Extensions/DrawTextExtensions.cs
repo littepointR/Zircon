@@ -40,100 +40,71 @@ namespace Client.Extensions
         public static List<ButtonInfo> GetWordRegionsNew(string text, Font font, TextFormatFlags flags, int width, int index, int length)
         {
             List<ButtonInfo> regions = new List<ButtonInfo>();
+            if (string.IsNullOrEmpty(text) || length <= 0 || index < 0 || index >= text.Length)
+                return regions;
 
             float rasterScale = Math.Max(1F, CEnvir.Target?.TextRasterScale ?? 1F);
             using Font rasterFont = RenderingPipelineManager.CreatePixelFont(font, rasterScale);
-            Size measureBounds = new Size(
-                Math.Max(1, (int)Math.Ceiling(width * rasterScale)),
-                Math.Max(1, (int)Math.Ceiling(9999 * rasterScale)));
+            int proposedWidth = Math.Max(1, (int)Math.Ceiling(width * rasterScale));
+            int proposedHeight = Math.Max(1, (int)Math.Ceiling(9999 * rasterScale));
+            Size measureBounds = new Size(proposedWidth, proposedHeight);
 
             Size Measure(string value) => RenderingPipelineManager.MeasureText(value, rasterFont, measureBounds, flags);
             int ToLogicalPosition(int value) => (int)Math.Round(value / rasterScale, MidpointRounding.AwayFromZero);
             int ToLogicalLength(int value) => (int)Math.Ceiling(value / rasterScale);
 
             Size tSize = Measure("A");
-            int physicalLineHeight = tSize.Height;
+            int physicalLineHeight = SkiaTextRenderer.GetLineHeight(rasterFont);
             int h = ToLogicalLength(physicalLineHeight);
-            int leading = tSize.Width - (Measure("AA").Width - tSize.Width);
+            int leading = Math.Max(0, tSize.Width - (Measure("AA").Width - tSize.Width));
 
-            int lineStart = 0;
-            int lastHeight = physicalLineHeight;
+            float overhangPadding = flags.HasFlag(TextFormatFlags.NoPadding) ? 0F : Math.Max(2F, rasterFont.SizeInPixels * 0.2F);
+            float wrapWidth = Math.Max(1F, proposedWidth - overhangPadding);
+            List<SkiaTextRenderer.WrappedLineInfo> wrappedLines = SkiaTextRenderer.LayoutLines(
+                text,
+                rasterFont,
+                wrapWidth,
+                flags | TextFormatFlags.NoPrefix);
 
-            Regex regex = new Regex(@"(?<Words>\S+)", RegexOptions.Compiled);
-
-            MatchCollection matches = regex.Matches(text);
-
-            List<CharacterRange> ranges = new List<CharacterRange>();
-
-            foreach (Match match in matches)
-                ranges.Add(new CharacterRange(match.Index, match.Length));
-
-            ButtonInfo currentInfo = null;
-
-            //If Word Wrap enabled.
-            foreach (CharacterRange range in ranges)
+            int targetEnd = Math.Min(text.Length, index + length);
+            for (int lineIdx = 0; lineIdx < wrappedLines.Count; lineIdx++)
             {
-                int height = Measure(text.Substring(0, range.First + range.Length)).Height;
+                SkiaTextRenderer.WrappedLineInfo line = wrappedLines[lineIdx];
+                if (line.Text.Length == 0)
+                    continue;
 
-                if (range.First >= index + length) break;
+                int lineEnd = Math.Min(text.Length, line.StartIndex + line.Text.Length);
+                if (lineEnd <= index)
+                    continue;
+                if (line.StartIndex >= targetEnd)
+                    break;
 
-                if (height > lastHeight)
+                int segStart = Math.Max(line.StartIndex, index);
+                int segEnd = Math.Min(lineEnd, targetEnd);
+                if (segEnd <= segStart)
+                    continue;
+
+                int physicalX = 0;
+                if (segStart > line.StartIndex)
                 {
-                    lineStart = range.First; // New Line was formed record from start.
-                    lastHeight = height;
-
-                    //This Word is on a new line and therefore must start at 0.
-                    //We do NOT know its length on this new line but since its on a new line it will be easy to measure.
-
-                    if (range.First >= index)
-                    {
-                        //We need to capture this word
-                        //It needs to be a new Rectangle.
-                        Rectangle region = new Rectangle
-                        {
-                            X = 0,
-                            Y = ToLogicalPosition(height - physicalLineHeight),
-                            Width = ToLogicalLength(Measure(text.Substring(range.First, range.Length)).Width),
-                            Height = h,
-                        };
-                        currentInfo = new ButtonInfo { Region = region, Index = range.First, Length = range.Length };
-                        regions.Add(currentInfo);
-                    }
+                    int measuredPrefix = Measure(text.Substring(line.StartIndex, segStart - line.StartIndex)).Width;
+                    physicalX = Math.Max(0, measuredPrefix - leading);
                 }
-                else
+
+                Rectangle region = new Rectangle
                 {
-                    //it is on the same Line IT Must be able to contain ALL of the letters. (Word Wrap)
-                    //just need to know the length of the word and the Length of the start of the line to the start of the word
+                    X = ToLogicalPosition(physicalX),
+                    Y = ToLogicalPosition(lineIdx * physicalLineHeight),
+                    Width = ToLogicalLength(Measure(text.Substring(segStart, segEnd - segStart)).Width),
+                    Height = h,
+                };
 
-                    if (range.First >= index)
-                    {
-                        if (currentInfo == null)
-                        {
-                            int physicalX = Measure(text.Substring(lineStart, range.First - lineStart)).Width;
-                            if (physicalX > 0)
-                                physicalX -= leading;
-
-                            Rectangle region = new Rectangle
-                            {
-                                X = ToLogicalPosition(physicalX),
-                                Y = ToLogicalPosition(height - physicalLineHeight),
-                                Width = ToLogicalLength(Measure(text.Substring(range.First, range.Length)).Width),
-                                Height = h,
-                            };
-
-                            currentInfo = new ButtonInfo { Region = region, Index = range.First, Length = range.Length };
-                            regions.Add(currentInfo);
-                        }
-                        else
-                        {
-                            //Measure Current.Index to range.First + Length
-                            currentInfo.Length = range.First + range.Length - currentInfo.Index;
-                            currentInfo.Region.Width = ToLogicalLength(Measure(text.Substring(currentInfo.Index, currentInfo.Length)).Width);
-                        }
-                        //We need to capture this word.
-                        //ADD to any previous rects otherwise create new ?
-                    }
-                }
+                regions.Add(new ButtonInfo
+                {
+                    Region = region,
+                    Index = segStart,
+                    Length = segEnd - segStart
+                });
             }
 
             return regions;

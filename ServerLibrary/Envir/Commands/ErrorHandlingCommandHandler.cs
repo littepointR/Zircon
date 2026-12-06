@@ -33,7 +33,7 @@ namespace Server.Envir.Commands
                 }
                 else
                 {
-                    player.Connection.ReceiveChat(string.Format("Command @{0} does not exist.", commandIdentifier), MessageType.System);
+                    player.Connection.ReceiveChat(string.Format(player.Connection.Language.CommandNotFound, commandIdentifier), MessageType.System);
                 }
             }
             catch (UserCommandException exception)
@@ -48,7 +48,7 @@ namespace Server.Envir.Commands
             catch (Exception exception)
             {
                 SEnvir.Log("FatalCommandError [" + player.Name + "]: " + exception.Message);
-                player.Connection.ReceiveChat("FatalCommandError: The error has been logged. Contact an admin.", MessageType.System);
+                player.Connection.ReceiveChat(player.Connection.Language.CommandFatalError, MessageType.System);
             }
         }
     }

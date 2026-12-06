@@ -7,6 +7,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -20,6 +21,37 @@ namespace Library.Persistence
     {
         private static readonly byte[] Magic = "ZSNP"u8.ToArray();
         private const int CurrentFormatVersion = 1;
+        private static readonly ConditionalWeakTable<ADBCollection, Dictionary<(int Index, string FieldName), string>> BaseLocalizationCache = new();
+
+        public static string NormalizeLocale(string locale)
+        {
+            if (string.IsNullOrWhiteSpace(locale))
+                return string.Empty;
+
+            string trimmed = locale.Trim();
+            switch (trimmed.ToUpperInvariant())
+            {
+                case "CHINESE":
+                case "ZH":
+                case "ZH-CN":
+                case "ZH_CN":
+                case "ZH-HANS":
+                case "简体中文":
+                    return "zh-CN";
+
+                case "ENGLISH":
+                case "EN":
+                case "EN-US":
+                case "EN_US":
+                    return "en-US";
+
+                default:
+                    return trimmed;
+            }
+        }
+
+        public static bool IsChineseLocale(string locale) =>
+            string.Equals(NormalizeLocale(locale), "zh-CN", StringComparison.OrdinalIgnoreCase);
 
         public static void Export(Session session, IReadOnlyList<LocalizationRecord> localizations, string outputPath)
         {
@@ -188,30 +220,80 @@ namespace Library.Persistence
             IReadOnlyList<LocalizationRecord> localizations,
             string locale)
         {
-            if (collections == null || localizations == null || localizations.Count == 0 || string.IsNullOrWhiteSpace(locale))
+            if (collections == null)
                 return 0;
 
+            string normalizedLocale = NormalizeLocale(locale);
             Dictionary<string, ADBCollection> byName = collections.Values
                 .Where(c => c.IsSystemCollection)
                 .ToDictionary(c => c.EntityType.Name, c => c, StringComparer.OrdinalIgnoreCase);
 
+            // Index objects per system collection for O(1) lookup during restore and apply.
+            Dictionary<ADBCollection, Dictionary<int, DBObject>> objectMaps = new(byName.Count);
+            Dictionary<ADBCollection, Dictionary<string, PropertyInfo>> propMaps = new(byName.Count);
+
+            foreach (ADBCollection collection in byName.Values)
+            {
+                Dictionary<int, DBObject> objByIndex = new();
+                foreach (DBObject obj in collection.EnumerateObjects())
+                    objByIndex[obj.Index] = obj;
+                objectMaps[collection] = objByIndex;
+                propMaps[collection] = new Dictionary<string, PropertyInfo>(StringComparer.Ordinal);
+
+                // Restore any previously overridden properties back to their original base values first.
+                if (BaseLocalizationCache.TryGetValue(collection, out Dictionary<(int Index, string FieldName), string> origMap))
+                {
+                    foreach (KeyValuePair<(int Index, string FieldName), string> prev in origMap)
+                    {
+                        if (!objByIndex.TryGetValue(prev.Key.Index, out DBObject obj)) continue;
+                        PropertyInfo prop = ResolveWritableStringProperty(collection.EntityType, propMaps[collection], prev.Key.FieldName);
+                        prop?.SetValue(obj, prev.Value);
+                    }
+                }
+            }
+
+            if (localizations == null || localizations.Count == 0 || string.IsNullOrEmpty(normalizedLocale))
+                return 0;
+
             int applied = 0;
             foreach (LocalizationRecord rec in localizations)
             {
-                if (!string.Equals(rec.Locale, locale, StringComparison.OrdinalIgnoreCase)) continue;
+                if (!string.Equals(NormalizeLocale(rec.Locale), normalizedLocale, StringComparison.OrdinalIgnoreCase)) continue;
                 if (!byName.TryGetValue(rec.EntityType, out ADBCollection collection)) continue;
+                if (!objectMaps[collection].TryGetValue(rec.EntityIndex, out DBObject obj)) continue;
 
-                DBObject obj = collection.EnumerateObjects().FirstOrDefault(x => x.Index == rec.EntityIndex);
-                if (obj == null) continue;
+                PropertyInfo prop = ResolveWritableStringProperty(collection.EntityType, propMaps[collection], rec.FieldName);
+                if (prop == null) continue;
 
-                PropertyInfo prop = collection.EntityType.GetProperty(rec.FieldName, BindingFlags.Public | BindingFlags.Instance);
-                if (prop == null || !prop.CanWrite || prop.PropertyType != typeof(string)) continue;
+                Dictionary<(int Index, string FieldName), string> origMap = BaseLocalizationCache.GetOrCreateValue(collection);
+                (int EntityIndex, string Name) cacheKey = (rec.EntityIndex, prop.Name);
+                if (!origMap.ContainsKey(cacheKey))
+                    origMap[cacheKey] = prop.GetValue(obj) as string;
 
                 prop.SetValue(obj, rec.Value);
                 applied++;
             }
 
             return applied;
+        }
+
+        private static PropertyInfo ResolveWritableStringProperty(
+            Type entityType,
+            Dictionary<string, PropertyInfo> cache,
+            string fieldName)
+        {
+            if (string.IsNullOrWhiteSpace(fieldName))
+                return null;
+
+            if (cache.TryGetValue(fieldName, out PropertyInfo cached))
+                return cached;
+
+            PropertyInfo prop = entityType.GetProperty(fieldName, BindingFlags.Public | BindingFlags.Instance | BindingFlags.IgnoreCase);
+            if (prop == null || !prop.CanWrite || prop.PropertyType != typeof(string))
+                prop = null;
+
+            cache[fieldName] = prop;
+            return prop;
         }
 
         private static List<(int Index, object[] Values)> RemapRows(

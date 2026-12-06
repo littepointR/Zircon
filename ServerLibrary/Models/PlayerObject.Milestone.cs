@@ -195,11 +195,11 @@ namespace Server.Models
                 Enqueue(new S.UserMilestones { Milestones = items });
                 SendChangeUpdate();
 
-                Connection.ReceiveChatWithObservers(con => $"Milestone reward claimed: {userMilestone.Info.Reward.ItemName} x{userMilestone.Info.RewardAmount}", MessageType.System);
+                Connection.ReceiveChatWithObservers(con => string.Format(con.Language.MilestoneRewardClaimed, con.Localize(userMilestone.Info.Reward), userMilestone.Info.RewardAmount), MessageType.System);
             }
             else
             {
-                Connection.ReceiveChatWithObservers(con => string.Format("Not enough inventory space to claim milestone reward."), MessageType.System);
+                Connection.ReceiveChatWithObservers(con => con.Language.MilestoneRewardNoSpace, MessageType.System);
             }
         }
 

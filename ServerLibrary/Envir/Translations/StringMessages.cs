@@ -362,5 +362,58 @@ namespace Server.Envir
         public abstract string FameNeedSpace { get; set; }
         public abstract string CraftingCannotStart { get; set; }
         public abstract string CraftingInterrupted { get; set; }
+
+        [ConfigSection("Localization")]
+        public abstract string CommandNotFound { get; set; }
+        public abstract string CommandFatalError { get; set; }
+        public abstract string GroupRecallNoAbility { get; set; }
+        public abstract string ExtractionEnabled { get; set; }
+        public abstract string ExtractionLocked { get; set; }
+        public abstract string ExtractorNoWeapon { get; set; }
+        public abstract string ExtractorLockedHint { get; set; }
+        public abstract string ExtractorCannotExtract { get; set; }
+        public abstract string ExtractorCannotApply { get; set; }
+        public abstract string ExtractorWeaponNotMaxLevel { get; set; }
+        public abstract string ExtractorNoAddedStats { get; set; }
+        public abstract string ExtractorNoRefineStats { get; set; }
+        public abstract string NameChangeUnacceptable { get; set; }
+        public abstract string NameChangeAlreadySame { get; set; }
+        public abstract string NameChangeInUse { get; set; }
+        public abstract string CaptionChanged { get; set; }
+        public abstract string FishingNoBait { get; set; }
+        public abstract string FishingPerfectCatch { get; set; }
+        public abstract string SpellNotImplemented { get; set; }
+        public abstract string ItemUsedOnMap { get; set; }
+        public abstract string MonsterAppeared { get; set; }
+        public abstract string PlayerDiedExpWon { get; set; }
+        public abstract string NoOne { get; set; }
+        public abstract string MilestoneRewardClaimed { get; set; }
+        public abstract string MilestoneRewardNoSpace { get; set; }
+        public abstract string DollSuffix { get; set; }
+        public abstract string TimeOfDayCurrent { get; set; }
+        public abstract string TimeOfDayNext { get; set; }
+        public abstract string TimeOfDayAfter { get; set; }
+        public abstract string TimeOfDayDawn { get; set; }
+        public abstract string TimeOfDayDay { get; set; }
+        public abstract string TimeOfDayDusk { get; set; }
+        public abstract string TimeOfDayNight { get; set; }
+        public abstract string GuildLeaderRank { get; set; }
+        public abstract string GuildNewMemberRank { get; set; }
+        public abstract string MarketMailSender { get; set; }
+        public abstract string SystemMailSender { get; set; }
+        public abstract string MailSubjectListingCancelled { get; set; }
+        public abstract string MailSubjectListingSale { get; set; }
+        public abstract string MailSubjectItemPurchase { get; set; }
+        public abstract string MailSubjectCashShopGift { get; set; }
+        public abstract string MailBodyListingCancelledCollect { get; set; }
+        public abstract string MailBodyListingCancelledItemChanged { get; set; }
+        public abstract string MailBodyItemPurchaseCollect { get; set; }
+        public abstract string MailBodyCashShopGift { get; set; }
+        public abstract string MailBodyListingSale { get; set; }
+        public abstract string ItemPartTag { get; set; }
+        public abstract string ClassWarrior { get; set; }
+        public abstract string ClassWizard { get; set; }
+        public abstract string ClassTaoist { get; set; }
+        public abstract string ClassAssassin { get; set; }
     }
 }

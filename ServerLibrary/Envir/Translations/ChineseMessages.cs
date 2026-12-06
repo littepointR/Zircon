@@ -48,7 +48,7 @@ namespace Server.Envir.Translations
         public override string GroupRecallEnabled { get; set; } = "允许天地合一";
         public override string GroupRecallDisabled { get; set; } = "拒绝天地合一";
         public override string AlreadyFriended { get; set; } = "{0}已经在你的好友列表.";
-        public override string FriendStateChanged { get; set; } = "{0}是{1}.";
+        public override string FriendStateChanged { get; set; } = "{0}现在{1}";
 
         public override string NeedMaxLevel { get; set; } = "你需要低于{0}等级才能继续";
         public override string NeedLevel { get; set; } = "你需要达到{0}等级才能进入";
@@ -352,5 +352,57 @@ namespace Server.Envir.Translations
         public override string FameNeedSpace { get; set; } = "无法提升声望，你的背包空间不足。";
         public override string CraftingCannotStart { get; set; } = "无法制作该配方。请检查制作等级、金币、材料和背包空间。";
         public override string CraftingInterrupted { get; set; } = "制造被中断。";
+
+        public override string CommandNotFound { get; set; } = "命令 @{0} 不存在。";
+        public override string CommandFatalError { get; set; } = "严重命令错误：错误已记录，请联系管理员。";
+        public override string GroupRecallNoAbility { get; set; } = "你没有天地合一的能力。";
+        public override string ExtractionEnabled { get; set; } = "淬炼提取已解锁";
+        public override string ExtractionLocked { get; set; } = "淬炼提取已锁定";
+        public override string ExtractorNoWeapon { get; set; } = "你没有装备武器。";
+        public override string ExtractorLockedHint { get; set; } = "淬炼提取功能已锁定，请输入 @ExtractorLock 解锁后重试。";
+        public override string ExtractorCannotExtract { get; set; } = "无法从 {0} 中提取属性。";
+        public override string ExtractorCannotApply { get; set; } = "无法应用到 {0} 上。";
+        public override string ExtractorWeaponNotMaxLevel { get; set; } = "你的武器尚未达到满级。";
+        public override string ExtractorNoAddedStats { get; set; } = "你的武器没有任何附加属性。";
+        public override string ExtractorNoRefineStats { get; set; } = "你的武器没有任何精炼属性。";
+        public override string NameChangeUnacceptable { get; set; } = "角色名称不符合规范。";
+        public override string NameChangeAlreadySame { get; set; } = "你的角色名称已经是 {0}。";
+        public override string NameChangeInUse { get; set; } = "该角色名称已被使用。";
+        public override string CaptionChanged { get; set; } = "你的称号已更改为：{0}。";
+        public override string FishingNoBait { get; set; } = "鱼饵不足。";
+        public override string FishingPerfectCatch { get; set; } = "完美上钩！";
+        public override string SpellNotImplemented { get; set; } = "该技能尚未实现。";
+        public override string ItemUsedOnMap { get; set; } = "[{0}] 已在 {1} 使用。";
+        public override string MonsterAppeared { get; set; } = "{0} 出现了。";
+        public override string PlayerDiedExpWon { get; set; } = "{0} 阵亡并损失了 {1:##,##0} 点经验，{2} 获得了该经验。";
+        public override string NoOne { get; set; } = "无人";
+        public override string MilestoneRewardClaimed { get; set; } = "已领取里程碑奖励：{0} x{1}";
+        public override string MilestoneRewardNoSpace { get; set; } = "背包空间不足，无法领取里程碑奖励。";
+        public override string DollSuffix { get; set; } = "{0}的替身傀儡";
+        public override string TimeOfDayCurrent { get; set; } = "当前";
+        public override string TimeOfDayNext { get; set; } = "下一阶段";
+        public override string TimeOfDayAfter { get; set; } = "之后";
+        public override string TimeOfDayDawn { get; set; } = "黎明";
+        public override string TimeOfDayDay { get; set; } = "白天";
+        public override string TimeOfDayDusk { get; set; } = "黄昏";
+        public override string TimeOfDayNight { get; set; } = "夜晚";
+        public override string GuildLeaderRank { get; set; } = "会长";
+        public override string GuildNewMemberRank { get; set; } = "新成员";
+        public override string MarketMailSender { get; set; } = "寄售行";
+        public override string SystemMailSender { get; set; } = "系统";
+        public override string MailSubjectListingCancelled { get; set; } = "寄售已取消";
+        public override string MailSubjectListingSale { get; set; } = "寄售成交";
+        public override string MailSubjectItemPurchase { get; set; } = "购买物品";
+        public override string MailSubjectCashShopGift { get; set; } = "商城礼物";
+        public override string MailBodyListingCancelledCollect { get; set; } = "你取消了“{0}{1}”的寄售，由于无法直接接收，物品已通过邮件发送给你。";
+        public override string MailBodyListingCancelledItemChanged { get; set; } = "由于物品属性变更，你的寄售已被系统取消。";
+        public override string MailBodyItemPurchaseCollect { get; set; } = "你购买了“{0}{1}”，由于无法直接接收，物品已通过邮件发送给你。";
+        public override string MailBodyCashShopGift { get; set; } = "{0} 在商城向你赠送了一份礼物。";
+        public override string MailBodyListingSale { get; set; } = "你成功出售了一件物品\n\n买家: {0}\n物品: {1} x{2}\n单价: {3:#,##0}\n小计: {4:#,##0}\n\n手续费: {5:#,##0} ({6:p0})\n\n实际收入: {7:#,##0}";
+        public override string ItemPartTag { get; set; } = " - [碎片]";
+        public override string ClassWarrior { get; set; } = "战士";
+        public override string ClassWizard { get; set; } = "法师";
+        public override string ClassTaoist { get; set; } = "道士";
+        public override string ClassAssassin { get; set; } = "刺客";
     }
 }

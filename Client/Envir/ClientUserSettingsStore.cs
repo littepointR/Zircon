@@ -346,7 +346,7 @@ namespace Client.Envir
     public sealed class ClientSessionBackend : ISessionStorageBackend
     {
         private readonly string _dataDir;
-        private readonly string _locale;
+        private string _locale;
         private readonly string _settingsJsonPath;
         private IReadOnlyList<LocalizationRecord> _loadedLocalizations = Array.Empty<LocalizationRecord>();
         private IReadOnlyDictionary<Type, ADBCollection> _collections;
@@ -354,7 +354,7 @@ namespace Client.Envir
         public ClientSessionBackend(string dataDir, string locale)
         {
             _dataDir = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, dataDir));
-            _locale = locale;
+            _locale = SystemSnapshotCodec.NormalizeLocale(locale);
             _settingsJsonPath = Path.Combine(_dataDir, "ClientSettings.json");
         }
 
@@ -399,6 +399,12 @@ namespace Client.Envir
         public void ApplyActiveLocale(IReadOnlyDictionary<Type, ADBCollection> collections)
         {
             SystemSnapshotCodec.ApplyLocalizations(collections, _loadedLocalizations, _locale);
+        }
+
+        public void SetLocale(string locale, IReadOnlyDictionary<Type, ADBCollection> collections)
+        {
+            _locale = SystemSnapshotCodec.NormalizeLocale(locale);
+            ApplyActiveLocale(collections ?? _collections);
         }
 
         public void LoadUsers(Session session, IReadOnlyDictionary<Type, ADBCollection> collections)

@@ -1,4 +1,5 @@
 using Library;
+using Library.SystemModels;
 using Server.DBModels;
 using Server.Envir;
 using System;
@@ -384,9 +385,9 @@ namespace Server.Models
             if (!CanReceiveGroupLoot(this, item) || !GroupLoot.Items.Remove(item)) return;
 
             int resultItemIndex = item.Index;
-            string itemName = item.Info.ItemName;
+            ItemInfo itemInfo = item.Info;
             GainItem(item);
-            BroadcastGroupLootResult(resultItemIndex, itemName, Name, GroupLootVote.Pass);
+            BroadcastGroupLootResult(resultItemIndex, itemInfo, Name, GroupLootVote.Pass);
         }
 
         private void AwardAutomaticGroupLoot(UserItem item)
@@ -397,9 +398,9 @@ namespace Server.Models
                 if (GroupLoot.Share.Instant)
                 {
                     int itemIndex = item.Index;
-                    string itemName = item.Info.ItemName;
+                    ItemInfo itemInfo = item.Info;
                     ReturnInstantGroupLoot(item);
-                    BroadcastGroupLootResult(itemIndex, itemName, null, GroupLootVote.Pass);
+                    BroadcastGroupLootResult(itemIndex, itemInfo, null, GroupLootVote.Pass);
                 }
 
                 return;
@@ -481,12 +482,12 @@ namespace Server.Models
             else
             {
                 int itemIndex = item.Index;
-                string itemName = item.Info.ItemName;
+                ItemInfo itemInfo = item.Info;
 
                 if (GroupLoot.Share.Instant)
                     ReturnInstantGroupLoot(item);
 
-                BroadcastGroupLootResult(itemIndex, itemName, null, GroupLootVote.Pass);
+                BroadcastGroupLootResult(itemIndex, itemInfo, null, GroupLootVote.Pass);
             }
 
             GroupLoot.Share.Position++;
@@ -498,17 +499,17 @@ namespace Server.Models
             if (!GroupLoot.Share.Instant && !GroupLoot.Items.Remove(item)) return;
 
             int itemIndex = item.Index;
-            string itemName = item.Info.ItemName;
+            ItemInfo itemInfo = item.Info;
             string winnerName = winner.Name;
             GroupLoot.Share.AwardedWeight[winner.ObjectID] += item.Weight;
             winner.GainItem(item);
-            BroadcastGroupLootResult(itemIndex, itemName, winnerName, vote);
+            BroadcastGroupLootResult(itemIndex, itemInfo, winnerName, vote);
         }
 
-        private void BroadcastGroupLootResult(int itemIndex, string itemName, string winnerName, GroupLootVote vote)
+        private void BroadcastGroupLootResult(int itemIndex, ItemInfo itemInfo, string winnerName, GroupLootVote vote)
         {
             foreach (PlayerObject member in GroupMembers)
-                member.Enqueue(new S.GroupLootResult { ItemIndex = itemIndex, ItemName = itemName, Winner = winnerName, Vote = vote });
+                member.Enqueue(new S.GroupLootResult { ItemIndex = itemIndex, ItemName = member.Connection?.Localize(itemInfo) ?? itemInfo?.ItemName, Winner = winnerName, Vote = vote });
 
             BroadcastGroupLootUpdate();
         }

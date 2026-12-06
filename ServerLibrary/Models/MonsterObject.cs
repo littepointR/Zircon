@@ -2967,7 +2967,7 @@ namespace Server.Models
 
                         if (drop.Item.Rarity != Rarity.Common)
                         {
-                            owner.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.HarvestRare, MonsterInfo.MonsterName), MessageType.System);
+                            owner.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.HarvestRare, con.Localize(MonsterInfo)), MessageType.System);
                         }
 
                         drops.Add(item);
@@ -3014,7 +3014,7 @@ namespace Server.Models
 
                         if (item.Info.Rarity != Rarity.Common)
                         {
-                            owner.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.HarvestRare, MonsterInfo.MonsterName), MessageType.System);
+                            owner.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.HarvestRare, con.Localize(MonsterInfo)), MessageType.System);
                         }
 
                         drops.Add(item);

@@ -3,12 +3,27 @@ using Server.Envir.Commands.Command;
 using Server.Envir.Commands.Command.Player;
 using Server.Envir.Commands.Exceptions;
 using Server.Models;
+using System;
 
 namespace Server.Envir.Commands.Player
 {
-    abstract class AbstractToggleCompanion : AbstractCommand<IPlayerCommand>
+    abstract class AbstractToggleCompanion : AbstractCommand<IPlayerCommand>, ICommand
     {
         public override string VALUE => "ENABLELEVEL{0}";
+
+        bool ICommand.Matches(string upperCommand)
+        {
+            if (string.Equals(VALUE, upperCommand, StringComparison.Ordinal))
+                return true;
+
+            if (VALUE.StartsWith("ENABLELEVEL", StringComparison.Ordinal) &&
+                int.TryParse(VALUE.Substring(11), out int lvl))
+            {
+                return string.Equals($"宠物技能{lvl}", upperCommand, StringComparison.Ordinal);
+            }
+
+            return false;
+        }
 
         public override void Action(PlayerObject player)
         {

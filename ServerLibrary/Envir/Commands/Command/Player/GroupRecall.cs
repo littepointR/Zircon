@@ -11,7 +11,7 @@ namespace Server.Envir.Commands.Command.Player
         public override void Action(PlayerObject player)
         {
             if (player.Stats[Stat.RecallSet] <= 0)
-                throw new UserCommandException("You do not have the ability to recall.");
+                throw new UserCommandException(player.Connection.Language.GroupRecallNoAbility);
 
             if (player.GroupMembers == null)
                 throw new UserCommandException(player.Connection.Language.GroupNoGroup);
@@ -26,7 +26,7 @@ namespace Server.Envir.Commands.Command.Player
                 throw new UserCommandException(player.Connection.Language.GroupRecallMap);
 
             if (SEnvir.Now < player.Character.GroupRecallTime)
-                throw new UserCommandException(player.Connection.Language.GroupRecallDelay);
+                throw new UserCommandException(string.Format(player.Connection.Language.GroupRecallDelay, player.Connection.FormatDuration(player.Character.GroupRecallTime - SEnvir.Now, true)));
 
             foreach (PlayerObject member in player.GroupMembers)
             {

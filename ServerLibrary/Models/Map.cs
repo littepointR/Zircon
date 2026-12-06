@@ -488,12 +488,12 @@ namespace Server.Models
                     if (Info.Delay >= 1000000)
                     {
                         foreach (SConnection con in SEnvir.Connections)
-                            con.ReceiveChat($"{mob.MonsterInfo.MonsterName} has appeared.", MessageType.System);
+                            con.ReceiveChat(string.Format(con.Language.MonsterAppeared, con.Localize(mob.MonsterInfo)), MessageType.System);
                     }
                     else
                     {
                         foreach (SConnection con in SEnvir.Connections)
-                            con.ReceiveChat(string.Format(con.Language.BossSpawn, CurrentMap.Info.Description), MessageType.System);
+                            con.ReceiveChat(string.Format(con.Language.BossSpawn, con.Localize(CurrentMap.Info)), MessageType.System);
                     }
                 }
 
@@ -701,7 +701,7 @@ namespace Server.Models
 
                         if (!allowed)
                         {
-                            player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.NeedClass, movement.DestinationRegion.Map.RequiredClass.ToString()), MessageType.System);
+                            player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.NeedClass, con.Localize(movement.DestinationRegion.Map.RequiredClass)), MessageType.System);
 
                             break;
                         }
@@ -733,7 +733,7 @@ namespace Server.Models
                     {
                         if (player.GetItemCount(movement.NeedItem) == 0)
                         {
-                            player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.NeedItem, movement.NeedItem.ItemName), MessageType.System);
+                            player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.NeedItem, con.Localize(movement.NeedItem)), MessageType.System);
                             break;
                         }
 

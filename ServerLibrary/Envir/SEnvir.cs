@@ -1,5 +1,6 @@
 ﻿using Library;
 using Library.Network;
+using Library.Persistence;
 using Library.SystemModels;
 using MirDB;
 using Server.DBModels;
@@ -7,6 +8,7 @@ using Server.Envir.Commands;
 using Server.Envir.Commands.Handler;
 using Server.Envir.Events;
 using Server.Envir.Events.Triggers;
+using Server.Envir.Translations;
 using Server.Models;
 using Server.Runtime;
 using System;
@@ -419,6 +421,58 @@ namespace Server.Envir
             { TimeOfDay.Night,new TimeSpan(20, 0, 0) }
         };
 
+        private static Dictionary<string, Dictionary<(string EntityType, int EntityIndex, string FieldName), string>> _localizations = new(StringComparer.OrdinalIgnoreCase);
+
+        public static void LoadLocalizations(IEnumerable<LocalizationRecord> records)
+        {
+            Dictionary<string, Dictionary<(string EntityType, int EntityIndex, string FieldName), string>> map = new(StringComparer.OrdinalIgnoreCase);
+            int total = 0;
+
+            if (records != null)
+            {
+                foreach (LocalizationRecord rec in records)
+                {
+                    if (rec == null || string.IsNullOrWhiteSpace(rec.EntityType) || string.IsNullOrWhiteSpace(rec.FieldName) || string.IsNullOrEmpty(rec.Value))
+                        continue;
+
+                    string locale = SystemSnapshotCodec.NormalizeLocale(rec.Locale);
+                    if (string.IsNullOrEmpty(locale))
+                        continue;
+
+                    if (!map.TryGetValue(locale, out Dictionary<(string EntityType, int EntityIndex, string FieldName), string> localeMap))
+                    {
+                        localeMap = new Dictionary<(string EntityType, int EntityIndex, string FieldName), string>();
+                        map[locale] = localeMap;
+                    }
+
+                    localeMap[(rec.EntityType, rec.EntityIndex, rec.FieldName)] = rec.Value;
+                    total++;
+                }
+            }
+
+            _localizations = map;
+            Log($"Loaded {total} localization entries across {map.Count} locales.");
+        }
+
+        public static string Localize(string locale, DBObject obj, string fieldName, string fallback) =>
+            obj == null ? fallback : Localize(locale, obj.GetType().Name, obj.Index, fieldName, fallback);
+
+        public static string Localize(string locale, string entityType, int entityIndex, string fieldName, string fallback)
+        {
+            if (string.IsNullOrWhiteSpace(locale) || string.IsNullOrWhiteSpace(entityType) || string.IsNullOrWhiteSpace(fieldName))
+                return fallback;
+
+            string normalizedLocale = SystemSnapshotCodec.NormalizeLocale(locale);
+            if (_localizations.TryGetValue(normalizedLocale, out Dictionary<(string EntityType, int EntityIndex, string FieldName), string> entries) &&
+                entries.TryGetValue((entityType, entityIndex, fieldName), out string translated) &&
+                !string.IsNullOrEmpty(translated))
+            {
+                return translated;
+            }
+
+            return fallback;
+        }
+
         private static TimeOfDay _TimeOfDay;
         public static TimeOfDay TimeOfDay
         {
@@ -431,7 +485,11 @@ namespace Server.Envir
 
                 EventHandler.Process("TIMEOFDAY");
 
-                Broadcast(new S.TimeOfDayChanged { TimeOfDay = TimeOfDay, TimeOfDayLabel = GetDayCycleLabel() });
+                foreach (SConnection conn in Connections)
+                {
+                    if (conn.Stage == GameStage.Game || conn.Stage == GameStage.Observer)
+                        conn.Enqueue(new S.TimeOfDayChanged { TimeOfDay = TimeOfDay, TimeOfDayLabel = GetDayCycleLabel(conn) });
+                }
             }
         }
 
@@ -543,6 +601,11 @@ namespace Server.Envir
                 Assembly.GetAssembly(typeof(ItemInfo)), // returns assembly LibraryCore
                 Assembly.GetAssembly(typeof(AccountInfo)) // returns assembly ServerLibrary
             );
+
+            if (Session.Backend is ISystemDefinitionStore defStore)
+                LoadLocalizations(defStore.LoadLocalizations(null));
+            else
+                LoadLocalizations(Array.Empty<LocalizationRecord>());
 
             MapInfoList = Session.GetCollection<MapInfo>();
             InstanceInfoList = Session.GetCollection<InstanceInfo>();
@@ -1458,6 +1521,7 @@ namespace Server.Envir
 
             Maps.Clear();
             Instances.Clear();
+            _localizations.Clear();
             Objects.Clear();
             ActiveObjects.Clear();
             Players.Clear();
@@ -2140,7 +2204,7 @@ namespace Server.Envir
             TimeOfDay = newTimeOfDay;
         }
 
-        public static string GetDayCycleLabel()
+        public static string GetDayCycleLabel(SConnection conn = null)
         {
             DateTime now = Now;
             double realNowMin = now.TimeOfDay.TotalMinutes;
@@ -2225,11 +2289,21 @@ namespace Server.Envir
             static string Range(double s, double e)
                 => $"{T(s)}–{T(e - 1)}"; // inclusive visual end
 
+            StringMessages lang = conn?.Language ?? (StringMessages)ConfigReader.ConfigObjects[typeof(EnglishMessages)];
+            string FormatPhase(TimeOfDay tod) => tod switch
+            {
+                TimeOfDay.Dawn => lang.TimeOfDayDawn,
+                TimeOfDay.Day => lang.TimeOfDayDay,
+                TimeOfDay.Dusk => lang.TimeOfDayDusk,
+                TimeOfDay.Night => lang.TimeOfDayNight,
+                _ => tod.ToString()
+            };
+
             return
                 $"[##GAME_TIME##]\r\n\r\n" +
-                $"Current: {ordered[cur].Key} ({Range(curStart, curEnd)})\r\n\r\n" +
-                $"Next: {ordered[next].Key} ({Range(nextStart, nextEnd)})\r\n\r\n" +
-                $"After: {ordered[after].Key} ({Range(afterStart, afterEnd)})";
+                $"{lang.TimeOfDayCurrent}: {FormatPhase(ordered[cur].Key)} ({Range(curStart, curEnd)})\r\n\r\n" +
+                $"{lang.TimeOfDayNext}: {FormatPhase(ordered[next].Key)} ({Range(nextStart, nextEnd)})\r\n\r\n" +
+                $"{lang.TimeOfDayAfter}: {FormatPhase(ordered[after].Key)} ({Range(afterStart, afterEnd)})";
         }
 
         /// <summary>

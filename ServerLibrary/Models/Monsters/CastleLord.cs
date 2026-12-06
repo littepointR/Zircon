@@ -281,7 +281,7 @@ namespace Server.Models.Monsters
                 EXPOwner.Character.Account.GuildMember.Guild.Castle = War.Castle;
 
                 foreach (SConnection con in SEnvir.Connections)
-                    con.ReceiveChat(string.Format(con.Language.ConquestCapture, EXPOwner.Character.Account.GuildMember.Guild.GuildName, War.Castle.Name), MessageType.System);
+                    con.ReceiveChat(string.Format(con.Language.ConquestCapture, EXPOwner.Character.Account.GuildMember.Guild.GuildName, con.Localize(War.Castle)), MessageType.System);
 
                 SEnvir.Broadcast(new S.GuildCastleInfo
                 {

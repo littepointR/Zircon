@@ -7,6 +7,7 @@ using Client.Scenes.Views;
 using Client.UserModels;
 using Library;
 using Library.Network;
+using Library.Persistence;
 using Library.SystemModels;
 using MirDB;
 using Sentry;
@@ -55,6 +56,7 @@ namespace Client.Envir
         public static DBCollection<WindowSetting> WindowSettings;
         public static DBCollection<CastleInfo> CastleInfoList;
         public static MirDB.Session Session;
+        private static ClientSessionBackend _clientSessionBackend;
         public static string ClientSystemDatabaseVersion, ServerSystemDatabaseVersion;
         public static bool ClientSystemDatabaseExists;
 
@@ -96,17 +98,22 @@ namespace Client.Envir
 
         public static void LoadLanguage()
         {
-            switch (Config.Language.ToUpper())
-            {
-                case "ENGLISH":
-                    Language = (StringMessages)ConfigReader.ConfigObjects[typeof(EnglishMessages)];
-                    break;
-                case "CHINESE":
-                    Language = (StringMessages)ConfigReader.ConfigObjects[typeof(ChineseMessages)];
-                    break;
-            }
+            bool isChinese = SystemSnapshotCodec.IsChineseLocale(Config.Language);
+            Language = isChinese
+                ? (StringMessages)ConfigReader.ConfigObjects[typeof(ChineseMessages)]
+                : (StringMessages)ConfigReader.ConfigObjects[typeof(EnglishMessages)];
 
+            Functions.UseChineseTimeFormat = isChinese;
             ClientLocalization.Apply(Language);
+            ApplyDatabaseLocale(Config.Language);
+        }
+
+        public static void ApplyDatabaseLocale(string locale)
+        {
+            if (_clientSessionBackend == null || Session == null)
+                return;
+
+            _clientSessionBackend.SetLocale(locale, Session.GetAllCollections());
         }
 
         private static void A()
@@ -385,6 +392,7 @@ namespace Client.Envir
                 try
                 {
                     ClientSessionBackend clientBackend = new ClientSessionBackend(@".\Data\", Config.Language);
+                    _clientSessionBackend = clientBackend;
                     Session = new MirDB.Session(SessionMode.Users, clientBackend) { BackUp = false };
 
                     Session.Initialize(
@@ -392,7 +400,7 @@ namespace Client.Envir
                         Assembly.GetAssembly(typeof(WindowSetting))
                     );
 
-                    clientBackend.ApplyActiveLocale(Session.GetAllCollections());
+                    clientBackend.SetLocale(Config.Language, Session.GetAllCollections());
 
                     ClientSystemDatabaseVersion = Session.SystemDatabaseVersion;
                     ClientSystemDatabaseExists = Session.SystemDatabaseExists;

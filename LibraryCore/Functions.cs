@@ -616,18 +616,47 @@ namespace Library
             return (int)(angle / 22.5F);
         }
 
+        public static bool UseChineseTimeFormat { get; set; }
+
         /// <summary>
         /// Converts a TimeSpan into a human-readable string (e.g., "2 Hours 30 Minutes").
         /// </summary>
         /// <param name="time">The TimeSpan to convert.</param>
         /// <param name="details">If true, includes smaller time units (e.g., "2 Hours 30 Minutes").</param>
         /// <param name="small">If true, uses short labels (e.g., "2 Hrs" instead of "2 Hours").</param>
-        public static string ToString(TimeSpan time, bool details, bool small = false)
+        public static string ToString(TimeSpan time, bool details, bool small = false) =>
+            ToString(time, details, small, UseChineseTimeFormat);
+
+        public static string ToString(TimeSpan time, bool details, bool small, bool useChinese)
         {
             string textD = null;
             string textH = null;
             string textM = null;
             string textS = null;
+
+            if (useChinese)
+            {
+                if (time.Days > 0) textD = $"{time.Days}天";
+                if (time.Hours > 0) textH = $"{time.Hours}{(small ? "时" : "小时")}";
+                if (time.Minutes > 0) textM = $"{time.Minutes}{(small ? "分" : "分钟")}";
+                if (time.Seconds > 0) textS = $"{time.Seconds}秒";
+                else if (time.TotalSeconds > 0 && time.TotalSeconds < 1)
+                    textS = "不足1秒";
+
+                if (!details)
+                    return textD ?? textH ?? textM ?? textS ?? "0秒";
+
+                if (textD != null)
+                    return textD + (textH ?? textM ?? textS ?? string.Empty);
+
+                if (textH != null)
+                    return textH + (textM ?? textS ?? string.Empty);
+
+                if (textM != null)
+                    return textM + (textS ?? string.Empty);
+
+                return textS ?? "0秒";
+            }
 
             // Days
             if (time.Days >= 2) textD = $"{time.Days} {(small ? "Ds" : "Days")}";
@@ -752,36 +781,103 @@ namespace Library
 
         public static string BreakStringIntoLines(string input, int maxLineLength)
         {
-            // Split the input string into an array of words
-            string[] words = input.Split(' ');
+            if (string.IsNullOrWhiteSpace(input))
+                return string.Empty;
 
-            // Initialize variables
-            int currentLineLength = 0;
-            string result = "";
+            if (maxLineLength <= 0)
+                return input.Trim();
 
-            // Iterate through the words
-            foreach (string word in words)
+            StringBuilder result = new StringBuilder(input.Length + 8);
+            string[] paragraphs = input.Replace("\r\n", "\n").Split('\n');
+
+            for (int p = 0; p < paragraphs.Length; p++)
             {
-                // Check if adding the current word exceeds the maxLineLength limit
-                if (currentLineLength + word.Length + 1 <= maxLineLength)
+                if (p > 0)
+                    result.Append('\n');
+
+                string paragraph = paragraphs[p];
+                if (string.IsNullOrEmpty(paragraph))
+                    continue;
+
+                int currentColumns = 0;
+                int i = 0;
+                while (i < paragraph.Length)
                 {
-                    // Add the word and a space to the result
-                    result += word + " ";
-                    currentLineLength += word.Length + 1;
-                }
-                else
-                {
-                    // Start a new line and reset the line length
-                    result += "\n" + word + " ";
-                    currentLineLength = word.Length + 1;
+                    char c = paragraph[i];
+
+                    if (c == ' ')
+                    {
+                        if (currentColumns > 0 && currentColumns + 1 <= maxLineLength)
+                        {
+                            result.Append(' ');
+                            currentColumns += 1;
+                        }
+                        else if (currentColumns > 0)
+                        {
+                            result.Append('\n');
+                            currentColumns = 0;
+                        }
+                        i++;
+                        continue;
+                    }
+
+                    if (IsCjkOrFullWidth(c))
+                    {
+                        int charCols = 2;
+                        if (currentColumns > 0 && currentColumns + charCols > maxLineLength)
+                        {
+                            result.Append('\n');
+                            currentColumns = 0;
+                        }
+
+                        result.Append(c);
+                        currentColumns += charCols;
+                        i++;
+                        continue;
+                    }
+
+                    // Gather contiguous non-space ASCII/symbol token to wrap at word boundaries when possible.
+                    int wordStart = i;
+                    int wordCols = 0;
+                    while (i < paragraph.Length && paragraph[i] != ' ' && !IsCjkOrFullWidth(paragraph[i]))
+                    {
+                        wordCols += 1;
+                        i++;
+                    }
+
+                    string word = paragraph.Substring(wordStart, i - wordStart);
+                    if (currentColumns > 0 && currentColumns + wordCols > maxLineLength)
+                    {
+                        result.Append('\n');
+                        currentColumns = 0;
+                    }
+
+                    if (wordCols <= maxLineLength)
+                    {
+                        result.Append(word);
+                        currentColumns += wordCols;
+                    }
+                    else
+                    {
+                        foreach (char wc in word)
+                        {
+                            if (currentColumns + 1 > maxLineLength && currentColumns > 0)
+                            {
+                                result.Append('\n');
+                                currentColumns = 0;
+                            }
+                            result.Append(wc);
+                            currentColumns += 1;
+                        }
+                    }
                 }
             }
 
-            // Trim any leading or trailing whitespace
-            result = result.Trim();
-
-            return result;
+            return result.ToString().Trim();
         }
+
+        private static bool IsCjkOrFullWidth(char ch) =>
+            ch >= 0x2E80 && (ch <= 0x9FFF || (ch >= 0xF900 && ch <= 0xFAFF) || (ch >= 0xFE30 && ch <= 0xFE4F) || (ch >= 0xFF00 && ch <= 0xFFEF));
 
         public static void Shuffle<T>(this IList<T> list, int seed)
         {

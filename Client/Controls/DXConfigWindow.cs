@@ -3,6 +3,7 @@ using Shared.Rendering;
 using Client.Scenes;
 using Client.UserModels;
 using Library;
+using Library.Persistence;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -107,7 +108,7 @@ namespace Client.Controls
             SmoothMoveCheckBox.Checked = Config.SmoothMove;
             ClipMouseCheckBox.Checked = Config.ClipMouse;
             DebugLabelCheckBox.Checked = Config.DebugLabel;
-            LanguageComboBox.ListBox.SelectItem(Config.Language);
+            LanguageComboBox.ListBox.SelectItem(SystemSnapshotCodec.IsChineseLocale(Config.Language) ? "Chinese" : "English");
             RenderingPipelineComboBox.ListBox.SelectItem(Config.RenderingPipeline);
             WindowScaleComboBox.ListBox.SelectItem(Config.WindowScalePercent);
             UIScaleComboBox.ListBox.SelectItem(Config.UIScalePercent);
@@ -588,7 +589,7 @@ namespace Client.Controls
                 new DXListBoxItem
                 {
                     Parent = LanguageComboBox.ListBox,
-                    Label = { Text = language },
+                    Label = { Text = string.Equals(language, "Chinese", StringComparison.OrdinalIgnoreCase) ? "简体中文" : language },
                     Item = language
                 };
             displayUsabilitySection.AddControl(CEnvir.Language.CommonControlConfigWindowGraphicsTabLanguageLabel, LanguageComboBox);

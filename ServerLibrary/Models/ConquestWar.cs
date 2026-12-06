@@ -26,7 +26,7 @@ namespace Server.Models
         public void StartWar()
         {
             foreach (SConnection con in SEnvir.Connections)
-                con.ReceiveChat(string.Format(con.Language.ConquestStarted, Castle.Name), MessageType.System);
+                con.ReceiveChat(string.Format(con.Language.ConquestStarted, con.Localize(Castle)), MessageType.System);
 
 
             Map = SEnvir.GetMap(Castle.Map);
@@ -63,7 +63,7 @@ namespace Server.Models
         public void EndWar()
         {
             foreach (SConnection con in SEnvir.Connections)
-                con.ReceiveChat(string.Format(con.Language.ConquestFinished, Castle.Name), MessageType.System);
+                con.ReceiveChat(string.Format(con.Language.ConquestFinished, con.Localize(Castle)), MessageType.System);
 
             Ended = true;
 
@@ -89,7 +89,7 @@ namespace Server.Models
             if (ownerGuild != null)
             {
                 foreach (SConnection con in SEnvir.Connections)
-                    con.ReceiveChat(string.Format(con.Language.ConquestOwner, ownerGuild.GuildName, Castle.Name), MessageType.System);
+                    con.ReceiveChat(string.Format(con.Language.ConquestOwner, ownerGuild.GuildName, con.Localize(Castle)), MessageType.System);
 
                 UserConquest conquest = SEnvir.UserConquestList.Binding.FirstOrDefault(x => x.Castle == Castle && x.Castle == ownerGuild?.Castle);
 

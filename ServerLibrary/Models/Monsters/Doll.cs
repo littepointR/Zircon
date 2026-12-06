@@ -128,14 +128,15 @@ namespace Server.Models.Monsters
                 case ObjectType.Player:
                     {
                         var name = DollTarget?.Name;
-                        packet.CustomName = $"{name} Doll";
+                        packet.CustomName = string.Format(ob.Connection.Language.DollSuffix, name);
 
                         return packet;
                     }
                 case ObjectType.Monster:
                     {
-                        var name = (DollTarget as MonsterObject)?.MonsterInfo.MonsterName;
-                        packet.CustomName = $"{name} Doll";
+                        var monster = DollTarget as MonsterObject;
+                        var name = ob.Connection.Localize(monster?.MonsterInfo);
+                        packet.CustomName = string.Format(ob.Connection.Language.DollSuffix, name);
 
                         return packet;
                     }

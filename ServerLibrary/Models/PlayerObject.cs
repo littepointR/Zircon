@@ -597,7 +597,7 @@ namespace Server.Models
 
                 if (item.ExpireTime > TimeSpan.Zero) continue;
 
-                Connection.ReceiveChatWithObservers(con => string.Format(con.Language.Expired, item.Info.ItemName), MessageType.System);
+                Connection.ReceiveChatWithObservers(con => string.Format(con.Language.Expired, con.Localize(item.Info)), MessageType.System);
 
                 RemoveItem(item);
                 Equipment[i] = null;
@@ -624,7 +624,7 @@ namespace Server.Models
 
                 if (item.ExpireTime > TimeSpan.Zero) continue;
 
-                Connection.ReceiveChatWithObservers(con => string.Format(con.Language.Expired, item.Info.ItemName), MessageType.System);
+                Connection.ReceiveChatWithObservers(con => string.Format(con.Language.Expired, con.Localize(item.Info)), MessageType.System);
 
                 RemoveItem(item);
                 Inventory[i] = null;
@@ -652,7 +652,7 @@ namespace Server.Models
 
                     if (item.ExpireTime > TimeSpan.Zero) continue;
 
-                    Connection.ReceiveChatWithObservers(con => string.Format(con.Language.Expired, item.Info.ItemName), MessageType.System);
+                    Connection.ReceiveChatWithObservers(con => string.Format(con.Language.Expired, con.Localize(item.Info)), MessageType.System);
 
                     RemoveItem(item);
                     Companion.Inventory[i] = null;
@@ -677,7 +677,7 @@ namespace Server.Models
 
                     if (item.ExpireTime > TimeSpan.Zero) continue;
 
-                    Connection.ReceiveChatWithObservers(con => string.Format(con.Language.Expired, item.Info.ItemName), MessageType.System);
+                    Connection.ReceiveChatWithObservers(con => string.Format(con.Language.Expired, con.Localize(item.Info)), MessageType.System);
 
                     RemoveItem(item);
                     Companion.Equipment[i] = null;
@@ -839,7 +839,7 @@ namespace Server.Models
 
                 DayTime = SEnvir.DayTime,
                 TimeOfDay = SEnvir.TimeOfDay,
-                TimeOfDayLabel = SEnvir.GetDayCycleLabel(),
+                TimeOfDayLabel = SEnvir.GetDayCycleLabel(Connection),
 
                 AllowGroup = Character.Account.AllowGroup,
                 AllowTrade = Character.Account.AllowTrade,
@@ -1561,8 +1561,14 @@ namespace Server.Models
                 if (item == null)
                     continue;
 
-                string token = $"[{item.Info.ItemName}]";
+                string localizedToken = $"[{Connection.Localize(item.Info)}]";
+                string token = localizedToken;
                 int tokenIndex = text.IndexOf(token, linkSearchIndex, StringComparison.Ordinal);
+                if (tokenIndex < 0 && !string.Equals(Connection.Localize(item.Info), item.Info.ItemName, StringComparison.Ordinal))
+                {
+                    token = $"[{item.Info.ItemName}]";
+                    tokenIndex = text.IndexOf(token, linkSearchIndex, StringComparison.Ordinal);
+                }
                 if (tokenIndex < 0) continue;
 
                 int closingBracketIndex = tokenIndex + token.Length - 1;
@@ -2235,7 +2241,7 @@ namespace Server.Models
 
                             magicObject = SetupMagic(magic);
                             Enqueue(new S.NewMagic { Magic = magic.ToClientInfo() });
-                            Connection.ReceiveChatWithObservers(con => string.Format(con.Language.LearnBookSuccess, magic.Info.Name), MessageType.System);
+                            Connection.ReceiveChatWithObservers(con => string.Format(con.Language.LearnBookSuccess, con.Localize(magic.Info)), MessageType.System);
                         }
                     }
                 }
@@ -3117,7 +3123,7 @@ namespace Server.Models
 
             if (SEnvir.Now < Character.MarriageTeleportTime)
             {
-                Connection.ReceiveChatWithObservers(con => string.Format(con.Language.MarryTeleportDelay, Functions.ToString(Character.MarriageTeleportTime - SEnvir.Now, true)), MessageType.System);
+                Connection.ReceiveChatWithObservers(con => string.Format(con.Language.MarryTeleportDelay, con.FormatDuration(Character.MarriageTeleportTime - SEnvir.Now, true)), MessageType.System);
                 return;
             }
 
@@ -3189,7 +3195,7 @@ namespace Server.Models
 
             if (info.Available || Character.Account.CompanionUnlocks.Any(x => x.CompanionInfo == info))
             {
-                Connection.ReceiveChatWithObservers(con => string.Format(con.Language.CompanionAppearanceAlready, info.MonsterInfo.MonsterName), MessageType.System);
+                Connection.ReceiveChatWithObservers(con => string.Format(con.Language.CompanionAppearanceAlready, con.Localize(info.MonsterInfo)), MessageType.System);
                 return;
             }
 
@@ -4008,7 +4014,7 @@ namespace Server.Models
                 foreach (GuildMemberInfo member in Character.Account.GuildMember.Guild.Members)
                 {
                     member.Account.Connection?.Player?.Enqueue(new S.GuildFundsChanged { Change = -cost, ObserverPacket = false });
-                    member.Account.Connection?.ReceiveChat(string.Format(Connection.Language.ConsignGuildFundsUsed, Name, cost, item.Info.ItemName, result.Link.Count, p.Price), MessageType.System);
+                    member.Account.Connection?.ReceiveChat(string.Format(member.Account.Connection.Language.ConsignGuildFundsUsed, Name, cost, member.Account.Connection.Localize(item.Info), result.Link.Count, p.Price), MessageType.System);
                 }
             }
             else
@@ -4101,9 +4107,9 @@ namespace Server.Models
                 MailInfo mail = SEnvir.MailInfoList.CreateNewObject();
 
                 mail.Account = Character.Account;
-                mail.Subject = "Listing Cancelled";
-                mail.Message = string.Format("You cancelled your sale of '{0}{1}' and was not able to collect the item.", item.Info.ItemName, item.Count == 1 ? "" : "x" + item.Count);
-                mail.Sender = "Market Place";
+                mail.Subject = Connection.Language.MailSubjectListingCancelled;
+                mail.Message = string.Format(Connection.Language.MailBodyListingCancelledCollect, Connection.Localize(item.Info), item.Count == 1 ? "" : "x" + item.Count);
+                mail.Sender = Connection.Language.MarketMailSender;
                 item.Mail = mail;
                 item.Slot = 0;
                 mail.HasItem = true;
@@ -4190,7 +4196,7 @@ namespace Server.Models
                 foreach (GuildMemberInfo member in Character.Account.GuildMember.Guild.Members)
                 {
                     member.Account.Connection?.Player?.Enqueue(new S.GuildFundsChanged { Change = -cost, ObserverPacket = false });
-                    member.Account.Connection?.ReceiveChat(string.Format(member.Account.Connection.Language.ConsignBuyGuildFundsUsed, Name, cost, info.Item.Info.ItemName, p.Count, info.Price), MessageType.System);
+                    member.Account.Connection?.ReceiveChat(string.Format(member.Account.Connection.Language.ConsignBuyGuildFundsUsed, Name, cost, member.Account.Connection.Localize(info.Item.Info), p.Count, info.Price), MessageType.System);
                 }
             }
             else
@@ -4224,26 +4230,31 @@ namespace Server.Models
 
             long tax = (long)(cost * Globals.MarketPlaceTax);
 
-            mail.Subject = "Listing Sale";
-            mail.Sender = "Market Place";
+            SConnection sellerConn = info.Account.Connection ?? Connection;
+            Server.Envir.StringMessages sellerLang = sellerConn?.Language ?? (Server.Envir.StringMessages)ConfigReader.ConfigObjects[typeof(Server.Envir.Translations.EnglishMessages)];
+
+            mail.Subject = sellerLang.MailSubjectListingSale;
+            mail.Sender = sellerLang.MarketMailSender;
 
             ItemInfo itemInfo = item.Info;
             int partIndex = item.Stats[Stat.ItemIndex];
 
-            string itemName;
+            string sellerItemName;
+            string buyerItemName;
 
             if (item.Info.ItemEffect == ItemEffect.ItemPart)
-                itemName = SEnvir.ItemInfoList.Binding.First(x => x.Index == partIndex).ItemName + " - [Part]";
+            {
+                ItemInfo partBaseInfo = SEnvir.ItemInfoList.Binding.First(x => x.Index == partIndex);
+                sellerItemName = (sellerConn?.Localize(partBaseInfo) ?? partBaseInfo.ItemName) + sellerLang.ItemPartTag;
+                buyerItemName = Connection.Localize(partBaseInfo) + Connection.Language.ItemPartTag;
+            }
             else
-                itemName = item.Info.ItemName;
+            {
+                sellerItemName = sellerConn?.Localize(item.Info) ?? item.Info.ItemName;
+                buyerItemName = Connection.Localize(item.Info);
+            }
 
-            mail.Message = $"You have sold an item\n\n" +
-                           string.Format("Buyer: {0}\n", Name) +
-                           string.Format("Item: {0} x{1}\n", itemName, p.Count) +
-                           string.Format("Price: {0:#,##0} each\n", info.Price) +
-                           string.Format("Sub Total: {0:#,##0}\n\n", cost) +
-                           string.Format("Tax: {0:#,##0} ({1:p0})\n\n", tax, Globals.MarketPlaceTax) +
-                           string.Format("Total: {0:#,##0}", cost - tax);
+            mail.Message = string.Format(sellerLang.MailBodyListingSale, Name, sellerItemName, p.Count, info.Price, cost, tax, Globals.MarketPlaceTax, cost - tax);
 
             UserItem gold = SEnvir.CreateFreshItem(SEnvir.GoldInfo);
             gold.Count = (long)(cost - tax);
@@ -4268,9 +4279,9 @@ namespace Server.Models
 
                 mail.Account = Character.Account;
 
-                mail.Subject = "Item Purchase";
-                mail.Sender = "Market Place";
-                mail.Message = string.Format("You purchased '{0}{1}' and was not able to collect the item.", itemName, item.Count == 1 ? "" : "x" + item.Count);
+                mail.Subject = Connection.Language.MailSubjectItemPurchase;
+                mail.Sender = Connection.Language.MarketMailSender;
+                mail.Message = string.Format(Connection.Language.MailBodyItemPurchaseCollect, buyerItemName, item.Count == 1 ? "" : "x" + item.Count);
 
                 item.Mail = mail;
                 item.Slot = 0;
@@ -4521,11 +4532,13 @@ namespace Server.Models
                 }
             }
 
+            Server.Envir.StringMessages recipientLang = recipient.Connection?.Language ?? Connection.Language;
+
             MailInfo mail = SEnvir.MailInfoList.CreateNewObject();
             mail.Account = recipient;
             mail.Sender = Name;
-            mail.Subject = "Cash Shop Gift";
-            mail.Message = $"{Name} sent you a gift from the Cash Shop.";
+            mail.Subject = recipientLang.MailSubjectCashShopGift;
+            mail.Message = string.Format(recipientLang.MailBodyCashShopGift, Name);
             mail.HasItem = true;
 
             UserItem item = SEnvir.CreateFreshItem(new ItemCheck(info.Item, p.Count, flags, duration));
@@ -4610,11 +4623,12 @@ namespace Server.Models
                 info.Item = null;
 
                 MailInfo mail = SEnvir.MailInfoList.CreateNewObject();
+                Server.Envir.StringMessages ownerLang = info.Account.Connection?.Language ?? (Server.Envir.StringMessages)ConfigReader.ConfigObjects[typeof(Server.Envir.Translations.EnglishMessages)];
 
                 mail.Account = info.Account;
-                mail.Subject = "Listing Cancelled";
-                mail.Message = "Your listing was cancelled because of Item change(s).";
-                mail.Sender = "System";
+                mail.Subject = ownerLang.MailSubjectListingCancelled;
+                mail.Message = ownerLang.MailBodyListingCancelledItemChanged;
+                mail.Sender = ownerLang.SystemMailSender;
                 item.Mail = mail;
                 item.Slot = 0;
                 mail.HasItem = true;
@@ -4694,12 +4708,13 @@ namespace Server.Models
             info.StorageSize = 10 + p.Storage;
             //info.GuildFunds = Globals.GuildCreationCost;
             info.GuildLevel = 1;
+            info.DefaultRank = Connection.Language.GuildNewMemberRank;
 
             GuildMemberInfo memberInfo = SEnvir.GuildMemberInfoList.CreateNewObject();
 
             memberInfo.Account = Character.Account;
             memberInfo.Guild = info;
-            memberInfo.Rank = "Guild Leader";
+            memberInfo.Rank = Connection.Language.GuildLeaderRank;
             memberInfo.JoinDate = SEnvir.Now;
             memberInfo.Permission = GuildPermission.Leader;
 
@@ -5115,7 +5130,7 @@ namespace Server.Models
             {
                 if (GetItemCount(castle.Item) == 0)
                 {
-                    Connection.ReceiveChatWithObservers(con => string.Format(con.Language.GuildConquestNeedItem, castle.Item.ItemName, castle.Name), MessageType.System);
+                    Connection.ReceiveChatWithObservers(con => string.Format(con.Language.GuildConquestNeedItem, con.Localize(castle.Item), con.Localize(castle)), MessageType.System);
                     return;
                 }
 
@@ -5151,7 +5166,7 @@ namespace Server.Models
             {
                 if (member.Account.Connection?.Player == null) continue; //Offline
 
-                member.Account.Connection.ReceiveChat(string.Format(member.Account.Connection.Language.GuildConquestDate, castle.Name), MessageType.System);
+                member.Account.Connection.ReceiveChat(string.Format(member.Account.Connection.Language.GuildConquestDate, member.Account.Connection.Localize(castle)), MessageType.System);
                 member.Account.Connection.Enqueue(new S.GuildConquestDate { Index = castle.Index, WarTime = (date + castle.StartTime) - SEnvir.Now, ObserverPacket = false });
             }
         }
@@ -5255,14 +5270,14 @@ namespace Server.Models
                     gate.CloseDoor();
 
                     foreach (GuildMemberInfo member in Character.Account.GuildMember.Guild.Members)
-                        member.Account.Connection?.ReceiveChat(con => string.Format(con.Language.GuildGateClosed, castle.Name, gate.MonsterInfo.MonsterName), MessageType.System);
+                        member.Account.Connection?.ReceiveChat(con => string.Format(con.Language.GuildGateClosed, con.Localize(castle), con.Localize(gate.MonsterInfo)), MessageType.System);
                 }
                 else
                 {
                     gate.OpenDoor();
 
                     foreach (GuildMemberInfo member in Character.Account.GuildMember.Guild.Members)
-                        member.Account.Connection?.ReceiveChat(con => string.Format(con.Language.GuildGateOpened, castle.Name, gate.MonsterInfo.MonsterName), MessageType.System);
+                        member.Account.Connection?.ReceiveChat(con => string.Format(con.Language.GuildGateOpened, con.Localize(castle), con.Localize(gate.MonsterInfo)), MessageType.System);
                 }
             }
         }
@@ -5423,7 +5438,7 @@ namespace Server.Models
 
             if (Character.Account.GuildTime > SEnvir.Now)
             {
-                Connection.ReceiveChatWithObservers(con => string.Format(con.Language.GuildJoinTime, Functions.ToString(Character.Account.GuildTime - SEnvir.Now, true)), MessageType.System);
+                Connection.ReceiveChatWithObservers(con => string.Format(con.Language.GuildJoinTime, con.FormatDuration(Character.Account.GuildTime - SEnvir.Now, true)), MessageType.System);
                 return;
             }
 
@@ -5609,7 +5624,7 @@ namespace Server.Models
             {
                 if (member == memberInfo || member.Account.Connection?.Player == null) continue;
 
-                member.Account.Connection.ReceiveChat(string.Format(member.Account.Connection.Language.GuildMemberJoined, SEnvir.StarterGuild, Name), MessageType.System);
+                member.Account.Connection.ReceiveChat(string.Format(member.Account.Connection.Language.GuildMemberJoined, SEnvir.StarterGuild.GuildName, Name), MessageType.System);
                 member.Account.Connection.Player.Enqueue(update);
 
                 member.Account.Connection.Player.AddAllObjects();
@@ -6714,7 +6729,7 @@ namespace Server.Models
 
                                     if (!CompanionLevelLock3)
                                     {
-                                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ConnotResetCompanionSkill, item.Info.ItemName, 3), MessageType.System);
+                                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ConnotResetCompanionSkill, con.Localize(item.Info), 3), MessageType.System);
                                         return;
                                     }
 
@@ -6733,7 +6748,7 @@ namespace Server.Models
 
                                     if (!CompanionLevelLock5)
                                     {
-                                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ConnotResetCompanionSkill, item.Info.ItemName, 5), MessageType.System);
+                                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ConnotResetCompanionSkill, con.Localize(item.Info), 5), MessageType.System);
                                         return;
                                     }
 
@@ -6751,7 +6766,7 @@ namespace Server.Models
 
                                     if (!CompanionLevelLock7)
                                     {
-                                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ConnotResetCompanionSkill, item.Info.ItemName, 7), MessageType.System);
+                                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ConnotResetCompanionSkill, con.Localize(item.Info), 7), MessageType.System);
 
                                         return;
                                     }
@@ -6770,7 +6785,7 @@ namespace Server.Models
 
                                     if (!CompanionLevelLock10)
                                     {
-                                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ConnotResetCompanionSkill, item.Info.ItemName, 10), MessageType.System);
+                                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ConnotResetCompanionSkill, con.Localize(item.Info), 10), MessageType.System);
                                         return;
                                     }
 
@@ -6788,7 +6803,7 @@ namespace Server.Models
 
                                     if (!CompanionLevelLock11)
                                     {
-                                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ConnotResetCompanionSkill, item.Info.ItemName, 11), MessageType.System);
+                                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ConnotResetCompanionSkill, con.Localize(item.Info), 11), MessageType.System);
                                         return;
                                     }
 
@@ -6806,7 +6821,7 @@ namespace Server.Models
 
                                     if (!CompanionLevelLock13)
                                     {
-                                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ConnotResetCompanionSkill, item.Info.ItemName, 13), MessageType.System);
+                                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ConnotResetCompanionSkill, con.Localize(item.Info), 13), MessageType.System);
                                         return;
                                     }
 
@@ -6824,7 +6839,7 @@ namespace Server.Models
 
                                     if (!CompanionLevelLock15)
                                     {
-                                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ConnotResetCompanionSkill, item.Info.ItemName, 15), MessageType.System);
+                                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ConnotResetCompanionSkill, con.Localize(item.Info), 15), MessageType.System);
                                         return;
                                     }
 
@@ -6857,7 +6872,7 @@ namespace Server.Models
                         case 18: //Football Whistle
                             if (item.Info.Stats[Stat.MapSummoning] > 0 && CurrentMap.HasSafeZone)
                             {
-                                Connection.ReceiveChat(string.Format(Connection.Language.CannotUseItemWithSafeZone, item.Info.ItemName), MessageType.System);
+                                Connection.ReceiveChat(string.Format(Connection.Language.CannotUseItemWithSafeZone, Connection.Localize(item.Info)), MessageType.System);
                                 return;
                             }
 
@@ -6931,15 +6946,13 @@ namespace Server.Models
                                         }
 
 
-                                        string text = $"A [{item.Info.ItemName}] has been used in {CurrentMap.Info.Description}";
-
                                         foreach (SConnection con in SEnvir.Connections)
                                         {
                                             switch (con.Stage)
                                             {
                                                 case GameStage.Game:
                                                 case GameStage.Observer:
-                                                    con.ReceiveChat(text, MessageType.System);
+                                                    con.ReceiveChat(string.Format(con.Language.ItemUsedOnMap, con.Localize(item.Info), con.Localize(CurrentMap.Info)), MessageType.System);
                                                     break;
                                                 default: continue;
                                             }
@@ -6954,31 +6967,31 @@ namespace Server.Models
 
                             if (weapon == null)
                             {
-                                Connection.ReceiveChat("You are not holding a weapon.", MessageType.System);
+                                Connection.ReceiveChat(Connection.Language.ExtractorNoWeapon, MessageType.System);
                                 return;
                             }
 
                             if (!ExtractorLock)
                             {
-                                Connection.ReceiveChat("Extraction functions are locked, please type @ExtractorLock and try again", MessageType.System);
+                                Connection.ReceiveChat(Connection.Language.ExtractorLockedHint, MessageType.System);
                                 return;
                             }
 
                             if (weapon.Info.ItemEffect == ItemEffect.SpiritBlade)
                             {
-                                Connection.ReceiveChat($"You cannot extract a {weapon.Info.ItemName}.", MessageType.System);
+                                Connection.ReceiveChat(string.Format(Connection.Language.ExtractorCannotExtract, Connection.Localize(weapon.Info)), MessageType.System);
                                 return;
                             }
 
                             if (weapon.Level != Globals.WeaponExperienceList.Count)
                             {
-                                Connection.ReceiveChat("Your weapon is not the max level.", MessageType.System);
+                                Connection.ReceiveChat(Connection.Language.ExtractorWeaponNotMaxLevel, MessageType.System);
                                 return;
                             }
 
                             if (weapon.AddedStats.Count == 0)
                             {
-                                Connection.ReceiveChat("Your weapon does not have any added stats.", MessageType.System);
+                                Connection.ReceiveChat(Connection.Language.ExtractorNoAddedStats, MessageType.System);
                                 return;
                             }
 
@@ -6994,7 +7007,7 @@ namespace Server.Models
 
                             if (!hasSpace)
                             {
-                                Connection.ReceiveChat("You do not have any empty inventory slot", MessageType.System);
+                                Connection.ReceiveChat(Connection.Language.NoEmptyInventorySlot, MessageType.System);
                                 return;
                             }
 
@@ -7024,24 +7037,24 @@ namespace Server.Models
 
                             if (weapon == null)
                             {
-                                Connection.ReceiveChat("You are not holding a weapon.", MessageType.System);
+                                Connection.ReceiveChat(Connection.Language.ExtractorNoWeapon, MessageType.System);
                                 return;
                             }
                             if (!ExtractorLock)
                             {
-                                Connection.ReceiveChat("Extraction functions are locked, please type @ExtractorLock and try again", MessageType.System);
+                                Connection.ReceiveChat(Connection.Language.ExtractorLockedHint, MessageType.System);
                                 return;
                             }
 
                             if (weapon.Info.ItemEffect == ItemEffect.SpiritBlade)
                             {
-                                Connection.ReceiveChat($"You cannot apply to a {weapon.Info.ItemName}.", MessageType.System);
+                                Connection.ReceiveChat(string.Format(Connection.Language.ExtractorCannotApply, Connection.Localize(weapon.Info)), MessageType.System);
                                 return;
                             }
 
                             if (weapon.Level != Globals.WeaponExperienceList.Count)
                             {
-                                Connection.ReceiveChat("Your weapon is not the max level.", MessageType.System);
+                                Connection.ReceiveChat(Connection.Language.ExtractorWeaponNotMaxLevel, MessageType.System);
                                 return;
                             }
 
@@ -7071,18 +7084,18 @@ namespace Server.Models
 
                             if (weapon == null)
                             {
-                                Connection.ReceiveChat("You are not holding a weapon.", MessageType.System);
+                                Connection.ReceiveChat(Connection.Language.ExtractorNoWeapon, MessageType.System);
                                 return;
                             }
                             if (!ExtractorLock)
                             {
-                                Connection.ReceiveChat("Extraction functions are locked, please type @ExtractorLock and try again", MessageType.System);
+                                Connection.ReceiveChat(Connection.Language.ExtractorLockedHint, MessageType.System);
                                 return;
                             }
 
                             if (weapon.Level != Globals.WeaponExperienceList.Count)
                             {
-                                Connection.ReceiveChat("Your weapon is not the max level.", MessageType.System);
+                                Connection.ReceiveChat(Connection.Language.ExtractorWeaponNotMaxLevel, MessageType.System);
                                 return;
                             }
 
@@ -7098,7 +7111,7 @@ namespace Server.Models
 
                             if (!hasRefine)
                             {
-                                Connection.ReceiveChat("Your weapon does not have any refine stats.", MessageType.System);
+                                Connection.ReceiveChat(Connection.Language.ExtractorNoRefineStats, MessageType.System);
                                 return;
                             }
 
@@ -7114,7 +7127,7 @@ namespace Server.Models
 
                             if (!hasSpace)
                             {
-                                Connection.ReceiveChat("You do not have any empty inventory slot", MessageType.System);
+                                Connection.ReceiveChat(Connection.Language.NoEmptyInventorySlot, MessageType.System);
                                 return;
                             }
 
@@ -7146,18 +7159,18 @@ namespace Server.Models
 
                             if (weapon == null)
                             {
-                                Connection.ReceiveChat("You are not holding a weapon.", MessageType.System);
+                                Connection.ReceiveChat(Connection.Language.ExtractorNoWeapon, MessageType.System);
                                 return;
                             }
                             if (!ExtractorLock)
                             {
-                                Connection.ReceiveChat("Extraction functions are locked, please type @ExtractorLock and try again", MessageType.System);
+                                Connection.ReceiveChat(Connection.Language.ExtractorLockedHint, MessageType.System);
                                 return;
                             }
 
                             if (weapon.Level != Globals.WeaponExperienceList.Count)
                             {
-                                Connection.ReceiveChat("Your weapon is not the max level.", MessageType.System);
+                                Connection.ReceiveChat(Connection.Language.ExtractorWeaponNotMaxLevel, MessageType.System);
                                 return;
                             }
 
@@ -7233,7 +7246,7 @@ namespace Server.Models
 
                         if (magic.Level >= Globals.MagicMaxLevel)
                         {
-                            Connection.ReceiveChatWithObservers(con => string.Format(con.Language.MagicMaxLevelReached, magic.Info.Name), MessageType.System);
+                            Connection.ReceiveChatWithObservers(con => string.Format(con.Language.MagicMaxLevelReached, con.Localize(magic.Info)), MessageType.System);
 
                             return;
                         }
@@ -7261,7 +7274,7 @@ namespace Server.Models
 
                             Enqueue(new S.MagicLeveled { InfoIndex = magic.Info.Index, Level = magic.Level, Experience = magic.Experience });
 
-                            Connection.ReceiveChatWithObservers(con => string.Format(con.Language.LearnBook4Success, magic.Info.Name, magic.Level), MessageType.System);
+                            Connection.ReceiveChatWithObservers(con => string.Format(con.Language.LearnBook4Success, con.Localize(magic.Info), magic.Level), MessageType.System);
 
                             RefreshStats();
                         }
@@ -7284,7 +7297,7 @@ namespace Server.Models
 
                         Enqueue(new S.NewMagic { Magic = magic.ToClientInfo() });
 
-                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.LearnBookSuccess, magic.Info.Name), MessageType.System);
+                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.LearnBookSuccess, con.Localize(magic.Info)), MessageType.System);
 
                         RefreshStats();
                     }
@@ -9181,13 +9194,13 @@ namespace Server.Models
         {
             if (!Globals.CharacterReg.IsMatch(newName))
             {
-                Connection.ReceiveChat("Unacceptable character name.", MessageType.System);
+                Connection.ReceiveChat(Connection.Language.NameChangeUnacceptable, MessageType.System);
                 return;
             }
 
             if (newName == Name)
             {
-                Connection.ReceiveChat($"Your name is already {newName}.", MessageType.System);
+                Connection.ReceiveChat(string.Format(Connection.Language.NameChangeAlreadySame, newName), MessageType.System);
                 return;
             }
 
@@ -9196,7 +9209,7 @@ namespace Server.Models
                 {
                     if (SEnvir.CharacterInfoList[i].Account == Character.Account) continue;
 
-                    Connection.ReceiveChat("This name is already in use.", MessageType.System);
+                    Connection.ReceiveChat(Connection.Language.NameChangeInUse, MessageType.System);
                     return;
                 }
 
@@ -9284,7 +9297,7 @@ namespace Server.Models
             Character.Caption = newCaption;
             Caption = newCaption;
             SEnvir.Log($"[CAPTION CHANGED] {Character.CharacterName} caption changed to: {Caption}", true);
-            Connection.ReceiveChat($"Your caption changed to: {Caption}.", MessageType.System);
+            Connection.ReceiveChat(string.Format(Connection.Language.CaptionChanged, Caption), MessageType.System);
 
 
             SendChangeUpdate();
@@ -9297,7 +9310,7 @@ namespace Server.Models
 
             if (count == 0)
             {
-                Connection.ReceiveChatWithObservers(con => string.Format(con.Language.NeedItem, SEnvir.FortuneCheckerInfo.ItemName), MessageType.System);
+                Connection.ReceiveChatWithObservers(con => string.Format(con.Language.NeedItem, con.Localize(SEnvir.FortuneCheckerInfo)), MessageType.System);
                 return;
             }
 
@@ -10398,7 +10411,7 @@ namespace Server.Models
                     foreach (GuildMemberInfo member in Character.Account.GuildMember.Guild.Members)
                     {
                         member.Account.Connection?.Player?.Enqueue(new S.GuildFundsChanged { Change = -cost, ObserverPacket = false });
-                        member.Account.Connection?.ReceiveChat(string.Format(member.Account.Connection.Language.NPCFundsBuy, Name, cost, item.Info.ItemName, item.Count), MessageType.System);
+                        member.Account.Connection?.ReceiveChat(string.Format(member.Account.Connection.Language.NPCFundsBuy, Name, cost, member.Account.Connection.Localize(item.Info), item.Count), MessageType.System);
                     }
                 }
                 else
@@ -10518,7 +10531,7 @@ namespace Server.Models
                 RefreshWeight();
             }
 
-            Connection.ReceiveChatWithObservers(con => string.Format(con.Language.NPCSellResult, count, amount, currency.Name), MessageType.System);
+            Connection.ReceiveChatWithObservers(con => string.Format(con.Language.NPCSellResult, count, amount, con.Localize(currency)), MessageType.System);
 
             p.Success = true;
             userCurrency.Amount += amount;
@@ -10793,7 +10806,7 @@ namespace Server.Models
             {
                 if ((targetItem.Flags & UserItemFlags.Refinable) == UserItemFlags.Refinable)
                 {
-                    Connection.ReceiveChatWithObservers(con => string.Format(con.Language.AccessoryLeveled, targetItem.Info.ItemName), MessageType.System);
+                    Connection.ReceiveChatWithObservers(con => string.Format(con.Language.AccessoryLeveled, con.Localize(targetItem.Info)), MessageType.System);
                 }
 
                 Companion?.RefreshWeight();
@@ -11740,13 +11753,13 @@ namespace Server.Models
                         return;
                 }
                 targetItem.StatsChanged();
-                Connection.ReceiveChatWithObservers(con => string.Format(con.Language.AccessoryRefineSuccess, targetItem.Info.ItemName, p.RefineType, amount), MessageType.System);
+                Connection.ReceiveChatWithObservers(con => string.Format(con.Language.AccessoryRefineSuccess, con.Localize(targetItem.Info), con.Localize(p.RefineType), amount), MessageType.System);
                 RefreshStats();
             }
             #endregion
             else
             {
-                Connection.ReceiveChatWithObservers(con => string.Format(con.Language.AccessoryRefineFailed, targetItem.Info.ItemName), MessageType.System);
+                Connection.ReceiveChatWithObservers(con => string.Format(con.Language.AccessoryRefineFailed, con.Localize(targetItem.Info)), MessageType.System);
                 targetArray[targetItem.Slot] = null;
                 result.Links.Add(p.Target);
                 RemoveItem(targetItem);
@@ -11823,23 +11836,23 @@ namespace Server.Models
                     case ItemType.Shield:
                         break;
                     default:
-                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.RepairFail, item.Info.ItemName), MessageType.System);
+                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.RepairFail, con.Localize(item.Info)), MessageType.System);
                         return;
                 }
 
                 if (item.CurrentDurability >= item.MaxDurability)
                 {
-                    Connection.ReceiveChatWithObservers(con => string.Format(con.Language.RepairFailRepaired, item.Info.ItemName), MessageType.System);
+                    Connection.ReceiveChatWithObservers(con => string.Format(con.Language.RepairFailRepaired, con.Localize(item.Info)), MessageType.System);
                     return;
                 }
                 if (NPCPage.Types.FirstOrDefault(x => x.ItemType == item.Info.ItemType) == null)
                 {
-                    Connection.ReceiveChatWithObservers(con => string.Format(con.Language.RepairFailLocation, item.Info.ItemName), MessageType.System);
+                    Connection.ReceiveChatWithObservers(con => string.Format(con.Language.RepairFailLocation, con.Localize(item.Info)), MessageType.System);
                     return;
                 }
                 if (p.Special && SEnvir.Now < item.SpecialRepairCoolDown)
                 {
-                    Connection.ReceiveChatWithObservers(con => string.Format(con.Language.RepairFailCooldown, item.Info.ItemName, Functions.ToString(item.SpecialRepairCoolDown - SEnvir.Now, false)), MessageType.System);
+                    Connection.ReceiveChatWithObservers(con => string.Format(con.Language.RepairFailCooldown, con.Localize(item.Info), con.FormatDuration(item.SpecialRepairCoolDown - SEnvir.Now, false)), MessageType.System);
 
                     return;
                 }
@@ -13857,7 +13870,7 @@ namespace Server.Models
 
                 if (!CanGainItems(false, new ItemCheck(weap, 1, UserItemFlags.None, TimeSpan.Zero)))
                 {
-                    Connection.ReceiveChat("Not enough bag space available.", MessageType.System);
+                    Connection.ReceiveChat(Connection.Language.NotEnoughBagSpaceAvailable, MessageType.System);
                     return;
                 }
             }
@@ -14401,7 +14414,7 @@ namespace Server.Models
                     {
                         state = FishingState.Reel;
 
-                        Connection.ReceiveChat("Not enough bait.", MessageType.System);
+                        Connection.ReceiveChat(Connection.Language.FishingNoBait, MessageType.System);
                     }
                     else
                     {
@@ -14452,7 +14465,7 @@ namespace Server.Models
                         {
                             perfectCatch = true;
 
-                            Connection.ReceiveChat("Perfect Catch!", MessageType.System);
+                            Connection.ReceiveChat(Connection.Language.FishingPerfectCatch, MessageType.System);
 
                             LogMilestone(MilestoneType.FishingPerfect, 1);
                         }
@@ -15048,7 +15061,7 @@ namespace Server.Models
 
             if (!GetMagic(p.Magic, out MagicObject magic))
             {
-                Connection.ReceiveChat("Spell Not Implemented", MessageType.System);
+                Connection.ReceiveChat(Connection.Language.SpellNotImplemented, MessageType.System);
                 Enqueue(new S.UserLocation { Direction = Direction, Location = CurrentLocation });
                 return;
             }
@@ -16452,7 +16465,11 @@ namespace Server.Models
                         target.GainExperience(expbonus, false, int.MaxValue, false);
                     }
 
-                    SEnvir.Broadcast(new S.Chat { Text = $"{Name} has died and lost {expbonus:##,##0} Experience, {target?.Name ?? "No one"} has won the experience.", Type = MessageType.System });
+                    foreach (SConnection con in SEnvir.Connections)
+                    {
+                        if (con.Stage == GameStage.Game || con.Stage == GameStage.Observer)
+                            con.ReceiveChat(string.Format(con.Language.PlayerDiedExpWon, Name, expbonus, target?.Name ?? con.Language.NoOne), MessageType.System);
+                    }
                 }
 
                 // Enqueue(new S.LevelChanged { Level = Level, Experience = Experience });
@@ -17383,7 +17400,7 @@ namespace Server.Models
                     break;
                 case InstanceResult.MissingItem:
                     {
-                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.InstanceMissingItem, instance.RequiredItem.ItemName), MessageType.System);
+                        Connection.ReceiveChatWithObservers(con => string.Format(con.Language.InstanceMissingItem, con.Localize(instance.RequiredItem)), MessageType.System);
                     }
                     break;
                 case InstanceResult.UserCooldown:
@@ -17448,7 +17465,7 @@ namespace Server.Models
 
                 if (sendMessage && clientInfo.State == OnlineState.Online)
                 {
-                    info.Character.Player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.FriendStateChanged, clientInfo.Name, clientInfo.State), MessageType.System);
+                    info.Character.Player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.FriendStateChanged, clientInfo.Name, con.Localize(clientInfo.State)), MessageType.System);
                 }
             }
         }

@@ -1,5 +1,6 @@
 ﻿using Library;
 using Library.Network;
+using Library.Persistence;
 using Library.SystemModels;
 using Server.DBModels;
 using Server.Envir.Translations;
@@ -39,6 +40,79 @@ namespace Server.Envir
         public HashSet<AuctionInfo> VisibleResults = new HashSet<AuctionInfo>();
 
         public StringMessages Language;
+        public string Locale { get; private set; } = "en-US";
+
+        public string Localize(ItemInfo info) => info == null ? string.Empty : SEnvir.Localize(Locale, info, nameof(ItemInfo.ItemName), info.ItemName);
+        public string Localize(MonsterInfo info) => info == null ? string.Empty : SEnvir.Localize(Locale, info, nameof(MonsterInfo.MonsterName), info.MonsterName);
+        public string Localize(MapInfo info) => info == null ? string.Empty : SEnvir.Localize(Locale, info, nameof(MapInfo.Description), info.Description);
+        public string Localize(MagicInfo info) => info == null ? string.Empty : SEnvir.Localize(Locale, info, nameof(MagicInfo.Name), info.Name);
+        public string Localize(CastleInfo info) => info == null ? string.Empty : SEnvir.Localize(Locale, info, nameof(CastleInfo.Name), info.Name);
+        public string Localize(CurrencyInfo info) => info == null ? string.Empty : SEnvir.Localize(Locale, info, nameof(CurrencyInfo.Name), info.Name);
+        public string Localize(NPCInfo info) => info == null ? string.Empty : SEnvir.Localize(Locale, info, nameof(NPCInfo.NPCName), info.NPCName);
+        public string Localize(NPCAction action) => action == null ? string.Empty : SEnvir.Localize(Locale, action, nameof(NPCAction.StringParameter1), action.StringParameter1);
+        public string FormatDuration(TimeSpan time, bool details, bool small = false) => Functions.ToString(time, details, small, SystemSnapshotCodec.IsChineseLocale(Locale));
+
+        public string Localize(RequiredClass requiredClass)
+        {
+            if (requiredClass == RequiredClass.All || requiredClass == RequiredClass.None)
+                return requiredClass.ToString();
+
+            List<string> parts = new List<string>(4);
+            if ((requiredClass & RequiredClass.Warrior) == RequiredClass.Warrior) parts.Add(Language.ClassWarrior);
+            if ((requiredClass & RequiredClass.Wizard) == RequiredClass.Wizard) parts.Add(Language.ClassWizard);
+            if ((requiredClass & RequiredClass.Taoist) == RequiredClass.Taoist) parts.Add(Language.ClassTaoist);
+            if ((requiredClass & RequiredClass.Assassin) == RequiredClass.Assassin) parts.Add(Language.ClassAssassin);
+
+            return parts.Count > 0 ? string.Join(SystemSnapshotCodec.IsChineseLocale(Locale) ? "、" : ", ", parts) : requiredClass.ToString();
+        }
+
+        public string Localize(OnlineState state)
+        {
+            if (!SystemSnapshotCodec.IsChineseLocale(Locale))
+                return state.ToString();
+
+            return state switch
+            {
+                OnlineState.Online => "在线",
+                OnlineState.Busy => "忙碌",
+                OnlineState.Away => "离开",
+                OnlineState.Offline => "离线",
+                _ => state.ToString()
+            };
+        }
+
+        public string Localize(RefineType refineType)
+        {
+            if (!SystemSnapshotCodec.IsChineseLocale(Locale))
+                return refineType.ToString();
+
+            return refineType switch
+            {
+                RefineType.None => "无",
+                RefineType.Durability => "持久",
+                RefineType.DC => "破坏",
+                RefineType.SpellPower => "自然/灵魂",
+                RefineType.Fire => "火元素",
+                RefineType.Ice => "冰元素",
+                RefineType.Lightning => "雷元素",
+                RefineType.Wind => "风元素",
+                RefineType.Holy => "神圣元素",
+                RefineType.Dark => "暗黑元素",
+                RefineType.Phantom => "幻影元素",
+                RefineType.Reset => "重置",
+                RefineType.Health => "生命",
+                RefineType.Mana => "魔法",
+                RefineType.AC => "防御",
+                RefineType.MR => "魔防",
+                RefineType.Accuracy => "准确",
+                RefineType.Agility => "敏捷",
+                RefineType.DCPercent => "破坏%",
+                RefineType.SPPercent => "法术%",
+                RefineType.HealthPercent => "生命%",
+                RefineType.ManaPercent => "魔法%",
+                _ => refineType.ToString()
+            };
+        }
 
         public SConnection(TcpClient client) : base(client)
         {
@@ -260,16 +334,19 @@ namespace Server.Envir
 
         public void Process(C.SelectLanguage p)
         {
-            switch ((p.Language ?? string.Empty).ToUpperInvariant())
+            if (SystemSnapshotCodec.IsChineseLocale(p.Language))
             {
-                case "ENGLISH":
-                    Language = (StringMessages)ConfigReader.ConfigObjects[typeof(EnglishMessages)];
-                    break;
-                case "CHINESE":
-                    Language = (StringMessages)ConfigReader.ConfigObjects[typeof(ChineseMessages)];
-                    break;
+                Locale = "zh-CN";
+                Language = (StringMessages)ConfigReader.ConfigObjects[typeof(ChineseMessages)];
+            }
+            else
+            {
+                Locale = "en-US";
+                Language = (StringMessages)ConfigReader.ConfigObjects[typeof(EnglishMessages)];
             }
 
+            if (Stage == GameStage.Game || Stage == GameStage.Observer)
+                Enqueue(new S.TimeOfDayChanged { TimeOfDay = SEnvir.TimeOfDay, TimeOfDayLabel = SEnvir.GetDayCycleLabel(this) });
         }
         public void Process(G.Disconnect p)
         {

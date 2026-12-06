@@ -26,7 +26,7 @@ namespace Server.Models.Magics
                 CanDefensiveBlow = false;
                 Player.Enqueue(new S.MagicToggle { Magic = MagicType.DefensiveBlow, CanUse = CanDefensiveBlow });
 
-                Player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ChargeExpire, Magic.Info.Name), MessageType.System);
+                Player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ChargeExpire, con.Localize(Magic.Info)), MessageType.System);
             }
         }
 
@@ -39,7 +39,7 @@ namespace Server.Models.Magics
 
             if (CanDefensiveBlow)
             {
-                Player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ChargeFail, Magic.Info.Name), MessageType.System);
+                Player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.ChargeFail, con.Localize(Magic.Info)), MessageType.System);
             }
             else
             {

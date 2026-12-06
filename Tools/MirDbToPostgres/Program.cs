@@ -11,6 +11,9 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
 using Zircon.Persistence.Postgres;
 
 namespace MirDbToPostgres
@@ -36,6 +39,7 @@ namespace MirDbToPostgres
             string pgConn = GetArg(args, "--pg");
             string snapshotOut = GetArg(args, "--export-snapshot") ?? GetArg(args, "--output");
             bool verify = args.Contains("--verify", StringComparer.OrdinalIgnoreCase);
+            bool verifyOnly = args.Contains("--verify-only", StringComparer.OrdinalIgnoreCase);
 
             if (string.IsNullOrWhiteSpace(pgConn))
             {
@@ -71,6 +75,14 @@ namespace MirDbToPostgres
                             return 1;
                         }
                         return RunExportSnapshot(pgConn, snapshotOut);
+
+                    case "import-localization":
+                        if (string.IsNullOrWhiteSpace(sourceDir))
+                        {
+                            Console.Error.WriteLine("Missing required --source-dir <path> argument.");
+                            return 1;
+                        }
+                        return RunImportLocalization(sourceDir, pgConn, snapshotOut, verifyOnly);
 
                     default:
                         Console.Error.WriteLine($"Unknown command '{command}'.");
@@ -128,6 +140,191 @@ namespace MirDbToPostgres
             legacy.Initialize(ModelAssemblies);
 
             return VerifyParity(legacy, pgConn) ? 0 : 1;
+        }
+
+        private static int RunImportLocalization(string sourceDir, string pgConn, string snapshotOut, bool verifyOnly)
+        {
+            string fullDir = Path.GetFullPath(sourceDir);
+            if (!Directory.Exists(fullDir))
+            {
+                Console.Error.WriteLine($"Localization directory '{fullDir}' does not exist.");
+                return 1;
+            }
+
+            string[] files = Directory.GetFiles(fullDir, "*.json", SearchOption.TopDirectoryOnly)
+                .OrderBy(x => x, StringComparer.OrdinalIgnoreCase)
+                .ToArray();
+
+            if (files.Length == 0)
+            {
+                Console.Error.WriteLine($"No .json localization files found in '{fullDir}'.");
+                return 1;
+            }
+
+            using PostgresSessionBackend pgBackend = new PostgresSessionBackend(pgConn);
+            using Session pgSession = new Session(SessionMode.System, pgBackend);
+            pgSession.Initialize(ModelAssemblies);
+
+            IReadOnlyDictionary<Type, ADBCollection> collections = pgSession.GetAllCollections();
+            Dictionary<string, ADBCollection> byName = collections.Values
+                .Where(c => c.IsSystemCollection)
+                .ToDictionary(c => c.EntityType.Name, c => c, StringComparer.OrdinalIgnoreCase);
+
+            Dictionary<string, Dictionary<int, DBObject>> rowsByTable = new(byName.Count, StringComparer.OrdinalIgnoreCase);
+            foreach ((string name, ADBCollection col) in byName)
+                rowsByTable[name] = col.EnumerateObjects().ToDictionary(o => o.Index);
+
+            JsonSerializerOptions jsonOpts = new() { PropertyNameCaseInsensitive = true };
+            List<LocalizationRecord> validated = new();
+            HashSet<(string EntityType, int EntityIndex, string FieldName, string Locale)> seen = new();
+            List<string> errors = new();
+
+            Regex buttonRx = new(@"\[(?<Text>.*?):(?<ID>.+?)\]", RegexOptions.Compiled);
+            Regex colourRx = new(@"\{(?<Text>.*?):(?<Colour>.+?)\}", RegexOptions.Compiled);
+            Regex valueRx = new(@"\<(?<Text>.*?):(?<Default>.+?)\>", RegexOptions.Compiled);
+            Regex placeholderRx = new(@"\{(\d+)(?::[^}]*)?\}", RegexOptions.Compiled);
+
+            foreach (string file in files)
+            {
+                LocalizationPackDocument doc = JsonSerializer.Deserialize<LocalizationPackDocument>(File.ReadAllText(file), jsonOpts);
+                if (doc == null || string.IsNullOrWhiteSpace(doc.Locale) || doc.Entries == null)
+                {
+                    errors.Add($"{Path.GetFileName(file)}: Invalid JSON localization pack header or missing locale.");
+                    continue;
+                }
+
+                string normalizedLocale = SystemSnapshotCodec.NormalizeLocale(doc.Locale);
+                foreach (LocalizationPackEntry entry in doc.Entries)
+                {
+                    string fieldName = !string.IsNullOrWhiteSpace(entry.FieldName) ? entry.FieldName : entry.PropertyName;
+                    if (string.IsNullOrWhiteSpace(entry.EntityType) || string.IsNullOrWhiteSpace(fieldName))
+                    {
+                        errors.Add($"{Path.GetFileName(file)}: Entry missing entityType or fieldName.");
+                        continue;
+                    }
+
+                    if (!byName.TryGetValue(entry.EntityType, out ADBCollection collection) ||
+                        !rowsByTable[collection.EntityType.Name].TryGetValue(entry.EntityIndex, out DBObject obj))
+                    {
+                        errors.Add($"{Path.GetFileName(file)}: Missing {entry.EntityType}[{entry.EntityIndex}].");
+                        continue;
+                    }
+
+                    PropertyInfo prop = collection.EntityType.GetProperty(fieldName, BindingFlags.Public | BindingFlags.Instance | BindingFlags.IgnoreCase);
+                    if (prop == null || !prop.CanWrite || prop.PropertyType != typeof(string))
+                    {
+                        errors.Add($"{Path.GetFileName(file)}: '{collection.EntityType.Name}.{fieldName}' is not a writable string property.");
+                        continue;
+                    }
+
+                    if (IsForbiddenLocalizationField(collection.EntityType.Name, prop.Name, obj))
+                    {
+                        errors.Add($"{Path.GetFileName(file)}: '{collection.EntityType.Name}.{prop.Name}'[{entry.EntityIndex}] is forbidden from localization.");
+                        continue;
+                    }
+
+                    string baseVal = prop.GetValue(obj) as string ?? string.Empty;
+                    string locVal = entry.Value ?? string.Empty;
+                    if (!string.IsNullOrWhiteSpace(baseVal) && string.IsNullOrWhiteSpace(locVal))
+                    {
+                        errors.Add($"{Path.GetFileName(file)}: Empty translation for {collection.EntityType.Name}[{entry.EntityIndex}].{prop.Name}.");
+                        continue;
+                    }
+
+                    if (collection.EntityType == typeof(NPCPage) && prop.Name == nameof(NPCPage.Say))
+                    {
+                        if (!MultisetEqual(ExtractTokens(buttonRx, baseVal, "ID"), ExtractTokens(buttonRx, locVal, "ID")))
+                            errors.Add($"{Path.GetFileName(file)}: NPCPage[{entry.EntityIndex}].Say button IDs mismatch.");
+                        if (!MultisetEqual(ExtractTokens(colourRx, baseVal, "Colour"), ExtractTokens(colourRx, locVal, "Colour")))
+                            errors.Add($"{Path.GetFileName(file)}: NPCPage[{entry.EntityIndex}].Say colour tags mismatch.");
+                        if (!MultisetEqual(ExtractTokens(valueRx, baseVal, "Text"), ExtractTokens(valueRx, locVal, "Text")))
+                            errors.Add($"{Path.GetFileName(file)}: NPCPage[{entry.EntityIndex}].Say value tags mismatch.");
+                    }
+                    else
+                    {
+                        List<string> basePlaceholders = placeholderRx.Matches(baseVal).Select(m => m.Value).OrderBy(x => x, StringComparer.Ordinal).ToList();
+                        List<string> locPlaceholders = placeholderRx.Matches(locVal).Select(m => m.Value).OrderBy(x => x, StringComparer.Ordinal).ToList();
+                        if (!basePlaceholders.SequenceEqual(locPlaceholders))
+                            errors.Add($"{Path.GetFileName(file)}: Format placeholders mismatch for {collection.EntityType.Name}[{entry.EntityIndex}].{prop.Name}.");
+                    }
+
+                    var dedupKey = (collection.EntityType.Name, entry.EntityIndex, prop.Name, normalizedLocale);
+                    if (!seen.Add(dedupKey))
+                    {
+                        errors.Add($"{Path.GetFileName(file)}: Duplicate entry ({dedupKey.Item1}, {dedupKey.Item2}, {dedupKey.Item3}, {dedupKey.Item4}).");
+                        continue;
+                    }
+
+                    validated.Add(new LocalizationRecord(collection.EntityType.Name, entry.EntityIndex, prop.Name, normalizedLocale, locVal));
+                }
+            }
+
+            if (errors.Count > 0)
+            {
+                Console.Error.WriteLine($"Localization validation FAILED with {errors.Count} error(s):");
+                foreach (string err in errors.Take(40))
+                    Console.Error.WriteLine("  - " + err);
+                return 1;
+            }
+
+            Console.WriteLine($"Validated {validated.Count} localization entries across {files.Length} file(s).");
+
+            if (!verifyOnly)
+            {
+                pgBackend.UpsertLocalizations(validated);
+                Console.WriteLine($"Upserted {validated.Count} entries into PostgreSQL system.localization_entries.");
+
+                if (!string.IsNullOrWhiteSpace(snapshotOut))
+                {
+                    pgBackend.ExportSystemSnapshot(pgSession, snapshotOut);
+                    SnapshotMetadata meta = SystemSnapshotCodec.ReadMetadata(snapshotOut);
+                    Console.WriteLine($"Exported System.snapshot -> '{Path.GetFullPath(snapshotOut)}' (Version={meta.SystemDatabaseVersion}, Tables={meta.TableCount}, Localizations={meta.LocalizationCount})");
+                }
+            }
+
+            return 0;
+        }
+
+        private static bool IsForbiddenLocalizationField(string entityType, string fieldName, DBObject obj)
+        {
+            if (entityType.Equals(nameof(MapInfo), StringComparison.OrdinalIgnoreCase) &&
+                fieldName.Equals(nameof(MapInfo.FileName), StringComparison.OrdinalIgnoreCase))
+                return true;
+
+            if (entityType.Equals(nameof(NPCPage), StringComparison.OrdinalIgnoreCase) &&
+                (fieldName.Equals(nameof(NPCPage.Arguments), StringComparison.OrdinalIgnoreCase) ||
+                 fieldName.Equals(nameof(NPCPage.Description), StringComparison.OrdinalIgnoreCase)))
+                return true;
+
+            if (entityType.Equals(nameof(NPCAction), StringComparison.OrdinalIgnoreCase) &&
+                obj is NPCAction action && action.ActionType != NPCActionType.Message)
+                return true;
+
+            return false;
+        }
+
+        private static List<string> ExtractTokens(Regex rx, string text, string groupName) =>
+            rx.Matches(text ?? string.Empty)
+                .Select(m => m.Groups[groupName].Value)
+                .OrderBy(x => x, StringComparer.Ordinal)
+                .ToList();
+
+        private static bool MultisetEqual(List<string> a, List<string> b) =>
+            a.Count == b.Count && a.SequenceEqual(b, StringComparer.Ordinal);
+
+        private sealed class LocalizationPackDocument
+        {
+            public string Locale { get; set; }
+            public List<LocalizationPackEntry> Entries { get; set; }
+        }
+
+        private sealed class LocalizationPackEntry
+        {
+            public string EntityType { get; set; }
+            public int EntityIndex { get; set; }
+            public string FieldName { get; set; }
+            public string PropertyName { get; set; }
+            public string Value { get; set; }
         }
 
         private static int RunExportSnapshot(string pgConn, string outputPath)
@@ -338,6 +535,7 @@ namespace MirDbToPostgres
             Console.WriteLine("  MirDbToPostgres migrate --source-dir <dbDir> --pg <connStr> [--export-snapshot <path>] [--verify]");
             Console.WriteLine("  MirDbToPostgres verify  --source-dir <dbDir> --pg <connStr>");
             Console.WriteLine("  MirDbToPostgres export-snapshot --pg <connStr> --output <path>");
+            Console.WriteLine("  MirDbToPostgres import-localization --source-dir <dir> --pg <connStr> [--export-snapshot <path>] [--verify-only]");
         }
 
         private sealed class TempMirDbCopy : IDisposable

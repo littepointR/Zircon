@@ -31,7 +31,7 @@ namespace Server.Models.Monsters
             DespawnTime = SEnvir.Now.AddMinutes(20);
 
             foreach (SConnection con in SEnvir.Connections)
-                con.ReceiveChat(string.Format(con.Language.LairGateOpen, CurrentMap.Info.Description, CurrentLocation), MessageType.System);
+                con.ReceiveChat(string.Format(con.Language.LairGateOpen, con.Localize(CurrentMap.Info), CurrentLocation), MessageType.System);
 
         }
 

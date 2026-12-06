@@ -34,7 +34,7 @@ namespace Server.Models.Magics
         {
             if (CurrentMap.Info.SkillDelay > 0)
             {
-                Player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.SkillBadMap, Magic.Info.Name), MessageType.System);
+                Player.Connection.ReceiveChatWithObservers(con => string.Format(con.Language.SkillBadMap, con.Localize(Magic.Info)), MessageType.System);
                 return;
             }
 
