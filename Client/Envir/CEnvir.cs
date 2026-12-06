@@ -99,9 +99,26 @@ namespace Client.Envir
         public static void LoadLanguage()
         {
             bool isChinese = SystemSnapshotCodec.IsChineseLocale(Config.Language);
-            Language = isChinese
-                ? (StringMessages)ConfigReader.ConfigObjects[typeof(ChineseMessages)]
-                : (StringMessages)ConfigReader.ConfigObjects[typeof(EnglishMessages)];
+            if (isChinese)
+            {
+                if (!ConfigReader.ConfigObjects.TryGetValue(typeof(ChineseMessages), out object obj) || obj is not ChineseMessages)
+                {
+                    obj = new ChineseMessages();
+                    ConfigReader.ConfigObjects[typeof(ChineseMessages)] = obj;
+                }
+
+                Language = (StringMessages)obj;
+            }
+            else
+            {
+                if (!ConfigReader.ConfigObjects.TryGetValue(typeof(EnglishMessages), out object obj) || obj is not EnglishMessages)
+                {
+                    obj = new EnglishMessages();
+                    ConfigReader.ConfigObjects[typeof(EnglishMessages)] = obj;
+                }
+
+                Language = (StringMessages)obj;
+            }
 
             Functions.UseChineseTimeFormat = isChinese;
             ClientLocalization.Apply(Language);

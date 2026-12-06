@@ -1,0 +1,2735 @@
+{
+  "locale": "zh-CN",
+  "entries": [
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 64,
+      "fieldName": "AcceptText",
+      "value": "我们的那批油料已经超过五天音讯全无了，你去凡尘行省走一趟，查明究竟出了什么状况。千万别独自前往，[PLAYERNAME]，凡尘行省可是一个危机四伏的地方。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 64,
+      "fieldName": "ArchiveText",
+      "value": "你前往凡尘行省拜访了赫尔曼。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 64,
+      "fieldName": "CompletedText",
+      "value": "哦，一张生面孔啊，你找我有什么事？"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 64,
+      "fieldName": "ProgressText",
+      "value": "伦纳德委托你前往西面的村庄调查情况。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 64,
+      "fieldName": "QuestName",
+      "value": "供与求"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 65,
+      "fieldName": "AcceptText",
+      "value": "我听说村里正被附近的半兽人搞得焦头烂额，它们还霸占了矿洞。你去镇上找阿尔弗雷德谈谈，看看能帮上什么忙。好了，别来烦我。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 65,
+      "fieldName": "ArchiveText",
+      "value": "看来这个村庄一直饱受半兽人袭击的困扰，他们急需援助。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 65,
+      "fieldName": "CompletedText",
+      "value": "你来得真是太及时了，冒险者！"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 65,
+      "fieldName": "ProgressText",
+      "value": "赫尔曼让你去寻找阿尔弗雷德。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 65,
+      "fieldName": "QuestName",
+      "value": "矿区侵扰"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 66,
+      "fieldName": "AcceptText",
+      "value": "这一带的半兽人已经彻底失控了，它们一天比一天强大，已经到了我们无法掌控的地步。拜托你，去尽可能多地消灭一些半兽人吧！"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 66,
+      "fieldName": "ArchiveText",
+      "value": "你消灭了一些半兽人，让布雷德很是满意。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 66,
+      "fieldName": "CompletedText",
+      "value": "我就知道可以信赖你，冒险者！现在，真正的考验才刚刚开始。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 66,
+      "fieldName": "ProgressText",
+      "value": "布雷德希望你前去消灭行省内的半兽人。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 66,
+      "fieldName": "QuestName",
+      "value": "天哪，半兽人！"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 67,
+      "fieldName": "AcceptText",
+      "value": "半兽卫士挥舞的战斧是用珍贵金属打造的，要是能回收一批回来，我们就能锻造出更精良的武器。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 67,
+      "fieldName": "ArchiveText",
+      "value": "你替高沃特击杀了一些半兽卫士。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 67,
+      "fieldName": "CompletedText",
+      "value": "哇，真没想到你竟然做到了。我还以为这趟是把你往死路上送呢！"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 67,
+      "fieldName": "ProgressText",
+      "value": "为高沃特收集3把战斧。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 67,
+      "fieldName": "QuestName",
+      "value": "痛击要害"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 68,
+      "fieldName": "AcceptText",
+      "value": "那群半兽人偷了我妻子的衣服，还自己穿在身上！快去追踪这些男扮女装的半兽人，我亲眼看见那帮恶徒逃往西北方的营地了。趁我妻子还没发现衣服丢了，赶紧把她的连衣裙夺回来！"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 68,
+      "fieldName": "ArchiveText",
+      "value": "你找回了几件略微撑变形且沾有污渍的女式衣物，并将它们交还给了吉尔。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 68,
+      "fieldName": "CompletedText",
+      "value": "谢谢你！你可真是救了我一命，但愿这些衣服没被撑得太变形。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 68,
+      "fieldName": "ProgressText",
+      "value": "吉尔需要你帮他找回妻子的衣物，免得他惹上麻烦。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 68,
+      "fieldName": "QuestName",
+      "value": "今夜真迷人"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 69,
+      "fieldName": "AcceptText",
+      "value": "是时候夺回被半兽人霸占的矿洞了。召集好你的队伍、备齐补给，向西北方进发，斩杀潜伏在矿洞深处的半兽酋长。千万小心，[PLAYERNAME]，这绝非易事。半兽酋长是极为强悍的精英强敌，绝不会轻易倒下。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 69,
+      "fieldName": "ArchiveText",
+      "value": "你击杀了半兽酋长，为村庄夺回了矿洞。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 69,
+      "fieldName": "CompletedText",
+      "value": "你真是个英雄！真不敢相信你居然做到了，你击败了半兽酋长，拯救了我们的村庄！"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 69,
+      "fieldName": "ProgressText",
+      "value": "你是村庄夺回矿洞的最后希望。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 69,
+      "fieldName": "QuestName",
+      "value": "矿工突袭"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 70,
+      "fieldName": "AcceptText",
+      "value": "请你返回比奇，告诉伦纳德他的那批油料一有办法运送就会立刻发过去。我会让他为你所付出的一切给予丰厚的酬谢——毕竟没有你的帮助，我们绝不可能渡过这次难关，[PLAYERNAME]。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 70,
+      "fieldName": "ArchiveText",
+      "value": "你帮助了凡尘行省的村民们。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 70,
+      "fieldName": "CompletedText",
+      "value": "啊，[PLAYERNAME]，看来你是带着好消息回来的。我这里备了些东西送给你，希望足以报答你的胆识与英勇。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 70,
+      "fieldName": "ProgressText",
+      "value": "返回比奇城向伦纳德复命。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 70,
+      "fieldName": "QuestName",
+      "value": "宝贝，油来了"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 81,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭比奇城、潘夜村和失落乐园周边的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 81,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 81,
+      "fieldName": "ProgressText",
+      "value": "你需要在比奇城、潘夜村和失落乐园周边击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 81,
+      "fieldName": "QuestName",
+      "value": "1-20级每日任务：新手村"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 82,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭比奇洞穴、潘夜洞穴或失落乐园洞穴内的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 82,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 82,
+      "fieldName": "ProgressText",
+      "value": "你需要在比奇洞穴、潘夜洞穴或失落乐园洞穴击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 82,
+      "fieldName": "QuestName",
+      "value": "1-20级每日任务：骷髅洞"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 83,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭废弃矿洞内的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 83,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 83,
+      "fieldName": "ProgressText",
+      "value": "你需要在废弃矿洞击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 83,
+      "fieldName": "QuestName",
+      "value": "1-20级每日任务：废弃矿洞"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 84,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭跳蚤洞内的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 84,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 84,
+      "fieldName": "ProgressText",
+      "value": "你需要在跳蚤洞击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 84,
+      "fieldName": "QuestName",
+      "value": "1-20级每日任务：跳蚤洞"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 85,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭诺玛村周边的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 85,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 85,
+      "fieldName": "ProgressText",
+      "value": "你需要在诺玛村周边击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 85,
+      "fieldName": "QuestName",
+      "value": "1-20级每日任务：诺玛村"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 86,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭蚂蚁洞中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 86,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 86,
+      "fieldName": "ProgressText",
+      "value": "你需要在蚂蚁洞击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 86,
+      "fieldName": "QuestName",
+      "value": "1-20级每日任务：蚂蚁洞"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 87,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭潘夜山谷南部的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 87,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 87,
+      "fieldName": "ProgressText",
+      "value": "你需要在潘夜山谷南部击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 87,
+      "fieldName": "QuestName",
+      "value": "21-30级每日任务：潘夜山谷南部"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 88,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭石墓中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 88,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 88,
+      "fieldName": "ProgressText",
+      "value": "你需要在石墓击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 88,
+      "fieldName": "QuestName",
+      "value": "21-30级每日任务：石墓"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 89,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭沃玛神殿中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 89,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 89,
+      "fieldName": "ProgressText",
+      "value": "你需要在沃玛神殿击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 89,
+      "fieldName": "QuestName",
+      "value": "21-30级每日任务：沃玛神殿"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 90,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭绝望山谷中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 90,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 90,
+      "fieldName": "ProgressText",
+      "value": "你需要在绝望山谷击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 90,
+      "fieldName": "QuestName",
+      "value": "21-30级每日任务：绝望山谷"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 91,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭潘夜岛周边的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 91,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 91,
+      "fieldName": "ProgressText",
+      "value": "你需要在潘夜岛周边击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 91,
+      "fieldName": "QuestName",
+      "value": "21-30级每日任务：潘夜岛"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 92,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭潘夜石窟中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 92,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 92,
+      "fieldName": "ProgressText",
+      "value": "你需要在潘夜石窟击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 92,
+      "fieldName": "QuestName",
+      "value": "31-40级每日任务：潘夜石窟"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 93,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭沙漠周边的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 93,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 93,
+      "fieldName": "ProgressText",
+      "value": "你需要在沙漠周边击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 93,
+      "fieldName": "QuestName",
+      "value": "31-40级每日任务：沙漠"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 94,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭幻影森林中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 94,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 94,
+      "fieldName": "ProgressText",
+      "value": "你需要在幻影森林击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 94,
+      "fieldName": "QuestName",
+      "value": "31-40级每日任务：幻影森林"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 95,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭赤月峡谷中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 95,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 95,
+      "fieldName": "ProgressText",
+      "value": "你需要在赤月峡谷击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 95,
+      "fieldName": "QuestName",
+      "value": "31-40级每日任务：赤月峡谷"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 97,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭潘夜神殿中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 97,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 97,
+      "fieldName": "ProgressText",
+      "value": "你需要在潘夜神殿击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 97,
+      "fieldName": "QuestName",
+      "value": "41-50级每日任务：潘夜神殿"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 98,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭黑度宫中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 98,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 98,
+      "fieldName": "ProgressText",
+      "value": "你需要在黑度宫击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 98,
+      "fieldName": "QuestName",
+      "value": "41-50级每日任务：黑度宫"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 99,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭真天宫中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 99,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 99,
+      "fieldName": "ProgressText",
+      "value": "你需要在真天宫击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 99,
+      "fieldName": "QuestName",
+      "value": "41-50级每日任务：真天宫"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 100,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭失落乐园森林中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 100,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 100,
+      "fieldName": "ProgressText",
+      "value": "你需要在失落乐园森林击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 100,
+      "fieldName": "QuestName",
+      "value": "41-50级每日任务：失落乐园森林"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 102,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭冰霜地牢中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 102,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 102,
+      "fieldName": "ProgressText",
+      "value": "你需要在冰霜地牢击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 102,
+      "fieldName": "QuestName",
+      "value": "51-60级每日任务：冰霜地牢"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 103,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭幽灵船上的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 103,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 103,
+      "fieldName": "ProgressText",
+      "value": "你需要在幽灵船上击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 103,
+      "fieldName": "QuestName",
+      "value": "51-60级每日任务：幽灵船"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 104,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭冰霜村中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 104,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 104,
+      "fieldName": "ProgressText",
+      "value": "你需要在冰霜村击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 104,
+      "fieldName": "QuestName",
+      "value": "51-60级每日任务：冰霜村"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 105,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭熔岩洞穴中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 105,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 105,
+      "fieldName": "ProgressText",
+      "value": "你需要在熔岩洞穴击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 105,
+      "fieldName": "QuestName",
+      "value": "51-60级每日任务：熔岩洞穴"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 106,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭赤龙巢穴中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 106,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 106,
+      "fieldName": "ProgressText",
+      "value": "你需要在赤龙巢穴击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 106,
+      "fieldName": "QuestName",
+      "value": "51-60级每日任务：赤龙巢穴"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 107,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭沙漠地牢中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 107,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 107,
+      "fieldName": "ProgressText",
+      "value": "你需要在沙漠地牢击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 107,
+      "fieldName": "QuestName",
+      "value": "51-60级每日任务：沙漠地牢"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 108,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭亡者山谷中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 108,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 108,
+      "fieldName": "ProgressText",
+      "value": "你需要在亡者山谷击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 108,
+      "fieldName": "QuestName",
+      "value": "61级以上每日任务：亡者山谷"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 109,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭潘妖洞中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 109,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 109,
+      "fieldName": "ProgressText",
+      "value": "你需要在潘妖洞击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 109,
+      "fieldName": "QuestName",
+      "value": "61级以上每日任务：潘妖洞"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 110,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭古鲁洞中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 110,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 110,
+      "fieldName": "ProgressText",
+      "value": "你需要在古鲁洞击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 110,
+      "fieldName": "QuestName",
+      "value": "61级以上每日任务：古鲁洞"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 111,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭玄门神殿中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 111,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 111,
+      "fieldName": "ProgressText",
+      "value": "你需要在玄门神殿击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 111,
+      "fieldName": "QuestName",
+      "value": "61级以上每日任务：玄门神殿"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 112,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭神龙深渊中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 112,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 112,
+      "fieldName": "ProgressText",
+      "value": "你需要在神龙深渊击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 112,
+      "fieldName": "QuestName",
+      "value": "61级以上每日任务：神龙深渊"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 113,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭冰霜圣殿中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 113,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 113,
+      "fieldName": "ProgressText",
+      "value": "你需要在冰霜圣殿击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 113,
+      "fieldName": "QuestName",
+      "value": "61级以上每日任务：冰霜圣殿"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 114,
+      "fieldName": "AcceptText",
+      "value": "在公告牌的一角悄悄夹着一张来自失落乐园道士们的便条。他们需要从各种植物和怪物身上获取材料，上面写着：需要1个金栗子、1颗稀有宝石、1块僵尸肉和1根大骷髅骨。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 114,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 114,
+      "fieldName": "ProgressText",
+      "value": "你需要找到以下物品：1个金栗子、1颗稀有宝石、1块僵尸肉和1根大骷髅骨。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 114,
+      "fieldName": "QuestName",
+      "value": "1-30级每周任务：跑腿寻物"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 115,
+      "fieldName": "AcceptText",
+      "value": "公告牌上垂挂着一封印有战士公会徽记的信函。信中写道，若有人敢于挑战自身极限，便去战斗中击败这些凶残的怪物：半兽勇士、骷髅精灵、尸王、剧毒刺王、蚂蚁将军、嗜血食尸鬼、嗜血僵尸、白野猪、尤玛魔卫和邪恶钳虫。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 115,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 115,
+      "fieldName": "ProgressText",
+      "value": "你需要击杀以下精英首领：半兽勇士、骷髅精灵、尸王、剧毒刺王、蚂蚁将军、嗜血食尸鬼、嗜血僵尸、白野猪、尤玛魔卫和邪恶钳虫。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 115,
+      "fieldName": "QuestName",
+      "value": "1-30级每周任务：精英怪物狩猎"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 116,
+      "fieldName": "AcceptText",
+      "value": "这是潘夜村居民们联名发出的求助。他们恳请冒险者前去铲除盘踞在村落周边各处的邪恶势力。请击杀以下目标：骨鬼将、诺玛大萨满、蜘蛛女皇、赤月亲卫。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 116,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 116,
+      "fieldName": "ProgressText",
+      "value": "你需要击杀以下精英首领：骨鬼将、诺玛大萨满、蜘蛛女皇、赤月亲卫。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 116,
+      "fieldName": "QuestName",
+      "value": "31-40级每周任务：精英怪物狩猎"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 117,
+      "fieldName": "AcceptText",
+      "value": "告示上留下了一笔丰厚的赏金，悬赏剿灭正蛰伏在各自巢穴中的强大魔头。趁它们还未苏醒并袭击当地居民，前去斩杀以下首领：利齿猪王、尤玛王、触龙神、骷髅教主、赤月恶魔。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 117,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 117,
+      "fieldName": "ProgressText",
+      "value": "你需要击杀以下首领：利齿猪王、尤玛王、触龙神、骷髅教主、赤月恶魔。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 117,
+      "fieldName": "QuestName",
+      "value": "31-40级每周任务：史诗怪物狩猎"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 118,
+      "fieldName": "AcceptText",
+      "value": "在公告牌下方贴着一张略微破损的便条，落款为新手公会，上面请求技艺精湛的冒险者们协助应对周边行省逼近的威胁。请击杀以下目标：祖玛护法、潘夜鬼将、黑度首将、震天首将、狂暴武士以及诺玛突击队长。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 118,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 118,
+      "fieldName": "ProgressText",
+      "value": "你需要击杀以下精英首领：祖玛护法、潘夜鬼将、黑度首将、震天首将、狂暴武士和诺玛突击队长。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 118,
+      "fieldName": "QuestName",
+      "value": "41-50级每周任务：精英怪物狩猎"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 119,
+      "fieldName": "AcceptText",
+      "value": "公告牌右上角钉着一张城镇守卫留下的告示。上面写着村民们因怪物势力接连不断的袭击而苦不堪言，恳请一队冒险者前往除掉以下首领：祖玛教主、潘夜牛魔王、黑度魔神以及震天魔神。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 119,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 119,
+      "fieldName": "ProgressText",
+      "value": "你需要击杀以下首领：祖玛教主、潘夜牛魔王、黑度魔神和震天魔神。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 119,
+      "fieldName": "QuestName",
+      "value": "41-50级每周任务：史诗怪物狩猎"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 120,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌正中看到一封封印完好的亲笔信，上面印有比奇王室的徽记。王室正在招募训练有素的冒险者，肩负起讨伐邪恶势力的重任。信中要求击杀以下魔物头目：霸王守卫、东境蚩尤将军、西境蚩尤将军、魔石狂魔。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 120,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 120,
+      "fieldName": "ProgressText",
+      "value": "你需要击杀以下精英首领：霸王守卫、东境蚩尤将军、西境蚩尤将军、魔石狂魔。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 120,
+      "fieldName": "QuestName",
+      "value": "51-60级每周任务：精英怪物狩猎"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 122,
+      "fieldName": "AcceptText",
+      "value": "你看到公告牌上钉着一张告示，上面要求你击杀以下首领：冰霜领主·火影、狂暴冰虎、狂暴触龙神、狂暴骷髅教主以及霸王教主。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 122,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 122,
+      "fieldName": "ProgressText",
+      "value": "你需要击杀以下首领：冰霜领主·火影、狂暴冰虎、狂暴触龙神、狂暴骷髅教主和霸王教主。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 122,
+      "fieldName": "QuestName",
+      "value": "51-60级每周任务：史诗怪物狩猎"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 123,
+      "fieldName": "AcceptText",
+      "value": "你看到公告牌上钉着一张告示，上面要求你击杀以下首领：萨玛先知、萨玛巫师、黎明女王、真龙帝君·真灵、真龙女皇·真露以及潘夜鬼王古扎克。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 123,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 123,
+      "fieldName": "ProgressText",
+      "value": "你需要击杀以下首领：萨玛先知、萨玛巫师、黎明女王、真龙帝君·真灵、真龙女皇·真露和潘夜鬼王古扎克。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 123,
+      "fieldName": "QuestName",
+      "value": "61级以上每周任务：史诗怪物狩猎"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 124,
+      "fieldName": "AcceptText",
+      "value": "我的侄子雅各布几周前动身去给修道院的僧侣们送补给，到现在还没有回来。拜托了，我很担心他的安危，请帮我去看看他的情况吧。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 124,
+      "fieldName": "CompletedText",
+      "value": "令你绝望的是，你发现了一具年轻男子的尸体，那无疑就是阿尔弗雷德失踪的侄子。可这里究竟发生了什么？"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 124,
+      "fieldName": "ProgressText",
+      "value": "阿尔弗雷德委托你去寻找他失踪的侄子。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 124,
+      "fieldName": "QuestName",
+      "value": "雅各布失踪"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 125,
+      "fieldName": "AcceptText",
+      "value": "一道血迹从这名男子的尸体旁一路延伸进修道院地下室。这里无论发生了什么，源头必定就在下面。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 125,
+      "fieldName": "CompletedText",
+      "value": "*咳咳* 冒险者，你一定要帮帮我们。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 125,
+      "fieldName": "ProgressText",
+      "value": "调查修道院地下室。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 125,
+      "fieldName": "QuestName",
+      "value": "地下室潜伏者"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 126,
+      "fieldName": "AcceptText",
+      "value": "恶魔已经通过神殿下方的地下墓穴潜入了我们的世界。在它们集结大军肆虐我们的家园之前，你必须竭尽全力阻止它们。趁一切还来得及，快去通知镇上的居民并派人支援！"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 126,
+      "fieldName": "CompletedText",
+      "value": "谢谢你带回我侄子的消息，但现在还不是悲伤的时候。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 126,
+      "fieldName": "ProgressText",
+      "value": "垂死的僧侣请你向凡尘行省的镇民发出警告。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 126,
+      "fieldName": "QuestName",
+      "value": "雅各布之死"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 127,
+      "fieldName": "AcceptText",
+      "value": "现在可不是歇息的时候，[PLAYERNAME]。快去找铁匠谈谈，我敢肯定他手里有些能帮我们化解眼下困境的工具。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 127,
+      "fieldName": "CompletedText",
+      "value": "你来得正是时候，[PLAYERNAME]。上次承蒙你的相助我一直记在心里，或许现在正是我报答你的时候了。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 127,
+      "fieldName": "ProgressText",
+      "value": "阿尔弗雷德让你去找铁匠谈谈。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 127,
+      "fieldName": "QuestName",
+      "value": "战前准备"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 128,
+      "fieldName": "AcceptText",
+      "value": "我手头有一份绝妙的炸药图纸，威力足以把那些恶魔炸回地狱，只可惜还缺一味能增强威力的材料。或许你可以帮我从那些恶魔身上采集一些样本回来。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 128,
+      "fieldName": "CompletedText",
+      "value": "干得好，[PLAYERNAME]，我这就立刻把炸弹为你做好。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 128,
+      "fieldName": "ProgressText",
+      "value": "高沃特需要你从地下墓穴的恶魔身上收集硫磺。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 128,
+      "fieldName": "QuestName",
+      "value": "玩火"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 129,
+      "fieldName": "AcceptText",
+      "value": "我听说修道院那些可怜的僧侣们遭遇的惨剧了。如果传言属实，恶魔大军一旦杀来，我们这座小镇恐怕会瞬间沦为废墟。拜托了，请你务必想尽一切办法阻止它们！"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 129,
+      "fieldName": "CompletedText",
+      "value": "你真是我们小镇的大英雄，没有你的帮助，这里早已化作一片废墟了。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 129,
+      "fieldName": "ProgressText",
+      "value": "吉尔希望你前往地下墓穴击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 129,
+      "fieldName": "QuestName",
+      "value": "阻滞入侵"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 130,
+      "fieldName": "AcceptText",
+      "value": "这或许是千载难逢的机会，[PLAYERNAME]。如果你正好要前往地下墓穴，途中若发现任何可用于炼制珍稀药剂的有机材料，我都万分感激。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 130,
+      "fieldName": "CompletedText",
+      "value": "太棒了！想想我能用这些材料调配出怎样的秘药吧。谢谢你，[PLAYERNAME]！"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 130,
+      "fieldName": "ProgressText",
+      "value": "拉妮请求你把找到的材料带给她。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 130,
+      "fieldName": "QuestName",
+      "value": "千载难逢"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 131,
+      "fieldName": "AcceptText",
+      "value": "我丈夫已经前去抵御从修道院地下室涌出的入侵了，可我担心他和其他守卫人手不足，没法平安回到我身边。求你无论如何帮帮他们吧。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 131,
+      "fieldName": "CompletedText",
+      "value": "我听说了你在里面的所作所为和过人本领。我们欠你一份天大的人情。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 131,
+      "fieldName": "ProgressText",
+      "value": "梅拉请求你击杀地下墓穴中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 131,
+      "fieldName": "QuestName",
+      "value": "荡魔除恶"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 132,
+      "fieldName": "AcceptText",
+      "value": "我们已经派出了一支先遣小队，去查明恶魔究竟是如何闯入我们世界的，[PLAYERNAME]。带上铁匠交给你的炸药，深入地下墓穴找到卫队长，他会向你说明接下来的行动。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 132,
+      "fieldName": "CompletedText",
+      "value": "我们根本毫无胜算，[PLAYERNAME]。在场没有一个人能抵挡得住那群怪物……听着弟兄们被那些鬼东西活生生撕成两半的惨叫，那场面简直惨绝人寰。你就是守卫这片土地最后的希望了。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 132,
+      "fieldName": "ProgressText",
+      "value": "阿尔弗雷德派你前往地下墓穴深处寻找卫队长。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 132,
+      "fieldName": "QuestName",
+      "value": "摧毁魔界之门"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 133,
+      "fieldName": "AcceptText",
+      "value": "在我的弟兄们全军覆没之前，我们发现了几座恶魔用来潜入这个世界的传送门。只要你能靠近并安放炸药，或许就有机会彻底摧毁这些传送门、阻止魔军入侵。但千万小心，潜伏在里面的魔物一击就能覆灭我整支小队……*呃啊啊……我快撑不住了……*"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 133,
+      "fieldName": "CompletedText",
+      "value": "你还活着？这么说……你成功把炸药安放好了？"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 133,
+      "fieldName": "ProgressText",
+      "value": "卫队长嘱咐你在地下墓穴3层的恶魔之门处安放炸药。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 133,
+      "fieldName": "QuestName",
+      "value": "摧毁魔界之门（二）"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 134,
+      "fieldName": "AcceptText",
+      "value": "回去告诉阿尔弗雷德，恶魔的入侵已经被阻止了。我会留下来引爆炸药为你争取逃生时间，我们今日在此所做的一切绝不会被世人遗忘，[PLAYERNAME]。快走吧，我会挡住它们的攻势，把这群畜生炸回它们老家去！"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 134,
+      "fieldName": "CompletedText",
+      "value": "你真的成功挫败了恶魔的入侵？可小队的其他人呢？……你说他们全都阵亡了？听到这个消息，实在令人痛心。今晚我们将设宴致敬他们的英勇牺牲，也赞颂你的无畏壮举。谢谢你，[PLAYERNAME]。你与众将士不仅拯救了这座村庄，更拯救了整片大地。请收下这个，作为我们由衷感激的心意。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 134,
+      "fieldName": "ProgressText",
+      "value": "卫队长让你回去向阿尔弗雷德复命。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 134,
+      "fieldName": "QuestName",
+      "value": "牺牲的回响"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 135,
+      "fieldName": "AcceptText",
+      "value": "天哪，这简直糟透了，[PLAYERNAME]！眼看圣诞节就要到了，我老伴竟然喝得酩酊大醉！他已经把圣诞礼物扔得满世界都是了。趁还没人发现，快帮我销毁掉一些圣诞礼物，收拾好这个烂摊子吧。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 135,
+      "fieldName": "CompletedText",
+      "value": "哦，太感谢你了，[PLAYERNAME]，希望没人注意到刚才的闹剧。请拿好这把钥匙，它可以把我们传送到我老伴的工坊，去彻底制止这场闹剧。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 135,
+      "fieldName": "ProgressText",
+      "value": "帮助圣诞老奶奶收拾这个烂摊子。前往比奇城、潘夜村、诺玛村、失落乐园或凡尘行省销毁圣诞礼物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 135,
+      "fieldName": "QuestName",
+      "value": "圣诞老人醉酒狂欢！（已归档）"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 136,
+      "fieldName": "AcceptText",
+      "value": "我真不敢相信眼前的一切！看样子圣诞老人还把他的私藏烈酒分给了大家，现在一个个都闹翻天了。我们必须制止这一切。求你了，[PLAYERNAME]，你能帮帮我吗？"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 136,
+      "fieldName": "CompletedText",
+      "value": "谢谢你，[PLAYERNAME]，不过我觉得要想让一切恢复正常，还得花上好一阵子呢。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 136,
+      "fieldName": "ProgressText",
+      "value": "你需要阻止圣诞老人的狂暴行径，击杀醉酒圣诞老人与圣诞侍女，并协助恢复当地野生动物的秩序。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 136,
+      "fieldName": "QuestName",
+      "value": "清理圣诞残局（已归档）"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 137,
+      "fieldName": "AcceptText",
+      "value": "周围的野生动物看起来依然焦躁不安。去让它们冷静下来，或者干脆帮它们解脱吧。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 137,
+      "fieldName": "CompletedText",
+      "value": "谢谢你，[PLAYERNAME]，不过要是能至少救下那么一两只就更好了。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 137,
+      "fieldName": "ProgressText",
+      "value": "你需要清理当地的野生动物。击杀50只野生动物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 137,
+      "fieldName": "QuestName",
+      "value": "清理狂躁野兽（已归档）"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 138,
+      "fieldName": "AcceptText",
+      "value": "圣诞老人最得力的助手鲁道夫还在发狂暴走。请帮它早日解脱吧。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 138,
+      "fieldName": "CompletedText",
+      "value": "谢谢你，[PLAYERNAME]，让鲁道夫得以安息。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 138,
+      "fieldName": "ProgressText",
+      "value": "你需要击杀鲁道夫。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 138,
+      "fieldName": "QuestName",
+      "value": "平安夜（已归档）"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 139,
+      "fieldName": "AcceptText",
+      "value": "一个毛茸茸的大怪物偷走了圣诞节！它正躲在山上囤积礼物呢，快去收拾它吧。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 139,
+      "fieldName": "CompletedText",
+      "value": "谢谢你，[PLAYERNAME]，你再一次拯救了圣诞节！"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 139,
+      "fieldName": "ProgressText",
+      "value": "你需要击杀山上的雪怪。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 139,
+      "fieldName": "QuestName",
+      "value": "雪怪盗礼之寒（已归档）"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 141,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭祖玛寺庙中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 141,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 141,
+      "fieldName": "ProgressText",
+      "value": "你需要在祖玛寺庙击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 141,
+      "fieldName": "QuestName",
+      "value": "41-50级每日任务：祖玛寺庙"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 142,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭诺玛遗址中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 142,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 142,
+      "fieldName": "ProgressText",
+      "value": "你需要在诺玛遗址击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 142,
+      "fieldName": "QuestName",
+      "value": "41-50级每日任务：诺玛遗址"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 143,
+      "fieldName": "AcceptText",
+      "value": "[PLAYERNAME]，我需要你的帮助。你或许会对我们在南边新发现的那座秘境感兴趣。听说那里生长着一些稀有的草药，如果你正好打算进去探险，能不能顺便帮我采集一些回来？我想用它们来炼制强效安神药丸。只要能带回来一些，等我炼成了也会分你一份。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 143,
+      "fieldName": "CompletedText",
+      "value": "太出色的收获了，[PLAYERNAME]！现在我只要想办法把它们炼成药剂，又不会把全村人都催眠得陷入沉睡就行了。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 143,
+      "fieldName": "ProgressText",
+      "value": "拉妮请你从繁花秘境的怪物身上收集花瓣。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 143,
+      "fieldName": "QuestName",
+      "value": "应季花材"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 144,
+      "fieldName": "AcceptText",
+      "value": "恕我冒昧，英雄，请助我一臂之力。你也看到了，这片土地已被诸多怪物侵蚀，而近来西南方的高塔中又冒出了一股新的威胁。请你前去探查并消灭里面的所有敌人，然后回来向我们汇报。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 144,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，[PLAYERNAME]。真希望能为你献上更丰厚的酬谢，只是我们村庄早已不复往日繁华了。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 144,
+      "fieldName": "ProgressText",
+      "value": "高沃特请你前去击杀繁花秘境中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 144,
+      "fieldName": "QuestName",
+      "value": "繁花绽放"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 145,
+      "fieldName": "AcceptText",
+      "value": "凶猛强大的神鸟索拉里斯与伊卡洛斯已在繁花秘境深处苏醒，[PLAYERNAME]，它们正给这片区域带来混乱与毁灭。请你前去击败它们，收集它们的灰烬并带回给我，好让我们将其洒在土地上，恢复这片饱受摧残的行省的平衡。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 145,
+      "fieldName": "CompletedText",
+      "value": "干得真是漂亮极了，[PLAYERNAME]！你果然实力非凡、不可小觑。请收下这件特意为你打造的马铠吧。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 145,
+      "fieldName": "ProgressText",
+      "value": "阿尔弗雷德请你去击败首领伊卡洛斯与索拉里斯。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 145,
+      "fieldName": "QuestName",
+      "value": "炽热升温"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 146,
+      "fieldName": "AcceptText",
+      "value": "你好，冒险者，能帮我们个忙吗？我们连续接到几起报告，说不少村民在南边的森林一带失踪了。你能去调查一下，设法把我们的乡亲带回来吗？"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 146,
+      "fieldName": "CompletedText",
+      "value": "谢天谢地，你终于找到我了！我再也受不了和这些八条腿的怪物待在一起了。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 146,
+      "fieldName": "ProgressText",
+      "value": "道士村的村民请求你帮忙寻找失踪的乡亲。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 146,
+      "fieldName": "QuestName",
+      "value": "失踪的村民"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 147,
+      "fieldName": "AcceptText",
+      "value": "这片树林里住着一个邪恶巫师，每当村民外出砍柴伐木时，他就会把人绑走。我好不容易才挣脱了他的惑心魔咒，却又在这片满是毒虫怪物的森林里迷了路。既然你已经给我指明了出路，我自己就能脱险，请你快去设法救出其他被困的乡亲吧。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 147,
+      "fieldName": "CompletedText",
+      "value": "有客登门？我可没料到会有外人到访。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 147,
+      "fieldName": "ProgressText",
+      "value": "迷途男子委托你去寻找栖身在这片树林中的邪恶巫师。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 147,
+      "fieldName": "QuestName",
+      "value": "迷途男子"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 148,
+      "fieldName": "AcceptText",
+      "value": "我想你是弄错了，我独自一人隐居在此，从来没有绑架过任何人。你同伴提到的那些怪声，其实是从西北方的神殿里传出来的。那里太过凶险，千万不要贸然前往——神殿内部散发着诡异的气息，潜伏着极为恐怖的怪物。如果你真想知道那些所谓“被绑架”的同伴在哪里，就再跟我聊聊吧。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 148,
+      "fieldName": "CompletedText",
+      "value": "好吧，冒险者，我这就向你解释清楚。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 148,
+      "fieldName": "ProgressText",
+      "value": "森林隐士让你再与他交谈一次。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 148,
+      "fieldName": "QuestName",
+      "value": "误会一场"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 149,
+      "fieldName": "AcceptText",
+      "value": "你瞧，我并没有绑架你的同伴——他们是被这片森林里的毒蛛咬伤，自己也变成了蜘蛛。这故事听起来骇人听闻，却是不折不扣的事实。你在林中见到的这些蜘蛛原本都是活生生的人，随着时间流逝，整片森林也渐渐沦陷。据我所知此事已无药可救，如今你能为他们做的最好的事，便是亲手终结他们的痛苦。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 149,
+      "fieldName": "CompletedText",
+      "value": "或许你应该回去向委托你的人禀明这里发生的一切，并告诫他们远离这片森林。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 149,
+      "fieldName": "ProgressText",
+      "value": "森林隐士建议你去终结林中蜘蛛们的痛苦。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 149,
+      "fieldName": "QuestName",
+      "value": "蜘蛛人？"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 150,
+      "fieldName": "AcceptText",
+      "value": "既然你人已经在这里了，不妨尽可能多消灭些蜘蛛，这对我来说可帮了大忙。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 150,
+      "fieldName": "CompletedText",
+      "value": "那片地方可还有的是蜘蛛呢。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 150,
+      "fieldName": "ProgressText",
+      "value": "森林隐士建议你去击杀蜘蛛。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 150,
+      "fieldName": "QuestName",
+      "value": "为什么偏偏是蜘蛛！？"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 151,
+      "fieldName": "AcceptText",
+      "value": "我心爱的两条宠物蛇走丢了，我天天都在盼着它们平安归来。我知道自己一个人住在这片遍布食人蜘蛛的森林里显得很怪，但我实在太孤单、太需要陪伴了，求你一定帮我找到我的小蛇带回来好吗……*抽泣*"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 151,
+      "fieldName": "CompletedText",
+      "value": "我的宝贝蛇们竟然变成了恐怖的大蝎子？我不信！滚开，别再来烦我！"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 151,
+      "fieldName": "ProgressText",
+      "value": "森林隐士希望你帮他找回走失的宠物蛇。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 151,
+      "fieldName": "QuestName",
+      "value": "斯林基与努德尔"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 152,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭远古祖玛寺庙中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 152,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 152,
+      "fieldName": "ProgressText",
+      "value": "你需要在远古祖玛寺庙击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 152,
+      "fieldName": "QuestName",
+      "value": "61级以上每日任务：远古祖玛寺庙"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 153,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭远古沃玛神殿中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 153,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 153,
+      "fieldName": "ProgressText",
+      "value": "你需要在远古沃玛神殿击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 153,
+      "fieldName": "QuestName",
+      "value": "61级以上每日任务：远古沃玛神殿"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 154,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭远古石墓中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 154,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 154,
+      "fieldName": "ProgressText",
+      "value": "你需要在远古石墓击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 154,
+      "fieldName": "QuestName",
+      "value": "65级以上每日任务：远古石墓"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 155,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭南部海岸周边的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 155,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 155,
+      "fieldName": "ProgressText",
+      "value": "你需要在南部海岸周边击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 155,
+      "fieldName": "QuestName",
+      "value": "65级以上每日任务：南部沙丘与荒漠"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 156,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭边防高墙中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 156,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 156,
+      "fieldName": "ProgressText",
+      "value": "你需要在边防高墙击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 156,
+      "fieldName": "QuestName",
+      "value": "65级以上每日任务：边防高墙"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 157,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭边防高墙中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 157,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 157,
+      "fieldName": "ProgressText",
+      "value": "你需要在南部沙丘周边击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 157,
+      "fieldName": "QuestName",
+      "value": "65级以上每日任务：西部荒漠"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 158,
+      "fieldName": "AcceptText",
+      "value": "你在公告牌上看到一张字迹潦草的告示，上面写着：消灭废弃小镇中的怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 158,
+      "fieldName": "CompletedText",
+      "value": "干得漂亮，请选择你的奖励。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 158,
+      "fieldName": "ProgressText",
+      "value": "你需要在废弃小镇周边击杀怪物。"
+    },
+    {
+      "entityType": "QuestInfo",
+      "entityIndex": 158,
+      "fieldName": "QuestName",
+      "value": "65级以上每日任务：废弃小镇"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 77,
+      "fieldName": "MobDescription",
+      "value": "周边半兽人"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 80,
+      "fieldName": "MobDescription",
+      "value": "半兽卫士"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 81,
+      "fieldName": "MobDescription",
+      "value": "半兽蛮兵"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 82,
+      "fieldName": "MobDescription",
+      "value": "半兽斗士"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 83,
+      "fieldName": "MobDescription",
+      "value": "半兽斗士与半兽蛮兵"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 84,
+      "fieldName": "MobDescription",
+      "value": "半兽酋长"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 104,
+      "fieldName": "MobDescription",
+      "value": "狼"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 105,
+      "fieldName": "MobDescription",
+      "value": "毒蜘蛛"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 106,
+      "fieldName": "MobDescription",
+      "value": "栗子树"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 107,
+      "fieldName": "MobDescription",
+      "value": "食人花"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 108,
+      "fieldName": "MobDescription",
+      "value": "骷髅怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 109,
+      "fieldName": "MobDescription",
+      "value": "僵尸与鬼魂"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 110,
+      "fieldName": "MobDescription",
+      "value": "变异跳蚤"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 111,
+      "fieldName": "MobDescription",
+      "value": "巨型蠕虫"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 112,
+      "fieldName": "MobDescription",
+      "value": "甲虫"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 113,
+      "fieldName": "MobDescription",
+      "value": "食尸钳虫"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 114,
+      "fieldName": "MobDescription",
+      "value": "蚂蚁怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 115,
+      "fieldName": "MobDescription",
+      "value": "食尸鬼"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 116,
+      "fieldName": "MobDescription",
+      "value": "野猪与楔蛾"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 117,
+      "fieldName": "MobDescription",
+      "value": "尤玛怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 118,
+      "fieldName": "MobDescription",
+      "value": "虫类怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 119,
+      "fieldName": "MobDescription",
+      "value": "食尸鬼"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 120,
+      "fieldName": "MobDescription",
+      "value": "骷髅怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 121,
+      "fieldName": "MobDescription",
+      "value": "沙漠怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 122,
+      "fieldName": "MobDescription",
+      "value": "蜘蛛"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 123,
+      "fieldName": "MobDescription",
+      "value": "猿猴与蜘蛛"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 125,
+      "fieldName": "MobDescription",
+      "value": "潘夜牛魔"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 126,
+      "fieldName": "MobDescription",
+      "value": "宫殿魔物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 127,
+      "fieldName": "MobDescription",
+      "value": "宫殿魔物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 128,
+      "fieldName": "MobDescription",
+      "value": "猿猴与狂徒"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 130,
+      "fieldName": "MobDescription",
+      "value": "冰霜怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 131,
+      "fieldName": "MobDescription",
+      "value": "幽灵船变异魔物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 132,
+      "fieldName": "MobDescription",
+      "value": "冰霜村怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 134,
+      "fieldName": "MobDescription",
+      "value": "熔岩恶魔"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 135,
+      "fieldName": "MobDescription",
+      "value": "赤龙巢穴怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 136,
+      "fieldName": "MobDescription",
+      "value": "蜥蜴怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 137,
+      "fieldName": "MobDescription",
+      "value": "巨虫怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 138,
+      "fieldName": "MobDescription",
+      "value": "堕落士兵"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 139,
+      "fieldName": "MobDescription",
+      "value": "格鲁骷髅"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 140,
+      "fieldName": "MobDescription",
+      "value": "狂暴牛魔"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 141,
+      "fieldName": "MobDescription",
+      "value": "邪教徒"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 142,
+      "fieldName": "MobDescription",
+      "value": "圣殿侍从"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 143,
+      "fieldName": "MobDescription",
+      "value": "栗子树"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 144,
+      "fieldName": "MobDescription",
+      "value": "变异跳蚤"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 145,
+      "fieldName": "MobDescription",
+      "value": "骷髅怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 146,
+      "fieldName": "MobDescription",
+      "value": "僵尸与鬼魂"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 147,
+      "fieldName": "MobDescription",
+      "value": "半兽勇士"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 148,
+      "fieldName": "MobDescription",
+      "value": "骷髅精灵"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 149,
+      "fieldName": "MobDescription",
+      "value": "食尸鬼"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 150,
+      "fieldName": "MobDescription",
+      "value": "剧毒刺王"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 151,
+      "fieldName": "MobDescription",
+      "value": "蚂蚁将军"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 152,
+      "fieldName": "MobDescription",
+      "value": "嗜血食尸鬼"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 153,
+      "fieldName": "MobDescription",
+      "value": "嗜血僵尸"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 154,
+      "fieldName": "MobDescription",
+      "value": "白野猪"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 155,
+      "fieldName": "MobDescription",
+      "value": "尤玛魔卫"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 156,
+      "fieldName": "MobDescription",
+      "value": "邪恶钳虫"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 157,
+      "fieldName": "MobDescription",
+      "value": "骨鬼将"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 158,
+      "fieldName": "MobDescription",
+      "value": "诺玛大萨满"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 159,
+      "fieldName": "MobDescription",
+      "value": "蜘蛛女皇"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 160,
+      "fieldName": "MobDescription",
+      "value": "赤月亲卫"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 161,
+      "fieldName": "MobDescription",
+      "value": "利齿猪王"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 162,
+      "fieldName": "MobDescription",
+      "value": "尤玛王"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 163,
+      "fieldName": "MobDescription",
+      "value": "骷髅教主"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 164,
+      "fieldName": "MobDescription",
+      "value": "赤月恶魔"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 165,
+      "fieldName": "MobDescription",
+      "value": "祖玛护法"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 166,
+      "fieldName": "MobDescription",
+      "value": "潘夜鬼将"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 167,
+      "fieldName": "MobDescription",
+      "value": "黑度首将"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 168,
+      "fieldName": "MobDescription",
+      "value": "震天首将"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 169,
+      "fieldName": "MobDescription",
+      "value": "狂暴武士"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 170,
+      "fieldName": "MobDescription",
+      "value": "诺玛突击队长"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 171,
+      "fieldName": "MobDescription",
+      "value": "祖玛教主"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 172,
+      "fieldName": "MobDescription",
+      "value": "潘夜牛魔王"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 173,
+      "fieldName": "MobDescription",
+      "value": "黑度魔神"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 174,
+      "fieldName": "MobDescription",
+      "value": "震天魔神"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 175,
+      "fieldName": "MobDescription",
+      "value": "霸王守卫"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 176,
+      "fieldName": "MobDescription",
+      "value": "东境蚩尤将军"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 177,
+      "fieldName": "MobDescription",
+      "value": "西境蚩尤将军"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 178,
+      "fieldName": "MobDescription",
+      "value": "魔石狂魔"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 182,
+      "fieldName": "MobDescription",
+      "value": "冰霜领主·火影"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 183,
+      "fieldName": "MobDescription",
+      "value": "狂暴冰虎"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 184,
+      "fieldName": "MobDescription",
+      "value": "狂暴触龙神"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 185,
+      "fieldName": "MobDescription",
+      "value": "狂暴骷髅教主"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 186,
+      "fieldName": "MobDescription",
+      "value": "狂暴潘夜牛魔王"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 187,
+      "fieldName": "MobDescription",
+      "value": "霸王教主"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 188,
+      "fieldName": "MobDescription",
+      "value": "萨玛先知"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 189,
+      "fieldName": "MobDescription",
+      "value": "萨玛巫师"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 190,
+      "fieldName": "MobDescription",
+      "value": "黎明女王"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 191,
+      "fieldName": "MobDescription",
+      "value": "真龙帝君·真灵"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 192,
+      "fieldName": "MobDescription",
+      "value": "真龙女皇·真露"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 193,
+      "fieldName": "MobDescription",
+      "value": "潘夜鬼王古扎克"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 194,
+      "fieldName": "MobDescription",
+      "value": "恶魔变异体与地狱火魔"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 195,
+      "fieldName": "MobDescription",
+      "value": "地狱火魔"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 196,
+      "fieldName": "MobDescription",
+      "value": "恶魔步兵"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 197,
+      "fieldName": "MobDescription",
+      "value": "恶魔军团长"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 198,
+      "fieldName": "MobDescription",
+      "value": "恶魔暗法师"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 199,
+      "fieldName": "MobDescription",
+      "value": "地下墓穴恶魔"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 200,
+      "fieldName": "MobDescription",
+      "value": "，并安放炸药"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 201,
+      "fieldName": "MobDescription",
+      "value": "，并安放炸药"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 202,
+      "fieldName": "MobDescription",
+      "value": "，并安放炸药"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 203,
+      "fieldName": "MobDescription",
+      "value": "圣诞礼物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 204,
+      "fieldName": "MobDescription",
+      "value": "醉酒圣诞老人"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 205,
+      "fieldName": "MobDescription",
+      "value": "圣诞侍女"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 206,
+      "fieldName": "MobDescription",
+      "value": "淘气精灵"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 207,
+      "fieldName": "MobDescription",
+      "value": "圣诞傀儡"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 208,
+      "fieldName": "MobDescription",
+      "value": "当地野生动物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 209,
+      "fieldName": "MobDescription",
+      "value": "鲁道夫"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 210,
+      "fieldName": "MobDescription",
+      "value": "雪怪"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 211,
+      "fieldName": "MobDescription",
+      "value": "祖玛怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 212,
+      "fieldName": "MobDescription",
+      "value": "诺玛怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 213,
+      "fieldName": "MobDescription",
+      "value": "繁花秘境怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 214,
+      "fieldName": "MobDescription",
+      "value": "繁花秘境怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 215,
+      "fieldName": "MobDescription",
+      "value": "索拉里斯"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 216,
+      "fieldName": "MobDescription",
+      "value": "伊卡洛斯"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 217,
+      "fieldName": "MobDescription",
+      "value": "半兽蜘蛛"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 218,
+      "fieldName": "MobDescription",
+      "value": "神殿森林蜘蛛"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 219,
+      "fieldName": "MobDescription",
+      "value": "斯林基"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 220,
+      "fieldName": "MobDescription",
+      "value": "努德尔"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 221,
+      "fieldName": "MobDescription",
+      "value": "远古祖玛怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 222,
+      "fieldName": "MobDescription",
+      "value": "远古沃玛怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 223,
+      "fieldName": "MobDescription",
+      "value": "远古野猪"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 224,
+      "fieldName": "MobDescription",
+      "value": "南部沙丘与南部海岸怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 225,
+      "fieldName": "MobDescription",
+      "value": "边防高墙与失落村庄怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 226,
+      "fieldName": "MobDescription",
+      "value": "西部荒漠与失落绿洲怪物"
+    },
+    {
+      "entityType": "QuestTask",
+      "entityIndex": 227,
+      "fieldName": "MobDescription",
+      "value": "废弃小镇怪物"
+    }
+  ]
+}

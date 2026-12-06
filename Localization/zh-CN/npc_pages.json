@@ -1,0 +1,2177 @@
+{
+  "locale": "zh-CN",
+  "entries": [
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 1,
+      "fieldName": "Say",
+      "value": "药水，买药水啦，\r\n\r\n那边那位，看你像个缺药的，要不要来点药水！？\r\n\r\n[浏览药水:1]\r\n\r\n[慢慢退开:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 2,
+      "fieldName": "Say",
+      "value": "很好……\r\n\r\n现在把你身上的铜板全花光吧。\r\n\r\n\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 3,
+      "fieldName": "Say",
+      "value": "欢迎光临本店，\r\n\r\n我干这行好多年了，哪块肉最好我一清二楚。\r\n\r\n请问需要点什么？\r\n\r\n[浏览商店:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 4,
+      "fieldName": "Say",
+      "value": "请稍等片刻，\r\n\r\n随便看看，有什么想要的告诉我……\r\n\r\n我店里最近存货不多了，会高价收购高品质的肉。\r\n\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 5,
+      "fieldName": "Say",
+      "value": "有什么可以帮你的吗？\r\n\r\n我提供以下服务：\r\n\r\n[浏览武器:1]\r\n[修理武器:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 6,
+      "fieldName": "Say",
+      "value": "慢慢挑，\r\n\r\n我时间多得很。\r\n\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 7,
+      "fieldName": "Say",
+      "value": "我可以做普通修理，也可以做完美修理，由你选择。\r\n\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 8,
+      "fieldName": "Say",
+      "value": "稍等一下，\r\n \r\n刚把这批货摆好。\r\n\r\n[浏览戒指:1]\r\n[浏览手镯:2]\r\n[浏览项链:3]\r\n\r\n[修理首饰:4]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 9,
+      "fieldName": "Say",
+      "value": "我这里新进了一些戒指，\r\n\r\n慢慢挑，全都是真品，绝无假货……\r\n\r\n[浏览手镯:1]\r\n\r\n[浏览项链:2]\r\n\r\n[返回:3]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 10,
+      "fieldName": "Say",
+      "value": "我这里新进了一些手镯，\r\n\r\n慢慢挑，全都是真品，绝无假货……\r\n\r\n[浏览戒指:1]\r\n\r\n[浏览项链:2]\r\n\r\n[返回:3]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 11,
+      "fieldName": "Say",
+      "value": "我这里新进了一些项链，\r\n\r\n慢慢挑，全都是真品，绝无假货……\r\n\r\n[浏览戒指:1]\r\n\r\n[浏览手镯:2]\r\n\r\n[返回:3]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 12,
+      "fieldName": "Say",
+      "value": "把你珍贵的“宝贝”放到这张桌子上吧，\r\n\r\n我会仔仔细细地检查一番……\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 13,
+      "fieldName": "Say",
+      "value": "安静点，我正在看书呢，自己看好了再告诉我你要买什么。\r\n\r\n[战士技能书:1]\r\n[法师技能书:2]\r\n[道士技能书:3]\r\n[刺客技能书:4]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 14,
+      "fieldName": "Say",
+      "value": "安静点，我正在看书呢，自己看好了再告诉我你要买什么。\r\n\r\n战士技能书\r\n[法师技能书:2]\r\n[道士技能书:3]\r\n[刺客技能书:4]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 15,
+      "fieldName": "Say",
+      "value": "安静点，我正在看书呢，自己看好了再告诉我你要买什么。\r\n\r\n[战士技能书:1]\r\n法师技能书\r\n[道士技能书:3]\r\n[刺客技能书:4]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 16,
+      "fieldName": "Say",
+      "value": "安静点，我正在看书呢，自己看好了再告诉我你要买什么。\r\n\r\n[战士技能书:1]\r\n[法师技能书:2]\r\n道士技能书\r\n[刺客技能书:4]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 17,
+      "fieldName": "Say",
+      "value": "安静点，我正在看书呢，自己看好了再告诉我你要买什么。\r\n\r\n[战士技能书:1]\r\n[法师技能书:2]\r\n[道士技能书:3]\r\n刺客技能书\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 18,
+      "fieldName": "Say",
+      "value": "你需要的东西我这里都有，\r\n\r\n价格公道，\r\n\r\n[浏览日常杂货:1]\r\n[浏览道士用品:2]\r\n[浏览暗黑石:3]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 19,
+      "fieldName": "Say",
+      "value": "我这儿有几套款式极佳的新服饰，\r\n\r\n你对哪类感兴趣？\r\n\r\n[浏览盔甲服饰:1]\r\n[浏览头盔与鞋子:2]\r\n[修理防具:3]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 20,
+      "fieldName": "Say",
+      "value": "我是个收藏家，\r\n\r\n专门收集别人眼里的无用之物。\r\n\r\n\r\n[退出:0]\r\n\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 21,
+      "fieldName": "Say",
+      "value": "很快就会有新货到了！\r\n\r\n\r\n[浏览道士用品:2]\r\n[浏览暗黑石:3]\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 22,
+      "fieldName": "Say",
+      "value": "盔甲与服饰，\r\n\r\n尺码齐全，合身百搭。\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 23,
+      "fieldName": "Say",
+      "value": "好吧，\r\n\r\n连那身破旧布衣我也一起修好。\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 24,
+      "fieldName": "Say",
+      "value": "头盔与鞋子，\r\n\r\n尺码齐全，合身百搭。\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 30,
+      "fieldName": "Say",
+      "value": "传送至目的地失败，\r\n\r\n金币不足。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 38,
+      "fieldName": "Say",
+      "value": "选择目的地\r\n\r\n[失落乐园:1] 10,000 金币\r\n[沙巴克城堡:2] 3,000 金币\r\n[潘夜村:3] 5,000 金币\r\n[凡尘行省:7] 3,000 金币\r\n\r\n[比奇城堡:4] 10,000 金币（45级以上）\r\n\r\n[休整区:6] 免费\r\n\r\n\r\n[自由通行证:5] [退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 39,
+      "fieldName": "Say",
+      "value": "选择目的地\r\n\r\n[诺玛村:1] 10,000 金币\r\n[沙巴克城堡:2] 3,000 金币\r\n[比奇城:3] 5,000 金币\r\n\r\n[潘夜岛:4] 10,000 金币（25级以上）\r\n[炎狱岛:5] 50,000 金币\r\n\r\n[休整区:7] 免费\r\n\r\n[自由通行证:6] [退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 40,
+      "fieldName": "Say",
+      "value": "选择目的地\r\n\r\n[比奇城:1] 10,000 金币\r\n[沙漠土城:2] 3,000 金币\r\n[诺玛村:3] 5,000 金币\r\n\r\n[道士神殿:4] 10,000 金币\r\n\r\n[冰霜村:5] 20,000 金币（45级以上）\r\n\r\n[休整区:7] 免费\r\n\r\n[自由通行证:6] [退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 41,
+      "fieldName": "Say",
+      "value": "选择目的地\r\n\r\n[比奇城:1] 3,000 金币\r\n[沙漠土城:2] 5,000 金币\r\n[潘夜村:3] 3,000 金币\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 42,
+      "fieldName": "Say",
+      "value": "选择目的地\r\n\r\n[失落乐园:1] 3,000 金币\r\n[沙巴克城堡:2] 5,000 金币\r\n[诺玛村:3] 3,000 金币\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 43,
+      "fieldName": "Say",
+      "value": "选择目的地\r\n\r\n[潘夜村:1] 10,000 金币\r\n[沙漠土城:2] 3,000 金币\r\n[失落乐园:3] 5,000 金币\r\n[西部荒漠:5] 5,000,000 金币（65级以上）\r\n[荒漠戈壁:6] 5,000,000 金币 + 自由通行证（65级以上）\r\n\r\n[自由通行证:4] [退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 49,
+      "fieldName": "Say",
+      "value": "选择目的地\r\n\r\n[潘夜村:1] 10,000 金币\r\n\r\n[失落之地:3] 30,000 金币（35级以上）\r\n[潘妖岛:4] 250,000 金币（45级以上）\r\n\r\n\r\n[自由通行证:2] [退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 68,
+      "fieldName": "Say",
+      "value": "很快就会有新货到了！\r\n\r\n[浏览日常杂货:1]\r\n\r\n[浏览暗黑石:3]\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 69,
+      "fieldName": "Say",
+      "value": "很快就会有新货到了！\r\n\r\n[浏览日常杂货:1]\r\n[浏览道士用品:2]\r\n\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 71,
+      "fieldName": "Say",
+      "value": "我是专门精炼武器的工匠，让我来为你精炼武器吧。\r\n\r\n[精炼:1] 你的武器。\r\n[取回:2] 精炼后的武器。\r\n[变更:4] 武器的元素属性，费用为 100,000 金币。\r\n[咨询:3] 精炼相关事宜。\r\n[咨询:5] 精炼石制作方法。\r\n[重置:6] 武器等级\r\n[开启:7] 大师精炼。\r\n[开启:8] 特殊精炼。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 72,
+      "fieldName": "Say",
+      "value": "你当前并未持有武器。\r\n\r\n请装备武器后再来。\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 73,
+      "fieldName": "Say",
+      "value": "你想为武器注入哪种元素力量？\r\n\r\n变更为 [火:1] 元素。\r\n变更为 [冰:2] 元素。\r\n变更为 [雷:3] 元素。\r\n变更为 [风:4] 元素。\r\n变更为 [神圣:5] 元素。\r\n变更为 [暗黑:6] 元素。\r\n变更为 [幻影:7] 元素。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 74,
+      "fieldName": "Say",
+      "value": "你手中的武器没有任何元素属性。\r\n\r\n我爱莫能助。\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 75,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的武器现在已是火元素属性。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 76,
+      "fieldName": "Say",
+      "value": "你的金币不足。\r\n\r\n请备足金币后再来。\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 77,
+      "fieldName": "Say",
+      "value": "变更武器元素属性失败……\r\n\r\n你的武器已经是该元素属性了。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 78,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的武器现在已是冰元素属性。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 79,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的武器现在已是雷元素属性。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 80,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的武器现在已是风元素属性。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 81,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的武器现在已是神圣元素属性。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 82,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的武器现在已是暗黑元素属性。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 83,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的武器现在已是幻影元素属性。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 84,
+      "fieldName": "Say",
+      "value": "\r\n\r\n暂未开放\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 85,
+      "fieldName": "Say",
+      "value": "好消息，我看你的武器已经准备好进行精炼了。\r\n\r\n精炼：破坏。\r\n精炼：全系魔法（自然、灵魂，或视武器而定两者兼有）。\r\n\r\n精炼：火元素、冰元素、雷元素、风元素。\r\n精炼：神圣元素、暗黑元素。\r\n精炼：幻影元素。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 86,
+      "fieldName": "Say",
+      "value": "精炼武器失败……\r\n\r\n\r\n该武器尚未准备好进行精炼。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 97,
+      "fieldName": "Say",
+      "value": "以下是你当前正在精炼的武器列表，\r\n\r\n如果没有看到，那说明你应该已经取走了。\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 98,
+      "fieldName": "Say",
+      "value": "你需要的东西我这里都有，\r\n\r\n价格公道，\r\n\r\n[浏览日常杂货:1]\r\n[浏览道士用品:2]\r\n[浏览暗黑石:3]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 99,
+      "fieldName": "Say",
+      "value": "很快就会有新货到了！\r\n\r\n[浏览日常杂货:1]\r\n[浏览道士用品:2]\r\n\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 100,
+      "fieldName": "Say",
+      "value": "很快就会有新货到了！\r\n\r\n[浏览日常杂货:1]\r\n\r\n[浏览暗黑石:3]\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 101,
+      "fieldName": "Say",
+      "value": "很快就会有新货到了！\r\n\r\n\r\n[浏览道士用品:2]\r\n[浏览暗黑石:3]\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 102,
+      "fieldName": "Say",
+      "value": "药水，买药水啦，\r\n\r\n那边那位，看你像个缺药的，要不要来点药水！？\r\n\r\n[浏览药水:1]\r\n\r\n[慢慢退开:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 103,
+      "fieldName": "Say",
+      "value": "很好……\r\n\r\n现在把你身上的铜板全花光吧。\r\n\r\n\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 104,
+      "fieldName": "Say",
+      "value": "选择目的地\r\n\r\n[诺玛村:1] 1,000 金币\r\n\r\n\r\n\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 108,
+      "fieldName": "Say",
+      "value": "立刻离开这里。\r\n\r\n我可不想把血溅到我的货物上。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 110,
+      "fieldName": "Say",
+      "value": "我不想被人看见跟你打交道。\r\n\r\n[购买物品:1]\r\n[修理物品:2]\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 111,
+      "fieldName": "Say",
+      "value": "快点，趁还没人过来。\r\n\r\n\r\n\r\n[返回:1]\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 112,
+      "fieldName": "Say",
+      "value": "快点，我觉得有人过来了。\r\n\r\n\r\n[返回:1]\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 113,
+      "fieldName": "Say",
+      "value": "选择目的地\r\n\r\n[内城:1] 1,000 金币\r\n\r\n\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 114,
+      "fieldName": "Say",
+      "value": "选择目的地\r\n\r\n[内城:1] 1,000 金币\r\n\r\n\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 119,
+      "fieldName": "Say",
+      "value": "欢迎来到我的马厩。\r\n这里有各种马匹可供挑选。\r\n\r\n[棕马:1] - 500,000 金币，15级。\r\n[白马:2] - 20,000,000 金币，42级。\r\n[红马:3] - 100,000,000 金币，51级。\r\n[黑马:4] - 600,000,000 金币，75级。\r\n\r\n[出售马匹:5]\r\n\r\n[马铠:6]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 121,
+      "fieldName": "Say",
+      "value": "我现在无法再卖给你一匹马。\r\n\r\n你当前已经拥有一匹马了。\r\n\r\n如果你想买新马，请先卖掉现在的马。\r\n\r\n[主菜单:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 122,
+      "fieldName": "Say",
+      "value": "我现在无法把那匹马卖给你。\r\n\r\n你的实力还不够。\r\n\r\n请提升等级后再来吧。\r\n\r\n[主菜单:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 123,
+      "fieldName": "Say",
+      "value": "我现在无法把这匹马卖给你。\r\n\r\n你的金币不够买这匹马。\r\n\r\n请攒够钱财后再来吧。\r\n\r\n[主菜单:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 124,
+      "fieldName": "Say",
+      "value": "恭喜你购得新坐骑。\r\n\r\n请好好照料它。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 129,
+      "fieldName": "Say",
+      "value": "真遗憾，又有一匹马要被主人抛弃了。我的收购报价如下：\r\n\r\n棕马 - 250,000 金币。\r\n白马 - 10,000,000 金币。\r\n红马 - 50,000,000 金币。\r\n黑马 - 300,000,000 金币。\r\n\r\n[主菜单:1]\r\n\r\n[出售马匹:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 130,
+      "fieldName": "Say",
+      "value": "马匹契约信息：\r\n\r\n品种：棕马。\r\n价格：500,000 金币。\r\n\r\n属性：\r\n\r\n背包负重：+50\r\n\r\n如果你想购买这匹马，请[在此签字:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 131,
+      "fieldName": "Say",
+      "value": "马匹契约信息：\r\n\r\n品种：白马。\r\n价格：20,000,000 金币。\r\n\r\n属性：\r\n\r\n舒适度：\t\t+2\r\n背包负重：\t+100\r\n物理防御上限：\t+5\r\n魔法防御上限：\t+5\r\n破坏上限：\t+5\r\n灵魂上限：\t+5\r\n自然上限：\t+5\r\n\r\n如果你想购买这匹马，请[在此签字:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 132,
+      "fieldName": "Say",
+      "value": "马匹契约信息：\r\n\r\n品种：红马。\r\n价格：100,000,000 金币。\r\n\r\n属性：\r\n\r\n舒适度：\t\t+5\r\n背包负重：\t+150\r\n物理防御上限：\t+12\r\n魔法防御上限：\t+12\r\n破坏上限：\t+12\r\n灵魂上限：\t+12\r\n自然上限：\t+12\r\n\r\n如果你想购买这匹马，请[在此签字:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 133,
+      "fieldName": "Say",
+      "value": "马匹契约信息：\r\n\r\n品种：黑马。\r\n价格：600,000,000 金币。\r\n\r\n属性：\r\n\r\n舒适度：\t\t+7\r\n背包负重：\t+200\r\n物理防御上限：\t+25\r\n魔法防御上限：\t+25\r\n破坏上限：\t+25\r\n灵魂上限：\t+25\r\n自然上限：\t+25\r\n\r\n如果你想购买这匹马，请[在此签字:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 134,
+      "fieldName": "Say",
+      "value": "我无法从你这里收购马匹。\r\n\r\n你目前没有拥有任何马匹。\r\n\r\n[主菜单:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 135,
+      "fieldName": "Say",
+      "value": "马匹契约信息：\r\n\r\n品种：棕马。\r\n收购价：250,000 金币。\r\n\r\n如果你想出售这匹马，请[在此签字:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 136,
+      "fieldName": "Say",
+      "value": "马匹契约信息：\r\n\r\n品种：白马。\r\n收购价：10,000,000 金币。\r\n\r\n如果你想出售这匹马，请[在此签字:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 137,
+      "fieldName": "Say",
+      "value": "马匹契约信息：\r\n\r\n品种：红马。\r\n收购价：50,000,000 金币。\r\n\r\n如果你想出售这匹马，请[在此签字:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 138,
+      "fieldName": "Say",
+      "value": "马匹契约信息：\r\n\r\n品种：黑马。\r\n收购价：300,000,000 金币。\r\n\r\n如果你想出售这匹马，请[在此签字:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 139,
+      "fieldName": "Say",
+      "value": "马匹契约信息：\r\n\r\n品种：未知马匹。\r\n代价：你的灵魂……\r\n\r\n如果你想出售这匹马，请[在此签字:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 141,
+      "fieldName": "Say",
+      "value": "你卖掉了自己的马。\r\n\r\n它再也不会喜欢你了，就算喂它胡萝卜也无济于事。\r\n\r\n\r\n[主菜单:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 146,
+      "fieldName": "Say",
+      "value": "传送至目的地失败，\r\n\r\n等级不足。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 147,
+      "fieldName": "Say",
+      "value": "欢迎来到《传奇3》复苏版。\r\n\r\n你可以在这里查看本服务器的相关信息。\r\n\r\n[服务器更新:1]\r\n[每周洞穴倍率加成:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 148,
+      "fieldName": "Say",
+      "value": "想领养一只可爱的宠物吗？\r\n\r\n它们会在你打怪狩猎时帮你拾取物品。\r\n\r\n[管理宠物:1]\r\n[购买宠物食物:2]\r\n[宠物属性加成:3]\r\n\r\n[退出:0]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 149,
+      "fieldName": "Say",
+      "value": "请慢慢操作，\r\n\r\n\r\n[返回:1]\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 150,
+      "fieldName": "Say",
+      "value": "你可爱的宠物爱吃的食物，我这里应有尽有。\r\n\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 151,
+      "fieldName": "Say",
+      "value": "你好，请问这位朋友需要什么帮助？\r\n\r\n[结婚:1]\r\n[离婚:2]\r\n[取下婚戒:3]\r\n[制作婚戒:4]\r\n\r\n[转生:5]\r\n\r\n[退出:0]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 152,
+      "fieldName": "Say",
+      "value": "请面向你的伴侣……\r\n\r\n准备好后告诉我。\r\n\r\n喜结连理将向双方各收取 500,000 金币。\r\n\r\n[继续:1]\r\n\r\n[返回:2]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 153,
+      "fieldName": "Say",
+      "value": "你确定要离婚吗？\r\n\r\n这将花费你 1,000,000 金币。\r\n\r\n[继续:1]\r\n\r\n[主菜单:2]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 154,
+      "fieldName": "Say",
+      "value": "你确定要取下结婚戒指吗？\r\n\r\n这将花费你 200,000 金币。\r\n\r\n[取下婚戒:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 155,
+      "fieldName": "Say",
+      "value": "我听说你手头有一枚戒指，想将它制作成你们的结婚戒指。\r\n\r\n请把你想使用的戒指展示给我看。\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 157,
+      "fieldName": "Say",
+      "value": "你的金币不足，无法使用此项服务。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 162,
+      "fieldName": "Say",
+      "value": "我无法为你提供所请求的服务。\r\n\r\n你已经结婚了。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 163,
+      "fieldName": "Say",
+      "value": "我无法为你提供所请求的服务。\r\n\r\n你目前尚未结婚。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 164,
+      "fieldName": "Say",
+      "value": "我无法为你提供所请求的服务。\r\n\r\n你当前没有佩戴结婚戒指。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 165,
+      "fieldName": "Say",
+      "value": "我无法为你提供所请求的服务。\r\n\r\n你已经拥有结婚戒指了。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 166,
+      "fieldName": "Say",
+      "value": "你想了解武器精炼的过程吗？\r\n\r\n你的武器必须先达到可精炼状态。\r\n最多可使用 5 块黑铁矿石，纯度越高，成功率越高。\r\n最多可使用 3 件首饰，等级与品质越高，成功率越高。\r\n耗时方面，精炼时间越长，成功率越高。\r\n\r\n[主菜单:1]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 167,
+      "fieldName": "Say",
+      "value": "如果你想制作精炼石，需要准备以下材料：\r\n\r\n1x 水晶\r\n2x 金矿石\r\n4x 钻石\r\n4x 银矿石\r\n4x 铁矿石\r\n金币……多少随意，投入越多效果越好！\r\n\r\n[主菜单:1]\r\n[退出:0]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 168,
+      "fieldName": "Say",
+      "value": "你将需要以下材料：\r\n\r\n碎片(I) x10\r\n碎片(II) x10\r\n碎片(III) x1 ~ x1000\r\n精炼石 x1\r\n\r\n该过程会为你选定的属性类型增加或减少 5 点。\r\n武器不会因此碎裂。\r\n\r\n[主菜单:1]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 169,
+      "fieldName": "Say",
+      "value": "你好，你是想重置武器等级吗？\r\n\r\n此过程耗时 24 小时，且成功率为 100%。\r\n有几率保留部分精炼获得的属性。\r\n重置武器的费用为 1,000,000 金币和 1x 精炼石。\r\n\r\n[重置武器:1]\r\n\r\n[返回:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 170,
+      "fieldName": "Say",
+      "value": "你好，欢迎光临……有什么可以帮你的吗？\r\n\r\n[分解物品:1]\r\n\r\n[兑换碎片:2] ：100x 碎片 + 20,000 金币 = 1x 碎片(II)\r\n[兑换碎片(II):3] ：25x 碎片(II) + 50,000 金币 = 1x 碎片(III)\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 171,
+      "fieldName": "Say",
+      "value": "请向我展示你想分解的物品。\r\n\r\n我可以分解武器、盔甲、头盔、项链、手镯、戒指和鞋子。\r\n\r\n普通物品可分解出碎片，\r\n精良和史诗物品可分解出碎片(II)。\r\n\r\n[返回:1]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 174,
+      "fieldName": "Say",
+      "value": "我无法为你升级碎片。\r\n\r\n\r\n金币不足。\r\n\r\n\r\n[主菜单:1]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 175,
+      "fieldName": "Say",
+      "value": "我无法为你升级碎片。\r\n\r\n碎片数量不足。\r\n\r\n\r\n[主菜单:1]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 176,
+      "fieldName": "Say",
+      "value": "我无法为你升级碎片。\r\n\r\n碎片(II)数量不足。\r\n\r\n\r\n[主菜单:1]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 177,
+      "fieldName": "Say",
+      "value": "我无法为你升级碎片。\r\n\r\n背包空间不足。\r\n\r\n\r\n[主菜单:1]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 179,
+      "fieldName": "Say",
+      "value": "你的武器尚未升过级。\r\n\r\n请携带有过升级记录的武器再来。\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 180,
+      "fieldName": "Say",
+      "value": "你的武器近期刚重置过。\r\n\r\n请等待重置冷却结束后再来。\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 181,
+      "fieldName": "Say",
+      "value": "你没有精炼石。\r\n\r\n请携带精炼石后再来。\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 182,
+      "fieldName": "Say",
+      "value": "选择目的地\r\n\r\n[失落乐园:1] 10,000 金币\r\n\r\n\r\n\r\n\r\n[自由通行证:2] [退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 190,
+      "fieldName": "Say",
+      "value": "选择目的地\r\n\r\n[失落乐园:1] 20,000 金币\r\n\r\n[冰霜圣殿:2] 30,000 金币\r\n\r\n\r\n[自由通行证:3] [退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 191,
+      "fieldName": "Say",
+      "value": "选择目的地\r\n\r\n[比奇城:1] 10,000 金币\r\n\r\n\r\n\r\n\r\n[自由通行证:2] [退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 194,
+      "fieldName": "Say",
+      "value": "这么说，你是想强化你的首饰了……\r\n\r\n[了解:1] 首饰强化说明。\r\n\r\n[升级:2] 首饰。\r\n[强化:3] 首饰。\r\n\r\n[重置:4] 首饰。\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 195,
+      "fieldName": "Say",
+      "value": "要强化一件首饰，你必须先将它升级。\r\n\r\n你需要熔炼同类型的首饰，直到目标首饰完成升级。\r\n\r\n一旦首饰升级完成，你就可以选择要强化的属性。\r\n\r\n[主菜单:1]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 196,
+      "fieldName": "Say",
+      "value": "首先选择你想要升级的首饰。\r\n\r\n然后选择其他用于熔炼消耗的首饰。\r\n\r\n\r\n[主菜单:1]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 197,
+      "fieldName": "Say",
+      "value": "向我展示你已经升级好、准备强化的首饰。\r\n\r\n此过程不会失败，请放心。\r\n\r\n\r\n[主菜单:1]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 198,
+      "fieldName": "Say",
+      "value": "欢迎！\r\n\r\n[询问:1] 诺玛生锈首饰相关事宜\r\n\r\n[询问:2] 赤龙巢穴首饰相关事宜。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 200,
+      "fieldName": "Say",
+      "value": "清理费用为 1,000,000 金币，不过由于这些物品年代过于久远，成功率极低。\r\n\r\n[锈蚀战将印戒:1]\r\n[锈蚀唤魔印戒:2]\r\n[锈蚀神官印戒:3]\r\n[锈蚀毁灭者护符:4]\r\n[锈蚀暗黑巫术护符:5]\r\n[锈蚀净化吊坠:6]\r\n[锈蚀启示护腕:7]\r\n[锈蚀启迪之环:8]\r\n[锈蚀飞升手镯:9]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 202,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的戒指挺过了清理过程，现在你可以前往比奇城强化这件首饰了。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 203,
+      "fieldName": "Say",
+      "value": "我找不到那件生锈的物品。\r\n\r\n[重试:1]\r\n\r\n[主菜单:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 204,
+      "fieldName": "Say",
+      "value": "你的背包空间不足。\r\n\r\n[重试:1]\r\n\r\n[主菜单:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 205,
+      "fieldName": "Say",
+      "value": "你无法承担清理服务的费用。\r\n\r\n[重试:1]\r\n\r\n[主菜单:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 206,
+      "fieldName": "Say",
+      "value": "很抱歉，这枚戒指太过古老，没能挺过清理过程。\r\n\r\n[重试:1]\r\n\r\n[主菜单:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 208,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的戒指挺过了清理过程，现在你可以前往比奇城强化这件首饰了。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 210,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的戒指挺过了清理过程，现在你可以前往比奇城强化这件首饰了。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 212,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的戒指挺过了清理过程，现在你可以前往比奇城强化这件首饰了。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 214,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的戒指挺过了清理过程，现在你可以前往比奇城强化这件首饰了。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 221,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的戒指挺过了清理过程，现在你可以前往比奇城强化这件首饰了。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 223,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的戒指挺过了清理过程，现在你可以前往比奇城强化这件首饰了。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 225,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的戒指挺过了清理过程，现在你可以前往比奇城强化这件首饰了。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 227,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的戒指挺过了清理过程，现在你可以前往比奇城强化这件首饰了。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 228,
+      "fieldName": "Say",
+      "value": "你的武器尚未达到最高等级。\r\n\r\n请等武器满级后再来吧。\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 237,
+      "fieldName": "Say",
+      "value": "传送至目的地失败，\r\n\r\n没有自由通行证。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 238,
+      "fieldName": "Say",
+      "value": "你想传送到哪里？\r\n\r\n[神秘幽灵船:1] 自由通行证\r\n\r\n[熔岩地带:2] 自由通行证（45级以上）\r\n\r\n[潘妖洞:3] 自由通行证（45级以上）\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 239,
+      "fieldName": "Say",
+      "value": "重铸费用为 2,000,000 金币，不过由于这些物品年代过于久远，成功率极低。\r\n\r\n[霸主印戒:1]\r\n[霸主手镯:2]\r\n[霸主勋章:3]\r\n[奥术师尊严指环:4]\r\n[奥术师尊严手镯:5]\r\n[奥术师尊严护身符:6]\r\n[大祭司明月印戒:7]\r\n[大祭司明月护腕:8]\r\n[大祭司明月吊坠:9]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 240,
+      "fieldName": "Say",
+      "value": "我找不到所需的物品。\r\n\r\n你需要提供生锈的、裂纹的和破旧的戒指。\r\n\r\n[重试:1]\r\n\r\n[主菜单:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 241,
+      "fieldName": "Say",
+      "value": "我找不到所需的物品。\r\n\r\n你需要提供生锈的、裂纹的、刮花的和破旧的手镯。\r\n\r\n\r\n[重试:1]\r\n\r\n[主菜单:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 242,
+      "fieldName": "Say",
+      "value": "我找不到所需的物品。\r\n\r\n你需要提供生锈的、裂纹的和破旧的项链。\r\n\r\n[重试:1]\r\n\r\n[主菜单:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 243,
+      "fieldName": "Say",
+      "value": "你的背包空间不足。\r\n\r\n[重试:1]\r\n\r\n[主菜单:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 244,
+      "fieldName": "Say",
+      "value": "你无法承担清理服务的费用。\r\n\r\n[重试:1]\r\n\r\n[主菜单:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 245,
+      "fieldName": "Say",
+      "value": "很抱歉，这些物品太过陈旧且破损严重。\r\n\r\n[重试:1]\r\n\r\n[主菜单:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 247,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的戒指挺过了重铸过程。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 249,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的手镯挺过了重铸过程。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 252,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的项链挺过了重铸过程。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 255,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的戒指挺过了重铸过程。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 257,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的手镯挺过了重铸过程。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 259,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的项链挺过了重铸过程。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 261,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的戒指挺过了重铸过程。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 263,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的手镯挺过了重铸过程。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 265,
+      "fieldName": "Say",
+      "value": "恭喜，\r\n\r\n你的项链挺过了重铸过程。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 266,
+      "fieldName": "Say",
+      "value": "向我展示你已经升级好、准备重置的首饰。\r\n\r\n此过程不会失败，请放心。\r\n\r\n\r\n[主菜单:1]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 267,
+      "fieldName": "Say",
+      "value": "……\r\n\r\n\r\n[锻造武器:1]\r\n\r\n[升级饰品:2]\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 268,
+      "fieldName": "Say",
+      "value": "……\r\n\r\n每颗宝石都会为武器附加一项属性。\r\n\r\n宝石品质越高，附加的属性就越多。\r\n\r\n[返回:1]\r\n\r\n[主菜单:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 269,
+      "fieldName": "Say",
+      "value": "升级需要对应材料 x100 和 100,000 金币。\r\n\r\n[黄色宝珠升级黄色饰品:20] -- [黄色饰品升级黄色魔方:21]\r\n[蓝色宝珠升级蓝色饰品:30] -- [蓝色饰品升级蓝色魔方:31]\r\n[红色宝珠升级红色饰品:40] -- [红色饰品升级红色魔方:41]\r\n[紫色宝珠升级紫色饰品:50] -- [紫色饰品升级紫色魔方:51]\r\n[绿色宝珠升级绿色饰品:60] -- [绿色饰品升级绿色魔方:61]\r\n[灰色宝珠升级灰色饰品:70] -- [灰色饰品升级灰色魔方:71]\r\n\r\n[返回:1]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 270,
+      "fieldName": "Say",
+      "value": "制造物品失败。\r\n\r\n材料数量不足。\r\n\r\n[主菜单:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 271,
+      "fieldName": "Say",
+      "value": "制造物品失败。\r\n\r\n金币不足。\r\n\r\n[主菜单:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 272,
+      "fieldName": "Say",
+      "value": "制造物品失败。\r\n\r\n背包空间不足。\r\n\r\n[主菜单:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 274,
+      "fieldName": "Say",
+      "value": "你的物品已成功制造完成。\n\n\r\n\r\n[再次升级:2]\r\n\r\n[主菜单:1]\n\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 275,
+      "fieldName": "Say",
+      "value": "你的物品已成功制造完成。\n\n\r\n\r\n[再次升级:2]\r\n\r\n[主菜单:1]\n\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 276,
+      "fieldName": "Say",
+      "value": "你的物品已成功制造完成。\n\n\r\n\r\n[再次升级:2]\r\n\r\n[主菜单:1]\n\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 277,
+      "fieldName": "Say",
+      "value": "你的物品已成功制造完成。\n\n\r\n\r\n[再次升级:2]\r\n\r\n[主菜单:1]\n\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 278,
+      "fieldName": "Say",
+      "value": "你的物品已成功制造完成。\n\n\r\n\r\n[再次升级:2]\r\n\r\n[主菜单:1]\n\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 279,
+      "fieldName": "Say",
+      "value": "你的物品已成功制造完成。\n\n\r\n\r\n[再次升级:2]\r\n\r\n[主菜单:1]\n\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 280,
+      "fieldName": "Say",
+      "value": "你的物品已成功制造完成。\n\n\r\n\r\n[再次升级:2]\r\n\r\n[主菜单:1]\n\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 281,
+      "fieldName": "Say",
+      "value": "你的物品已成功制造完成。\n\n\r\n\r\n[再次升级:2]\r\n\r\n[主菜单:1]\n\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 282,
+      "fieldName": "Say",
+      "value": "你的物品已成功制造完成。\n\n\r\n\r\n[再次升级:2]\r\n\r\n[主菜单:1]\n\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 283,
+      "fieldName": "Say",
+      "value": "你的物品已成功制造完成。\n\n\r\n\r\n[再次升级:2]\r\n\r\n[主菜单:1]\n\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 284,
+      "fieldName": "Say",
+      "value": "你的物品已成功制造完成。\n\n\r\n\r\n[再次升级:2]\r\n\r\n[主菜单:1]\n\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 285,
+      "fieldName": "Say",
+      "value": "你的物品已成功制造完成。\n\n\r\n\r\n[再次升级:2]\r\n\r\n[主菜单:1]\n\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 286,
+      "fieldName": "Say",
+      "value": "选择目的地\r\n\r\n[潘夜岛:1] 10,000 金币（25级以上）\r\n\r\n\r\n\r\n[自由通行证:2] [退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 289,
+      "fieldName": "Say",
+      "value": "制作徽章的成本可不低……\r\n\r\n\r\n[购买:1] 一枚徽章\r\n\r\n\r\n\r\n[退出:0] \r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 290,
+      "fieldName": "Say",
+      "value": "请慢慢挑选……\r\n\r\n\r\n\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 291,
+      "fieldName": "Say",
+      "value": "特殊精炼需要：\r\n\r\n守恒油 x1\r\n战神油 x1\r\n\r\n[碎片(III):1] x30 + 水晶 x30\r\n[碎片(III):2] x60 + 水晶 x50\r\n[碎片(III):3] x100 + 水晶 x50\r\n\r\n[主菜单:4]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 292,
+      "fieldName": "Say",
+      "value": "消耗 30 枚碎片(III)可强化以下属性：\r\n\r\n[生命值:1] +75    (上限：+1250)\r\n[魔法值:2] +40    (上限：+850)\r\n[准确:3] +3    (上限：+30)\r\n[敏捷:4] +3    (上限：+30)\r\n[物理防御:5] 0-5    (上限：+50)\r\n[魔法防御:6] 0-5    (上限：+50)\r\n\r\n[主菜单:7]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 293,
+      "fieldName": "Say",
+      "value": "消耗 60 枚碎片(III)可强化以下属性：\r\n\r\n[暴击几率:1] +1    (上限：+15)\r\n[暴击伤害:2] +5    (上限：+100)\r\n[攻击速度:3] +1    (上限：+10)\r\n[吸血:4] +1    (上限：+10)\r\n\r\n\r\n\r\n[主菜单:5]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 294,
+      "fieldName": "Say",
+      "value": "消耗 100 枚碎片(III)可强化以下属性：\r\n\r\n[麻痹几率:1] +1% (PvP 与 PvE - 持续 2 秒)    (上限：+10)\r\n[减速几率:2] +1% (PvE) - 持续 10 秒    (上限：+10)\r\n[沉默几率:3] +1% (PvP 与 PvE - 持续 5 秒)    (上限：+10)\r\n[格挡几率:4] +1% (近战)    (上限：+10)\r\n[闪避几率:5] +1% (魔法)    (上限：+10)\r\n\r\n\r\n[主菜单:6]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 295,
+      "fieldName": "Say",
+      "value": "你确定要为你的武器附加生命值属性吗？\r\n\r\n[确定精炼:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 297,
+      "fieldName": "Say",
+      "value": "你确定要为你的武器附加魔法值属性吗？\r\n\r\n[确定精炼:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 300,
+      "fieldName": "Say",
+      "value": "你确定要为你的武器附加准确属性吗？\r\n\r\n[确定精炼:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 302,
+      "fieldName": "Say",
+      "value": "你确定要为你的武器附加敏捷属性吗？\r\n\r\n[确定精炼:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 304,
+      "fieldName": "Say",
+      "value": "你确定要为你的武器附加物理防御属性吗？\r\n\r\n[确定精炼:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 306,
+      "fieldName": "Say",
+      "value": "你确定要为你的武器附加魔法防御属性吗？\r\n\r\n[确定精炼:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 308,
+      "fieldName": "Say",
+      "value": "你的材料不足，无法进行特殊精炼。\r\n\r\n[主菜单:1]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 309,
+      "fieldName": "Say",
+      "value": "你确定要为你的武器附加暴击几率属性吗？\r\n\r\n[确定精炼:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 311,
+      "fieldName": "Say",
+      "value": "你确定要为你的武器附加暴击伤害属性吗？\r\n\r\n[确定精炼:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 313,
+      "fieldName": "Say",
+      "value": "你确定要为你的武器附加攻击速度属性吗？\r\n\r\n[确定精炼:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 315,
+      "fieldName": "Say",
+      "value": "你确定要为你的武器附加吸血属性吗？\r\n\r\n[确定精炼:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 317,
+      "fieldName": "Say",
+      "value": "你确定要为你的武器附加麻痹几率属性吗？\r\n\r\n[确定精炼:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 319,
+      "fieldName": "Say",
+      "value": "你确定要为你的武器附加减速几率属性吗？\r\n\r\n[确定精炼:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 321,
+      "fieldName": "Say",
+      "value": "你确定要为你的武器附加沉默几率属性吗？\r\n\r\n[确定精炼:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 323,
+      "fieldName": "Say",
+      "value": "你确定要为你的武器附加格挡几率属性吗？\r\n\r\n[确定精炼:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 325,
+      "fieldName": "Say",
+      "value": "你确定要为你的武器附加闪避几率属性吗？\r\n\r\n[确定精炼:1]\r\n\r\n[主菜单:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 327,
+      "fieldName": "Say",
+      "value": "你的武器已无法再附加更多该属性。\r\n\r\n[主菜单:1]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 332,
+      "fieldName": "Say",
+      "value": "每次进行转生，都将发生以下变化：\r\n\r\n需要达到等级 86 + 当前转生次数。\r\n转生后角色等级将重置为 1 级，并保留当前经验值的 0.5%\r\nPvE 伤害提升 50%\r\nPvP 伤害提升 20%\r\n爆率提升 20%\r\n金币倍率提升 20%\r\n经验获取减少 50%\r\n在 PvE 中每次死亡将失去全部当前经验值。（PvP 无死亡惩罚）\r\n[同意转生:1]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 333,
+      "fieldName": "Say",
+      "value": "若你已满足全部条件，此时便已完成转生。"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 334,
+      "fieldName": "Say",
+      "value": "我是本村长老。若你在世界各地完成过各类任务，便可获得奖赏与声望称号作为嘉奖。\r\n\r\n晋升下一称号还需 {<1:Unlimited>:LawnGreen} 点声望。\r\n\r\n[兑换称号:1]\r\n[浏览商店:2]\r\n\r\n[查看称号:3]\r\n\r\n[关闭:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 337,
+      "fieldName": "Say",
+      "value": "你目前暂时无法继续提升声望称号。\r\n\r\n[返回:1]\r\n[关闭:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 338,
+      "fieldName": "Say",
+      "value": "请慢慢挑选，\r\n\r\n我一整天都有空。\r\n\r\n[返回:1]\r\n[关闭:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 340,
+      "fieldName": "Say",
+      "value": "请选择目的地\r\n\r\n[比奇城:1]\r\n\r\n[自由通行证:2] [退出:0]\r\n\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 345,
+      "fieldName": "Say",
+      "value": "你想传送前往哪座副本？\r\n\r\n[比奇洞穴:1]\r\n[废弃矿洞:2]\r\n[蚂蚁洞:3]\r\n[生死之间:4]\r\n[赤月峡谷:5]\r\n[祖玛寺庙:6]\r\n[潘夜神殿:7]\r\n[古鲁洞（45级以上）:8]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 346,
+      "fieldName": "Say",
+      "value": "很遗憾，你当前的等级太低，还无法使用我的服务。\r\n\r\n请达到 30 级或以上后再来吧。"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 347,
+      "fieldName": "Say",
+      "value": "很遗憾，你身上没有教主殿钥匙，无法使用此传送阵。"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 353,
+      "fieldName": "Say",
+      "value": "欢迎使用教主殿传送阵。\r\n如果你拥有教主殿钥匙，就可以借助我的力量传送前往各区域的专属首领副本。\r\n\r\n[使用传送阵:1]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 354,
+      "fieldName": "Say",
+      "value": "就不能让老夫图个清静吗。\r\n\r\n你找我有什么事？"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 359,
+      "fieldName": "Say",
+      "value": "你好，冒险者。如果你在旅途中偶然发现了古籍残页，我或许能帮你把它们破译出来。\r\n\r\n[战士技能:1]\r\n[道士技能:2]\r\n[法师技能: 3]\r\n[刺客技能:4]\r\n\r\n[退出:5]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 360,
+      "fieldName": "Say",
+      "value": "你好，冒险者。如果你在旅途中偶然发现了古籍残页，我或许能帮你把它们破译出来。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 361,
+      "fieldName": "Say",
+      "value": "你好，冒险者。如果你在旅途中偶然发现了古籍残页，我或许能帮你把它们破译出来。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 363,
+      "fieldName": "Say",
+      "value": "你好，冒险者。如果你在旅途中偶然发现了古籍残页，我或许能帮你把它们破译出来。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 364,
+      "fieldName": "Say",
+      "value": "你好，冒险者。如果你在旅途中偶然发现了古籍残页，我或许能帮你把它们破译出来。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 365,
+      "fieldName": "Say",
+      "value": "在这里你可以查看宠物可随机获得的所有额外加成属性。\r\n\r\n请选择下方等级以查看对应可随机出的属性。\r\n\r\n[3 级:1]\r\n[5 级:2]\r\n[7 级:3]\r\n[10 级:4]\r\n[11 级:5]\r\n[13 级:6]\r\n[15 级:7]\r\n[17 级:8]\r\n[20 级:9]\r\n[23 级:10]\r\n[26 级:11]\r\n[30 级:12]\r\n\r\n[返回:13]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 366,
+      "fieldName": "Say",
+      "value": "在 3 级时，你的宠物有几率随机获得以下任一属性：\r\n\r\n物理防御上限：\t0-8\r\n魔法防御上限：\t0-8\r\n破坏上限：\t0-8\r\n自然上限：\t0-8\r\n灵魂上限：\t0-8\r\n生命值：\t\t0-200\r\n魔法值：\t\t0-100\r\n舒适度：\t\t0-3\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 369,
+      "fieldName": "Say",
+      "value": "在 5 级时，你的宠物有几率随机获得以下任一属性：\r\n\r\n准确：\t\t0-8\r\n敏捷：\t\t0-8\r\n经验倍率：\t0-10%\r\n爆率：\t\t0-10%\r\n金币倍率：\t0-10%\r\n攻击速度：\t0-3\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 370,
+      "fieldName": "Say",
+      "value": "在 7 级时，你的宠物有几率随机获得以下任一属性：\r\n\r\n物理防御下限：\t0-12\r\n魔法防御下限：\t0-12\r\n破坏下限：\t0-12\r\n自然下限：\t0-12\r\n灵魂下限：\t0-12\r\n生命值：\t\t0-300\r\n魔法值：\t\t0-125\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 371,
+      "fieldName": "Say",
+      "value": "在 10 级时，你的宠物有几率随机获得以下任一属性：\r\n\r\n暴击几率：\t0-8%\r\n吸血：\t\t0-5%\r\n火强元素：\t0-2\r\n冰强元素：\t0-2\r\n雷强元素：\t0-2\r\n风强元素：\t0-2\r\n神圣强元素：\t0-2\r\n暗黑强元素：\t0-2\r\n幻影强元素：\t0-2\r\n物理强元素：\t0-2\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 372,
+      "fieldName": "Say",
+      "value": "在 11 级时，你的宠物有几率随机获得以下任一属性：\r\n\r\n火元素攻击：\t0-15\r\n冰元素攻击：\t0-15\r\n雷元素攻击：\t0-15\r\n风元素攻击：\t0-15\r\n神圣元素攻击：\t0-15\r\n暗黑元素攻击：\t0-15\r\n幻影元素攻击：\t0-15\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 373,
+      "fieldName": "Say",
+      "value": "在 13 级时，你的宠物有几率随机获得以下任一属性：\r\n\r\n格挡几率\t\t0-6%\r\n闪避几率\t\t0-6%\r\n生命百分比\t0-12%\r\n生命值\t\t0-600\r\n暴击伤害\t\t0-15%\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 374,
+      "fieldName": "Say",
+      "value": "在 15 级时，你的宠物有几率随机获得以下任一属性：\r\n\r\n麻痹几率\t0-4%\r\n沉默几率\t0-4%\r\n减速几率\t0-12%\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 375,
+      "fieldName": "Say",
+      "value": "欢迎，冒险者。只要你带着金币和合适的材料，我就能为你打造各种旅途中十分有用的消耗品。\r\n\r\n[元素碎片:1]\r\n[元素护符与结界:2]\r\n[徽章商店:3]\r\n[经验卷轴:4]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 376,
+      "fieldName": "Say",
+      "value": "你在冒险途中会找到蕴含魔力的元素碎片。把它们带给我，我可以为你升级成更强大的版本。\r\n\r\n每次升级都需要消耗 3 个同系碎片来合成高一阶的碎片。例如 3 个火元素碎片(I)可合成 1 个火焰碎片(II)，3 个火焰碎片(II)可合成 1 个火元素碎片(III)。\r\n\r\n每次升级至 (II) 阶收费 100,000 金币，升级至 (III) 阶收费 500,000 金币。很划算，不是吗？\r\n\r\n[升级碎片 (II):1]\r\n\r\n[升级碎片 (III):2]\r\n\r\n\r\n[返回:10]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 378,
+      "fieldName": "Say",
+      "value": "很遗憾，你所需的材料数量不足。\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 380,
+      "fieldName": "Say",
+      "value": "很遗憾，你的金币不足，无法使用我的服务。\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 391,
+      "fieldName": "Say",
+      "value": "你在冒险途中会找到蕴含魔力的元素结界。把它们带给我，我可以为你升级成更强大的版本。\r\n\r\n每次升级都需要消耗 3 个同系结界来合成高一阶的结界/护符。例如 3 个火焰结界(I)可合成 1 个火焰结界(II)，3 个火焰结界(II)可合成 1 个火元素护符(III)。\r\n\r\n每次升级至 (II) 阶收费 100,000 金币，升级至 (III) 阶收费 500,000 金币。很划算，不是吗？\r\n\r\n[升级结界 (II):1]\r\n\r\n[升级护符 (III):2]\r\n\r\n\r\n[返回:9]\r\n\r\n[退出:0]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 400,
+      "fieldName": "Say",
+      "value": "欢迎光临，请问需要点什么？\r\n\r\n你可以使用武器碎片来兑换更加稀有的极品武器。注意，我这里只出售最高 30 级的武器。\r\n\r\n你可以在外面的世界中找到我的兄弟们，他们能为你提供更强大的武器。\r\n\r\n[浏览精良武器:1]\r\n[浏览史诗武器:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 464,
+      "fieldName": "Say",
+      "value": "这里有两种武器升级礼包可供制作，一种用于升级精良装备，另一种用于升级史诗装备。\r\n\r\n精良武器升级礼包\r\n武器碎片：25\r\n祝福油：1\r\n金币：250,000\r\n\r\n[制作精良武器升级礼包:1]\r\n\r\n-----------------------------\r\n\r\n史诗武器升级礼包\r\n武器碎片：100\r\n精炼矿石(武器)\r\n水晶：1\r\n精良武器升级礼包：1\r\n金币：1,000,000\r\n\r\n[制作史诗武器升级礼包:2]\r\n\r\n[返回:3]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 466,
+      "fieldName": "Say",
+      "value": "你的金币不足，无法使用此项服务。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 467,
+      "fieldName": "Say",
+      "value": "你的材料不足，无法使用此项服务。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 471,
+      "fieldName": "Say",
+      "value": "请选择你想浏览的职业武器。\r\n\r\n[战士武器:1]\r\n[道士武器:2]\r\n[法师武器:3]\r\n[刺客武器:4]\r\n\r\n[返回:5]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 472,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 473,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 474,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 475,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 476,
+      "fieldName": "Say",
+      "value": "请选择你想浏览的职业武器。\r\n\r\n[战士武器:1]\r\n[道士武器:2]\r\n[法师武器:3]\r\n[刺客武器:4]\r\n\r\n[返回:5]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 477,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 478,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 479,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 480,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 481,
+      "fieldName": "Say",
+      "value": "欢迎光临，请问需要点什么？\r\n\r\n你可以使用防具碎片来兑换更加稀有的极品防具。注意，我这里只出售最高 30 级的防具。\r\n\r\n你可以在外面的世界中找到我的兄弟们，他们能为你提供更强大的防具。\r\n\r\n[浏览精良防具:1]\r\n[浏览史诗防具:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 483,
+      "fieldName": "Say",
+      "value": "这里有两种防具升级礼包可供制作，一种用于升级精良装备，另一种用于升级史诗装备。\r\n\r\n精良防具升级礼包\r\n防具碎片：25\r\n祝福油：1\r\n金币：250,000\r\n\r\n[制作精良防具升级礼包:1]\r\n\r\n-----------------------------\r\n\r\n史诗防具升级礼包\r\n武器碎片：100\r\n精炼矿石(防具)：1\r\n水晶：1\r\n精良防具升级礼包：1\r\n金币：1,000,000\r\n\r\n[制作史诗防具升级礼包:2]\r\n\r\n[返回:3]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 486,
+      "fieldName": "Say",
+      "value": "请选择你想浏览的职业防具。\r\n\r\n[战士防具:1]\r\n[道士防具:2]\r\n[法师防具:3]\r\n[刺客防具:4]\r\n\r\n[返回:5]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 487,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 488,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 489,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 490,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 491,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 494,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 495,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 496,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 497,
+      "fieldName": "Say",
+      "value": "请选择你想浏览的职业防具。\r\n\r\n[战士防具:1]\r\n[道士防具:2]\r\n[法师防具:3]\r\n[刺客防具:4]\r\n\r\n[返回:5]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 498,
+      "fieldName": "Say",
+      "value": "哟，你好啊，真没想到你居然能找到我。\r\n\r\n看来我得帮你升级一下武器了。\r\n\r\n[浏览精良武器:1]\r\n[浏览史诗武器:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 499,
+      "fieldName": "Say",
+      "value": "请选择你想浏览的职业武器。\r\n\r\n[战士武器:1]\r\n[道士武器:2]\r\n[法师武器:3]\r\n[刺客武器:4]\r\n\r\n[返回:5]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 500,
+      "fieldName": "Say",
+      "value": "请选择你想浏览的职业武器。\r\n\r\n[战士武器:1]\r\n[道士武器:2]\r\n[法师武器:3]\r\n[刺客武器:4]\r\n\r\n[返回:5]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 501,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 502,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 503,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 504,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 505,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 506,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 507,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 508,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 511,
+      "fieldName": "Say",
+      "value": "哟，你好啊，真没想到你居然能找到我。\r\n\r\n看来我得帮你升级一下防具了。\r\n\r\n[浏览精良防具:1]\r\n[浏览史诗防具:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 512,
+      "fieldName": "Say",
+      "value": "请选择你想浏览的职业防具。\r\n\r\n[战士防具:1]\r\n[道士防具:2]\r\n[法师防具:3]\r\n[刺客防具:4]\r\n\r\n[返回:5]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 514,
+      "fieldName": "Say",
+      "value": "请选择你想浏览的职业防具。\r\n\r\n[战士防具:1]\r\n[道士防具:2]\r\n[法师防具:3]\r\n[刺客防具:4]\r\n\r\n[返回:5]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 515,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 516,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 517,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 518,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 519,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 520,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 521,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 522,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 526,
+      "fieldName": "Say",
+      "value": "欢迎使用教主殿传送阵。\r\n如果你拥有教主殿钥匙，就可以借助我的力量传送前往各区域的专属首领副本。\r\n\r\n[使用传送阵:1]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 527,
+      "fieldName": "Say",
+      "value": "你想传送前往哪座副本？\r\n\r\n[失落乐园洞穴:1]\r\n[沃玛神殿:2]\r\n[石墓:3]\r\n[玄门神殿（45级以上）:4]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 530,
+      "fieldName": "Say",
+      "value": "很遗憾，你当前的等级太低，还无法使用我的服务。\r\n\r\n请达到 45 级或以上后再来吧。"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 541,
+      "fieldName": "Say",
+      "value": "欢迎使用教主殿传送阵。\r\n如果你拥有教主殿钥匙，就可以借助我的力量传送前往各区域的专属首领副本。\r\n\r\n[使用传送阵:1]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 542,
+      "fieldName": "Say",
+      "value": "你想传送前往哪座副本？\r\n\r\n[潘夜洞穴:1]\r\n[跳蚤洞:2]\r\n[潘夜石窟:3]\r\n[赤月峡谷:4]\r\n[祖玛寺庙:5]\r\n[潘夜神殿:6]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 543,
+      "fieldName": "Say",
+      "value": "你想传送前往哪座副本？\r\n\r\n[赤月峡谷:1]\r\n[祖玛寺庙:2]\r\n[潘夜神殿:3]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 544,
+      "fieldName": "Say",
+      "value": "欢迎使用教主殿传送阵。\r\n如果你拥有教主殿钥匙，就可以借助我的力量传送前往各区域的专属首领副本。\r\n\r\n[使用传送阵:1]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 545,
+      "fieldName": "Say",
+      "value": "你想传送前往哪座副本？\r\n\r\n[真天宫:1]\r\n[黑度宫:2]\r\n[沙漠地牢:3]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 546,
+      "fieldName": "Say",
+      "value": "欢迎使用教主殿传送阵。\r\n如果你拥有教主殿钥匙，就可以借助我的力量传送前往各区域的专属首领副本。\r\n\r\n[使用传送阵:1]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 550,
+      "fieldName": "Say",
+      "value": "你想传送前往哪座副本？\r\n\r\n[诺玛遗址:1]\r\n[真天宫:2]\r\n[黑度宫:3]\r\n[沙漠地牢:4]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 551,
+      "fieldName": "Say",
+      "value": "欢迎使用教主殿传送阵。\r\n如果你拥有教主殿钥匙，就可以借助我的力量传送前往各区域的专属首领副本。\r\n\r\n[使用传送阵:1]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 553,
+      "fieldName": "Say",
+      "value": "你想传送前往哪座副本？\r\n\r\n[亡者山谷:1]\r\n[潘妖洞（45级以上）:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 554,
+      "fieldName": "Say",
+      "value": "欢迎使用教主殿传送阵。\r\n如果你拥有教主殿钥匙，就可以借助我的力量传送前往各区域的专属首领副本。\r\n\r\n[使用传送阵:1]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 557,
+      "fieldName": "Say",
+      "value": "你想传送前往哪座副本？\r\n\r\n[冰霜地牢:1]\r\n[冰霜圣殿:2]\r\n[神龙深渊（60级以上）:3]\r\n\r\n[幽灵船（需45级以上及自由通行证）:4]\r\n\r\n[赤龙巢穴（需45级以上及自由通行证）:5]\r\n\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 558,
+      "fieldName": "Say",
+      "value": "欢迎使用教主殿传送阵。\r\n如果你拥有教主殿钥匙，就可以借助我的力量传送前往各区域的专属首领副本。\r\n\r\n[使用传送阵:1]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 562,
+      "fieldName": "Say",
+      "value": "很遗憾，你当前的等级太低，还无法使用我的服务。\r\n\r\n请达到 60 级或以上后再来吧。"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 563,
+      "fieldName": "Say",
+      "value": "2025年3月24日 更新公告\r\n\r\n- 修复部分轻微错误，以进一步提升服务器性能\r\n- 更新诡异的鸡的刷新表\r\n- 副本查找界面重新加入首领副本\r\n- 启迪防具套装调整为提供 10% 经验倍率\r\n- 完善了此前“制作中”的 30 级宠物属性\r\n- 在宠物商人处新增 30 级宠物悔悟药水\r\n- 调整道士“灵魂共鸣”技能，现在同时对道士本人及目标玩家生效\r\n- 新增 72 级全新首饰套装\r\n- 更新并重制石英矿洞：全面调整怪物、经验、首领、掉落与难度\r\n- 下调 70 级首饰套装的掉落几率\r\n- 将 75-80 级技能书加入掉落列表\r\n- 更新每周洞穴增益加成\r\n\r\n如需查看往期更新日志，请前往 Discord 频道。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 564,
+      "fieldName": "Say",
+      "value": "2025年3月9日 更新公告\r\n\r\n减少同时开启的副本实例总数，以维持服务器稳定运行\r\n更新每日副本，现已包含最高 60 级的首领副本与支线副本\r\n在药店商人处新增 VI 级与 VII 级药水\r\n在杂货商人处新增神圣教主殿钥匙\r\n在杂货商人处新增黄金入场券（还望财力雄厚的玩家们协助测试并平衡投入与回报）\r\n调整每日材料副本：新增 2 小时冷却计时，提高了寻宝地精的刷新率与爆率，并扩充其掉落列表\r\n在声望兑换商人处新增远古石墓兑换项\r\n\r\n调整刺客“暗黑转化”技能，改为消耗魔法值百分比并按比例恢复生命值\r\n调整刺客“背水一战”技能，在物理防御的基础上同步提供魔法防御加成\r\n调整刺客“生命活力”技能，在生命值低于 50% 时触发吸血加成，并已更新技能说明\r\n调整刺客 50 级起的基础生命值，提高 5%-10%\r\n更新每周洞穴增益加成\r\n\r\n如需查看往期更新日志，请前往 Discord 频道。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 565,
+      "fieldName": "Say",
+      "value": "你可以在此处查看本周获得额外经验、爆率与金币倍率的精选洞穴。\r\n\r\n加成列表每 2 周刷新一次，记得常回来看看！\r\n\r\n    经验与爆率 +25%：远古祖玛寺庙\r\n\r\n    经验与爆率 +25%：繁花秘境\r\n\r\n    经验与爆率 +50%：神龙深渊\r\n\r\n    金币倍率 +100%：远古矿洞\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 566,
+      "fieldName": "Say",
+      "value": "在 17 级时，你的宠物有几率随机获得以下任一属性：\r\n\r\n魔法防御百分比：\t\t0-10%\r\n物理防御百分比：\t0-10%\r\n生命百分比：\t\t0-25%\r\n魔法百分比：\t\t0-25%\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 568,
+      "fieldName": "Say",
+      "value": "在 20 级时，你的宠物有几率随机获得以下任一属性：\r\n\r\n破坏百分比：\t0-10%\r\n灵魂百分比：\t0-10%\r\n自然百分比：\t0-10%\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 569,
+      "fieldName": "Say",
+      "value": "在 23 级时，你的宠物有几率随机获得以下任一属性：\r\n\r\n爆率：\t\t0-20%\r\n经验倍率：\t0-20%\r\n金币倍率：\t0-20%\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 570,
+      "fieldName": "Say",
+      "value": "在 26 级时，你的宠物有几率随机获得以下任一属性：\r\n\r\n火强元素：\t0-2\r\n冰强元素：\t0-2\r\n雷强元素：\t0-2\r\n风强元素：\t0-2\r\n神圣强元素：\t0-2\r\n暗黑强元素：\t0-2\r\n幻影强元素：\t0-2\r\n物理强元素：\t0-2\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 571,
+      "fieldName": "Say",
+      "value": "在 30 级时，你的宠物有几率随机获得以下任一属性：\r\n\r\n伤害反弹百分比：\t0-25%\r\n生命百分比：\t\t0-35%\r\n魔法百分比：\t\t0-15%\r\n破坏百分比：\t\t0-15%\r\n灵魂百分比：\t\t0-15%\r\n自然百分比：\t\t0-15%\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 572,
+      "fieldName": "Say",
+      "value": "请选择目的地\r\n\r\n[比奇城:1] 10,000 金币\r\n[潘夜村:2] 10,000 金币\r\n[失落乐园:3] 免费\r\n\r\n[PVP竞技场:4] 免费\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 576,
+      "fieldName": "Say",
+      "value": "你想购买什么？\r\n\r\n[返回:1]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 577,
+      "fieldName": "Say",
+      "value": "可使用声望点兑换以下称号。\r\n\r\n选择任一称号即可查看其提供的属性加成。\r\n\r\n[无名新秀:1] ：1,500 声望点\r\n[村落探险者: 2] ：4,000 声望点\r\n[区域学徒:3] ：7,000 声望点\r\n[州域行者:4] ：10,000 声望点\r\n[名域战将:5] ：15,000 声望点\r\n[天界守护者:6] ：20,000 声望点\r\n[皇庭冠军:7] ：30,000 声望点\r\n[史诗传奇:8] ：50,000 声望点\r\n[神话宗师:9] ：100,000 声望点\r\n\r\n[返回:10]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 578,
+      "fieldName": "Say",
+      "value": "该称号提供以下属性加成：\r\n\r\n破坏：2-2\r\n自然：2-2\r\n灵魂：2-2\r\n\r\n[返回:1]\r\n\r\n[退出:0]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 580,
+      "fieldName": "Say",
+      "value": "该称号提供以下属性加成：\r\n\r\n破坏：5-5\r\n自然：5-5\r\n灵魂：5-5\r\n经验倍率：5%\r\n\r\n[返回:1]\r\n\r\n[退出:0]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 581,
+      "fieldName": "Say",
+      "value": "该称号提供以下属性加成：\r\n\r\n破坏：5-5\r\n自然：5-5\r\n灵魂：5-5\r\n物理防御：2-2\r\n魔法防御：2-2\r\n经验倍率：10%\r\n\r\n[返回:1]\r\n\r\n[退出:0]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 582,
+      "fieldName": "Say",
+      "value": "该称号提供以下属性加成：\r\n\r\n破坏：5-5\r\n自然：5-5\r\n灵魂：5-5\r\n物理防御：5-5\r\n魔法防御：5-5\r\n经验倍率：15%\r\n爆率：5%\r\n金币倍率：5%\r\n\r\n[返回:1]\r\n\r\n[退出:0]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 583,
+      "fieldName": "Say",
+      "value": "该称号提供以下属性加成：\r\n\r\n物理防御：7-7\r\n魔法防御：7-7\r\n破坏：7-7\r\n自然：7-7\r\n灵魂：7-7\r\n经验倍率：20%\r\n爆率：10%\r\n金币倍率：10%\r\n\r\n[返回:1]\r\n\r\n[退出:0]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 584,
+      "fieldName": "Say",
+      "value": "该称号提供以下属性加成：\r\n\r\n物理防御：9-9\r\n魔法防御：9-9\r\n破坏：7-7\r\n自然：7-7\r\n灵魂：7-7\r\n经验倍率：25%\r\n爆率：15%\r\n金币倍率：15%\r\n\r\n[返回:1]\r\n\r\n[退出:0]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 585,
+      "fieldName": "Say",
+      "value": "该称号提供以下属性加成：\r\n\r\n物理防御：9-9\r\n魔法防御：9-9\r\n破坏：10-10\r\n自然：10-10\r\n灵魂：10-10\r\n经验倍率：30%\r\n爆率：20%\r\n金币倍率：20%\r\n\r\n[返回:1]\r\n\r\n[退出:0]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 586,
+      "fieldName": "Say",
+      "value": "该称号提供以下属性加成：\r\n\r\n物理防御：12-12\r\n魔法防御：12-12\r\n破坏：10-10\r\n自然：10-10\r\n灵魂：10-10\r\n经验倍率：35%\r\n爆率：25%\r\n金币倍率：25%\r\n\r\n[返回:1]\r\n\r\n[退出:0]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 587,
+      "fieldName": "Say",
+      "value": "该称号提供以下属性加成：\r\n\r\n物理防御：15-15\r\n魔法防御：15-15\r\n破坏：15-15\r\n自然：15-15\r\n灵魂：15-15\r\n经验倍率：40%\r\n爆率：30%\r\n金币倍率：30%\r\n\r\n[返回:1]\r\n\r\n[退出:0]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 588,
+      "fieldName": "Say",
+      "value": "我专营稀有独特的刺客武器，不过我手里的货可不便宜。\r\n\r\n你想买点什么？\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 591,
+      "fieldName": "Say",
+      "value": "我专营稀有独特的战士武器，不过我手里的货可不便宜。\r\n\r\n你想买点什么？\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 592,
+      "fieldName": "Say",
+      "value": "我专营稀有独特的道士武器，不过我手里的货可不便宜。\r\n\r\n你想买点什么？\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 593,
+      "fieldName": "Say",
+      "value": "我专营稀有独特的法师武器，不过我手里的货可不便宜。\r\n\r\n你想买点什么？\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 594,
+      "fieldName": "Say",
+      "value": "我专营稀有独特的刺客防具，不过我手里的货可不便宜。\r\n\r\n你想买点什么？\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 595,
+      "fieldName": "Say",
+      "value": "我专营稀有独特的战士防具，不过我手里的货可不便宜。\r\n\r\n你想买点什么？\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 596,
+      "fieldName": "Say",
+      "value": "我专营稀有独特的道士防具，不过我手里的货可不便宜。\r\n\r\n你想买点什么？\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 597,
+      "fieldName": "Say",
+      "value": "我专营稀有独特的法师防具，不过我手里的货可不便宜。\r\n\r\n你想买点什么？\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 598,
+      "fieldName": "Say",
+      "value": "我这里没有适合你职业的货物。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 599,
+      "fieldName": "Say",
+      "value": "很遗憾，你身上没有自由通行证，无法使用我的服务。\r\n\r\n等你拿到自由通行证再来吧。"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 623,
+      "fieldName": "Say",
+      "value": "有什么我可以帮你的吗？\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 624,
+      "fieldName": "Say",
+      "value": "*微弱的垂死喘息声*\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 625,
+      "fieldName": "Say",
+      "value": "尸体僵硬地一动不动躺在地上。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 626,
+      "fieldName": "Say",
+      "value": "哎呀，这可怎么办才好！眼看圣诞节就要到了，我老伴却喝得酩酊大醉发起了疯，真是场大灾难！\r\n\r\n必须阻止他才行！\r\n\r\n[购买圣诞活动钥匙:1]\r\n\r\n[购买圣诞活动物品:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 627,
+      "fieldName": "Say",
+      "value": "我老伴把自己反锁在里面了，只有用钥匙才能进去找他。\r\n\r\n如果你能收集一些煤块，我就可以用它和你换一把钥匙，好让你去阻止我老伴！\r\n\r\n[用 20 个煤块购买活动钥匙:1]\r\n\r\n求求你了，一定要阻止他！\r\n\r\n[返回:2]\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 628,
+      "fieldName": "Say",
+      "value": "看来你的煤块还不够。试着去四处散落的圣诞礼物里找找看吧。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 630,
+      "fieldName": "Say",
+      "value": "看来你的圣诞装饰球还不够。试着去圣诞活动地图里收集一些吧。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 633,
+      "fieldName": "Say",
+      "value": "你想用你的圣诞装饰球购买什么物品？\r\n\r\n----------------------------\r\n\r\n圣诞消耗品：\r\n\r\n[烤火鸡(大) - 100 圣诞装饰球:1]\r\n[蛋奶酒(大) - 100 圣诞装饰球:2]\r\n[拐杖糖(大) - 100 圣诞装饰球:3]\r\n[百果馅饼(大) - 100 圣诞装饰球:4]\r\n[圣诞布丁(大) - 100 圣诞装饰球:5]\r\n[培根香肠卷(大) - 250 圣诞装饰球: 6]\r\n[圣诞树干蛋糕(大) - 250 圣诞装饰球: 7]\r\n[热巧克力(大) - 250 圣诞装饰球:8]\r\n[圣诞拉炮(大) - 250 圣诞装饰球: 9]\r\n[蔓越莓酱(大) - 400 圣诞装饰球:10]\r\n[槲寄生(大) - 400 圣诞装饰球:11]\r\n\r\n[返回:12]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 634,
+      "fieldName": "Say",
+      "value": "你想用你的圣诞装饰球购买什么物品？\r\n\r\n----------------------------\r\n\r\n圣诞奖励：\r\n\r\n[圣诞图标 - 1,000 圣诞装饰球:1]\r\n[节日盛装 - 5,000 圣诞装饰球:2]\r\n[节日帽 - 7,500 圣诞装饰球:5]\r\n[节日徽章 - 15,000 圣诞装饰球:3]\r\n\r\n[返回:4]\r\n\r\n[退出:0]\r\n\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 635,
+      "fieldName": "Say",
+      "value": "你想用你的圣诞装饰球购买什么物品？\r\n\r\n----------------------------\r\n\r\n常规消耗品：\r\n\r\n[首饰修复油 - 150 圣诞装饰球:1]\r\n[祝福油 - 150 圣诞装饰球:2]\r\n[战神油 - 150 圣诞装饰球:3]\r\n[水晶 - 250 圣诞装饰球:4]\r\n[教主殿传送钥匙 - 500 圣诞装饰球:5]\r\n[首领追踪卷轴 - 500 圣诞装饰球:6]\r\n\r\n[返回:7]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 636,
+      "fieldName": "Say",
+      "value": "你想用你的圣诞装饰球购买什么物品？\r\n\r\n----------------------------\r\n\r\n杂项物品：\r\n\r\n[声望点 (100) - 500 圣诞装饰球:1]\r\n[防具碎片 (100) - 500 圣诞装饰球:2]\r\n[武器碎片 (100) - 500 圣诞装饰球:3]\r\n[古籍残页 (100) - 500 圣诞装饰球:4]\r\n[生命药丸(V) (50) - 200 圣诞装饰球:5]\r\n[魔法药丸(IV) (50) - 200 圣诞装饰球:6]\r\n\r\n[返回:7]\r\n\r\n退出"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 637,
+      "fieldName": "Say",
+      "value": "你确定要购买节日盛装吗？\r\n\r\n装备部位：时装\r\n\r\n属性：\r\n\r\n物理防御：4-4\r\n魔法防御：4-4\r\n破坏：4-4\r\n自然：4-4\r\n灵魂：4-4\r\n\r\n有效期：2 周\r\n\r\n--------------------------------------------\r\n\r\n[购买节日盛装(女):1]\r\n\r\n[购买节日盛装(男):2]\r\n\r\n\r\n[返回:3]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 638,
+      "fieldName": "Say",
+      "value": "你确定要购买节日徽章吗？\r\n\r\n装备部位：徽章\r\n\r\n属性：\r\n\r\n物理防御：1%\r\n魔法防御：1%\r\n金币倍率：5%\r\n爆率：5%\r\n\r\n--------------------------------------------\r\n\r\n[购买节日徽章:1]\r\n\r\n\r\n[返回:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 639,
+      "fieldName": "Say",
+      "value": "你确定要购买圣诞图标吗？\r\n\r\n注意：此为纯粹的纪念收藏品，不提供任何属性。\r\n\r\n出售价格：1,000,000 金币。\r\n\r\n--------------------------------------------\r\n\r\n[购买圣诞图标:1]\r\n\r\n\r\n[返回:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 640,
+      "fieldName": "Say",
+      "value": "你可以用收集到的圣诞装饰球购买各式各样的物品。\r\n\r\n你想查看哪一类？\r\n\r\n[圣诞消耗品:1]\r\n[圣诞奖励:2]\r\n[常规消耗品:3]\r\n[杂项物品:4]\r\n\r\n[返回:5]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 671,
+      "fieldName": "Say",
+      "value": "你确定要购买节日帽吗？\r\n\r\n装备部位：头盔\r\n\r\n属性：\r\n\r\n25% 金币倍率\r\n\r\n--------------------------------------------\r\n\r\n[购买节日帽（战士/法师/道士）:1]\r\n\r\n[购买节日帽（仅限刺客）:2]\r\n\r\n[返回:3]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 674,
+      "fieldName": "Say",
+      "value": "你感受到这块石头正散发出一股震颤的灵气。\r\n\r\n[触摸奇石:1]\r\n\r\n[退出:0]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 675,
+      "fieldName": "Say",
+      "value": "你的等级还不够高，无法使用这块奇石。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 679,
+      "fieldName": "Say",
+      "value": "你感受到这块石头正散发出一股震颤的灵气。\r\n\r\n[触摸奇石:1]\r\n\r\n[退出:0]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 681,
+      "fieldName": "Say",
+      "value": "你想查看哪一枚徽章？\r\n\r\n[新手徽章 (20 级):1]\r\n[专家徽章 (40 级):2]\r\n[精英徽章 (60 级):3]\r\n\r\n[返回:4]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 682,
+      "fieldName": "Say",
+      "value": "你想购买新手徽章吗？\r\n\r\n所需材料：\r\n\r\n武器碎片：500\r\n防具碎片：500\r\n\r\n被俘食尸鬼锁链：1\r\n变异跳蚤毛团：1\r\n巨虫皮革：1\r\n赤色骷髅遗骸：1\r\n\r\n-------------------------------\r\n\r\n属性：\r\n物理防御：2-4\r\n魔法防御：2-4\r\n物理强元素：x1\r\n\r\n[购买:1]\r\n\r\n-------------------------------\r\n\r\n[返回:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 684,
+      "fieldName": "Say",
+      "value": "你想购买专家徽章吗？\r\n\r\n所需材料：\r\n\r\n新手徽章：1\r\n金币：5,000,000\r\n武器碎片：2000\r\n防具碎片：2000\r\n\r\n蜘蛛女皇蛛丝：1\r\n狂暴武士之刃：1\r\n诺玛萨满图腾：1\r\n腐化恐龙爪：1\r\n恶魔战神战袍：1\r\n祖玛徽记：1\r\n\r\n-------------------------------\r\n\r\n属性：\r\n\r\n物理防御：4-8\r\n魔法防御：4-8\r\n全强元素：x1\r\n\r\n[购买:1]\r\n\r\n-------------------------------\r\n\r\n[返回:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 685,
+      "fieldName": "Say",
+      "value": "你想购买精英徽章吗？\r\n\r\n所需材料：\r\n\r\n专家徽章：1\r\n金币：50,000,000\r\n武器碎片：10,000\r\n防具碎片：10,000\r\n\r\n霸王守卫头盔：1\r\n蚩尤将军战旗：1\r\n沃玛生锈之刃：1\r\n暗黑萨玛宝石：1\r\n地狱火图腾：1\r\n神圣狂热者徽记：1\r\n腐化寒冰碎片：1\r\n沃玛教主之翼：1\r\n\r\n-------------------------------\r\n\r\n属性：\r\n\r\n物理防御：6-12\r\n魔法防御：6-12\r\n破坏：5-10\r\n灵魂：5-10\r\n自然：5-10\r\n全强元素：x2\r\n\r\n[购买:1]\r\n\r\n-------------------------------\r\n\r\n[返回:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 691,
+      "fieldName": "Say",
+      "value": "请选择目的地。\r\n\r\n[休整区:1] 免费\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 694,
+      "fieldName": "Say",
+      "value": "你想升级哪一种物品？\r\n\r\n[升级火焰碎片(II):1]\r\n[升级寒冰碎片(II):2]\r\n[升级雷电碎片(II):3]\r\n[升级疾风碎片(II):4]\r\n[升级神圣碎片(II):5]\r\n[升级暗黑碎片(II):6]\r\n[升级幻影碎片(II):7]\r\n[升级磨刀石(II):8]\r\n[升级魔法典籍(II):9]\r\n\r\n[返回:10]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 697,
+      "fieldName": "Say",
+      "value": "你想升级哪一种物品？\r\n\r\n[升级火元素碎片(III):1]\r\n[升级冰元素碎片(III):2]\r\n[升级雷元素碎片(III):3]\r\n[升级风元素碎片(III):4]\r\n[升级神圣元素碎片(III):5]\r\n[升级暗黑元素碎片(III):6]\r\n[升级幻影元素碎片(III):7]\r\n[升级磨刀石(III):8]\r\n[升级魔法典籍(III):9]\r\n\r\n[返回:10]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 699,
+      "fieldName": "Say",
+      "value": "你想升级哪一种结界？\r\n\r\n[升级火焰结界(II):1]\r\n[升级寒冰结界(II):2]\r\n[升级雷电结界(II):3]\r\n[升级疾风结界(II):4]\r\n[升级神圣结界(II):5]\r\n[升级暗黑结界(II):6]\r\n[升级幻影结界(II):7]\r\n[升级物理结界(II):8]\r\n\r\n\r\n[返回:9]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 700,
+      "fieldName": "Say",
+      "value": "你想升级哪一种护符？\r\n\r\n[升级火元素护符(III):1]\r\n[升级冰元素护符(III):2]\r\n[升级雷元素护符(III):3]\r\n[升级风元素护符(III):4]\r\n[升级神圣元素护符(III):5]\r\n[升级暗黑元素护符(III):6]\r\n[升级幻影元素护符(III):7]\r\n[升级物理护符(III):8]\r\n\r\n\r\n[返回:9]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 701,
+      "fieldName": "Say",
+      "value": "呃……我喜欢副本里捡来的破烂。把破烂给我，我就给你声望，行吧？\r\n\r\n[0-20 级副本:1]\r\n[20-30 级副本:2]\r\n[30-40 级副本:3]\r\n[40-50 级副本:4]\r\n[50-60 级副本:5]\r\n[60-70 级副本:6]\r\n\r\n[退出:0]\r\n\r\n\r\n\r\n\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 702,
+      "fieldName": "Say",
+      "value": "嗯，你都带了啥来……\r\n\r\n比奇洞穴（骷髅洞）：[100 个骷髅骨兑换 50 点声望:1]\r\n废弃矿洞：[100 个僵尸骨兑换 50 点声望:2]\r\n蚂蚁洞：[100 个蚂蚁卵兑换 50 点声望:3]\r\n跳蚤洞（变异跳蚤）：[100 个跳蚤壳兑换 50 点声望:4]\r\n\r\n[返回:5]\r\n\r\n[退出:0]\r\n\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 703,
+      "fieldName": "Say",
+      "value": "嗯，你都带了啥来……\r\n\r\n沃玛神殿：[100 个尤玛号角兑换 75 点声望:1]\r\n石墓：[100 颗野猪牙齿兑换 75 点声望:2]\r\n潘夜洞穴：[100 颗潘夜宝石兑换 75 点声望:3]\r\n绝望山谷：[100 个虫壳兑换 75 点声望:4]\r\n\r\n[返回:5]\r\n\r\n[退出:0]\r\n\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 704,
+      "fieldName": "Say",
+      "value": "嗯，你都带了啥来……\r\n\r\n幻影森林：[100 捆蜘蛛丝兑换 100 点声望:1]\r\n赤月峡谷：[100 枚猿猴利爪兑换 100 点声望:2]\r\n潘夜石窟：[100 滴潘夜之泪兑换 100 点声望:3]\r\n沙漠：[100 颗沙漠宝石兑换 100 点声望:4]\r\n\r\n\r\n[返回:5]\r\n\r\n[退出:0]\r\n\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 705,
+      "fieldName": "Say",
+      "value": "嗯，你都带了啥来……\r\n\r\n祖玛寺庙：[100 个雕像碎片兑换 125 点声望:1]\r\n潘夜神殿：[100 颗暗黑潘夜宝石兑换 125 点声望:2]\r\n失落乐园森林：[100 颗山阴念珠兑换 125 点声望:3]\r\n诺玛遗址：[100 件诺玛遗物兑换 125 点声望:4]\r\n沙漠地牢：[100 块暗黑矿石结晶兑换 125 点声望:5]\r\n黑度宫 / 真天宫：[100 枚符文徽章兑换 125 点声望:6]\r\n\r\n\r\n[返回:7]\r\n\r\n[退出:0]\r\n\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 706,
+      "fieldName": "Say",
+      "value": "嗯，你都带了啥来……\r\n\r\n幽灵船：[甜酒兑换 150 点声望:1]\r\n熔岩地带与赤龙巢穴：[100 颗炽焰宝珠兑换 150 点声望:2]\r\n冰霜圣殿：[100 瓶圣水兑换 150 点声望:3]\r\n繁花秘境：[100 片花瓣兑换 150 点声望:4]\r\n冰霜地牢：[100 块冰块兑换 150 点声望:5]\r\n玄门神殿：[100 颗大理石宝珠兑换 150 点声望:6]\r\n古鲁洞：[100 个钥匙碎片兑换 150 点声望:7]\r\n\r\n\r\n[返回:8]\r\n\r\n[退出:0]\r\n\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 707,
+      "fieldName": "Say",
+      "value": "嗯，你都带了啥来……\r\n\r\n神龙深渊：[诅咒小雕像兑换 175 点声望:1]\r\n远古祖玛寺庙：[100 个雕像碎片兑换 175 点声望:2]\r\n远古沃玛神殿：[100 个沃玛号角兑换 175 点声望:3]\r\n远古石墓：[100 根野猪獠牙兑换 175 点声望: 8]\r\n南部沙丘 / 西部荒漠：[100 块沙漠化石兑换 175 点声望:4]\r\n边防高墙与失落村庄：[100 份丰盛中餐兑换 175 点声望:5]\r\n遗忘修道院：[100 件神秘遗物兑换 175 点声望:6]\r\n\r\n\r\n[返回:7]\r\n\r\n[退出:0]\r\n\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 709,
+      "fieldName": "Say",
+      "value": "笨啊你，蠢蛋。你带的根本不够。\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 741,
+      "fieldName": "Say",
+      "value": "我专营稀有独特的武器，不过我手里的货可不便宜。\r\n\r\n你想买点什么？\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 742,
+      "fieldName": "Say",
+      "value": "你想买点什么？\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 743,
+      "fieldName": "Say",
+      "value": "你想买点什么？\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 744,
+      "fieldName": "Say",
+      "value": "我专营稀有独特的防具，不过我手里的货可不便宜。\r\n\r\n60 级防具：[浏览货物:1]\r\n64 级防具：[浏览货物:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 745,
+      "fieldName": "Say",
+      "value": "在这里你可以将低级经验卷轴兑换成更高级的版本。你想进行哪项兑换？\r\n\r\n消耗 5 个经验卷轴(25) 兑换 [1 个经验卷轴(50):1]\r\n消耗 10 个经验卷轴(50) 兑换 [1 个经验卷轴(100):2]\r\n\r\n[返回:3]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 748,
+      "fieldName": "Say",
+      "value": "你感受到这块石头正散发出一股震颤的灵气。\r\n\r\n[触摸奇石:1]\r\n\r\n[退出:0]\r\n"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 751,
+      "fieldName": "Say",
+      "value": "你想购买哪一件马铠？\r\n\r\n50 级：苍蓝马铠 [250,000,000 金币:1]\r\n\r\n60 级：暗黑马铠 [1,000,000,000 金币:2]\r\n\r\n70 级：皇家马铠 [2,000,000,000 金币:3]\r\n\r\n\r\n[返回: 4]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 752,
+      "fieldName": "Say",
+      "value": "苍蓝马铠拥有以下属性，确定要购买吗？\r\n\r\n物理防御：7-9\r\n魔法防御：7-9\r\n\r\n购买苍蓝马铠 [250,000,000 金币:1]\r\n\r\n[返回:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 753,
+      "fieldName": "Say",
+      "value": "暗黑马铠拥有以下属性，确定要购买吗？\r\n\r\n物理防御：8-12\r\n魔法防御：8-12\r\n破坏百分比：1%\r\n自然百分比：1%\r\n灵魂百分比：1%\r\n\r\n购买暗黑马铠 [1,000,000,000 金币:1]\r\n\r\n[返回:2]\r\n\r\n[退出:0]"
+    },
+    {
+      "entityType": "NPCPage",
+      "entityIndex": 754,
+      "fieldName": "Say",
+      "value": "皇家马铠拥有以下属性，确定要购买吗？\r\n\r\n物理防御：10-15\r\n魔法防御：10-15\r\n破坏百分比：2%\r\n自然百分比：2%\r\n灵魂百分比：2%\r\n\r\n购买皇家马铠 [2,000,000,000 金币:1]\r\n\r\n[返回:2]\r\n\r\n[退出:0]"
+    }
+  ]
+}

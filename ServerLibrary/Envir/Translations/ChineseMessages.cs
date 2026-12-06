@@ -85,7 +85,7 @@ namespace Server.Envir.Translations
         public override string MagicMaxLevelReached { get; set; } = "您已达到最高{0}级";
         public override string LearnBookFailed { get; set; } = "技能书太过残破,修炼技能失败";
         public override string LearnBookSuccess { get; set; } = "恭喜你，你已经成功的掌握{0}";
-        public override string LearnBook4Failed { get; set; } = "学习{0}等级技能失败";
+        public override string LearnBook4Failed { get; set; } = "需要 {0} 张技能页才能提升 {1} 级技能。";
         public override string LearnBook4Success { get; set; } = "恭喜你，你已经成功的掌握{1}级{0}";
         public override string StorageSafeZone { get; set; } = "你在非安全区无法使用仓库";
         public override string GuildStoragePermission { get; set; } = "你没有从行会仓库取出物品的权限";
@@ -272,7 +272,7 @@ namespace Server.Envir.Translations
         public override string NPCFundsBuy { get; set; } = "{0}使用 {1:#,##0}行会基金购买{2}x{3}";
         public override string NPCSellWorthless { get; set; } = "无法出售该商品";
         public override string NPCSellTooMuchGold { get; set; } = "无法出售该商品，你的金币已经达到上限";
-        public override string NPCSellResult { get; set; } = "你出售{0}件商品获得{1:#,##0}金币";
+        public override string NPCSellResult { get; set; } = "你出售 {0} 件商品，获得 {1:#,##0} {2}。";
         public override string FragmentCost { get; set; } = "无法分解该道具，你需要支付{0:#,##0}金币";
         public override string FragmentSpace { get; set; } = "无法分解该道具，你的背包空间不足";
         public override string FragmentResult { get; set; } = "你将{0}件道具分解，支付{1:#,##0}金币";

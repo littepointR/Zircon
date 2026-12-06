@@ -36,6 +36,7 @@ namespace Library.Persistence
                 case "ZH-CN":
                 case "ZH_CN":
                 case "ZH-HANS":
+                case "ZH_HANS":
                 case "简体中文":
                     return "zh-CN";
 

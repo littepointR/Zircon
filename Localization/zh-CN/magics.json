@@ -1,0 +1,2189 @@
+{
+  "locale": "zh-CN",
+  "entries": [
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 1,
+      "fieldName": "Description",
+      "value": "提高攻击准确度的剑术，随修炼等级提升效果更显著。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 1,
+      "fieldName": "Name",
+      "value": "基本剑术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 2,
+      "fieldName": "Description",
+      "value": "熟练掌握恢复类药品的使用技巧，随修炼等级提升可恢复更多生命与魔法。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 2,
+      "fieldName": "Name",
+      "value": "药剂精通"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 3,
+      "fieldName": "Description",
+      "value": "同时提高攻击准确度与破坏力的剑术，随修炼等级提升效果更显著。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 3,
+      "fieldName": "Name",
+      "value": "攻杀剑术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 4,
+      "fieldName": "Description",
+      "value": "借助武器剑气攻击近身范围之外的敌人，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 4,
+      "fieldName": "Name",
+      "value": "刺杀剑术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 5,
+      "fieldName": "Description",
+      "value": "挥舞武器带起劲风同时攻击周围4名敌人的古老剑法，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 5,
+      "fieldName": "Name",
+      "value": "半月弯刀"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 6,
+      "fieldName": "Description",
+      "value": "以肩部猛力撞开等级低于自己的敌人，随修炼等级提升可撞开更多目标。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 6,
+      "fieldName": "Name",
+      "value": "野蛮冲撞"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 7,
+      "fieldName": "Description",
+      "value": "将体内真气聚于武器之上大幅提升伤害，随修炼等级提升伤害加成更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 7,
+      "fieldName": "Name",
+      "value": "烈火剑法"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 8,
+      "fieldName": "Description",
+      "value": "运聚体内真气腾空跃起扑击敌人，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 8,
+      "fieldName": "Name",
+      "value": "翔空剑法"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 9,
+      "fieldName": "Description",
+      "value": "快速连出两记斩击的凌厉剑法，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 9,
+      "fieldName": "Name",
+      "value": "莲月剑法"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 10,
+      "fieldName": "Description",
+      "value": "将体内真气注入武器挥斩四周敌人，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 10,
+      "fieldName": "Name",
+      "value": "十方斩"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 11,
+      "fieldName": "Description",
+      "value": "可瞬间互换自己与目标所处位置的技能，随修炼等级提升成功率更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 11,
+      "fieldName": "Name",
+      "value": "乾坤大挪移"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 12,
+      "fieldName": "Description",
+      "value": "降低自身破坏力以大幅提升物理防御与魔法防御，随修炼等级提升持续时间更长。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 12,
+      "fieldName": "Name",
+      "value": "铁布衫"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 13,
+      "fieldName": "Description",
+      "value": "将远处的目标强行拉至近战范围内的技能，随修炼等级提升成功率更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 13,
+      "fieldName": "Name",
+      "value": "斗转星移"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 14,
+      "fieldName": "Description",
+      "value": "适度提升自身破坏力，随修炼等级提升伤害加成与持续时间同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 14,
+      "fieldName": "Name",
+      "value": "破血狂杀"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 15,
+      "fieldName": "Description",
+      "value": "将武器插入地面并释放其中蕴含的能量，对敌人造成伤害的技能。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 15,
+      "fieldName": "Name",
+      "value": "疾风斩"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 16,
+      "fieldName": "Description",
+      "value": "使被野蛮冲撞命中的敌人陷入昏迷状态。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 16,
+      "fieldName": "Name",
+      "value": "突袭"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 17,
+      "fieldName": "Description",
+      "value": "运聚体内真气护体，免疫中毒、击退及各类负面状态效果。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 17,
+      "fieldName": "Name",
+      "value": "金刚不坏"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 18,
+      "fieldName": "Description",
+      "value": "将所承受伤害按一定比例反弹给攻击者。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 18,
+      "fieldName": "Name",
+      "value": "荆棘反伤"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 19,
+      "fieldName": "Description",
+      "value": "运用体内真气减缓敌人的移动速度与攻击速度。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 19,
+      "fieldName": "Name",
+      "value": "束缚术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 20,
+      "fieldName": "Description",
+      "value": "当十方斩达到3级或以上时，进一步扩大其攻击范围。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 20,
+      "fieldName": "Name",
+      "value": "强化十方斩"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 21,
+      "fieldName": "Description",
+      "value": "强化铁布衫，施放时不再降低破坏力，并随修炼等级进一步延长持续时间。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 21,
+      "fieldName": "Name",
+      "value": "强化铁布衫"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 22,
+      "fieldName": "Description",
+      "value": "强化荆棘反伤，随修炼等级进一步提升伤害反弹比例与持续时间。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 22,
+      "fieldName": "Name",
+      "value": "强化荆棘反伤"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 23,
+      "fieldName": "Description",
+      "value": "最基础的火系法术，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 23,
+      "fieldName": "Name",
+      "value": "火球术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 24,
+      "fieldName": "Description",
+      "value": "最基础的雷系法术，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 24,
+      "fieldName": "Name",
+      "value": "霹雳掌"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 25,
+      "fieldName": "Description",
+      "value": "最基础的冰系法术，可对敌人造成伤害并降低其移动速度，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 25,
+      "fieldName": "Name",
+      "value": "冰箭术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 26,
+      "fieldName": "Description",
+      "value": "最基础的风系法术，可击退敌人；随修炼等级提升伤害与击退几率同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 26,
+      "fieldName": "Name",
+      "value": "风掌"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 27,
+      "fieldName": "Description",
+      "value": "具有固定成功率的防御性法术，可将等级低于自己的敌人推开；随修炼等级提升施法范围与成功率更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 27,
+      "fieldName": "Name",
+      "value": "抗拒火环"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 28,
+      "fieldName": "Description",
+      "value": "使敌人陷入昏迷，或有几率将其招降为你而战；随修炼等级提升成功率与持续时间同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 28,
+      "fieldName": "Name",
+      "value": "诱惑之光"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 29,
+      "fieldName": "Description",
+      "value": "将自身传送至随机位置的法术，随修炼等级提升成功率更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 29,
+      "fieldName": "Name",
+      "value": "瞬息移动"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 30,
+      "fieldName": "Description",
+      "value": "威力强于火球术的火系魔法，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 30,
+      "fieldName": "Name",
+      "value": "大火球"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 31,
+      "fieldName": "Description",
+      "value": "召唤雷电从天而降劈击敌人的法术，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 31,
+      "fieldName": "Name",
+      "value": "雷电术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 32,
+      "fieldName": "Description",
+      "value": "威力强于冰箭术的冰系魔法，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 32,
+      "fieldName": "Name",
+      "value": "冰月震天"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 33,
+      "fieldName": "Description",
+      "value": "攻击单个敌人的旋风类风系法术，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 33,
+      "fieldName": "Name",
+      "value": "击风"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 34,
+      "fieldName": "Description",
+      "value": "沿地面喷射出一条直线火焰，灼烧路径上所有敌人的法术，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 34,
+      "fieldName": "Name",
+      "value": "地狱火"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 35,
+      "fieldName": "Description",
+      "value": "发射一道直线闪电光束，攻击路径上所有敌人的法术，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 35,
+      "fieldName": "Name",
+      "value": "疾光电影"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 36,
+      "fieldName": "Description",
+      "value": "从地面呈直线升起冰刺，攻击路径上所有敌人的法术，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 36,
+      "fieldName": "Name",
+      "value": "冰沙掌"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 37,
+      "fieldName": "Description",
+      "value": "御风在施法者前方沿直线吹袭敌人的法术，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 37,
+      "fieldName": "Name",
+      "value": "移山倒海"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 38,
+      "fieldName": "Description",
+      "value": "在地面制造十字形火墙，在一段时间内持续灼烧敌人，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 38,
+      "fieldName": "Name",
+      "value": "火墙"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 39,
+      "fieldName": "Description",
+      "value": "有几率一击消灭不死系敌人的法术，随修炼等级提升成功率更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 39,
+      "fieldName": "Name",
+      "value": "圣言术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 40,
+      "fieldName": "Description",
+      "value": "运聚体内能量移动至指定位置的法术，随修炼等级提升成功率更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 40,
+      "fieldName": "Name",
+      "value": "地脉掌控"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 41,
+      "fieldName": "Description",
+      "value": "在自身周围生成魔法护盾，在一段时间内减免所受伤害，随修炼等级提升持续时间更长。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 41,
+      "fieldName": "Name",
+      "value": "魔法盾"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 42,
+      "fieldName": "Description",
+      "value": "对指定3×3固定区域内的所有敌人造成火系伤害的法术，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 42,
+      "fieldName": "Name",
+      "value": "爆裂火焰"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 43,
+      "fieldName": "Description",
+      "value": "对指定3×3固定区域内的所有敌人造成雷系伤害的法术，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 43,
+      "fieldName": "Name",
+      "value": "雷光波"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 44,
+      "fieldName": "Description",
+      "value": "以寒冰之力对指定3×3固定区域内的所有敌人造成冰系伤害的法术，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 44,
+      "fieldName": "Name",
+      "value": "冰咆哮"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 45,
+      "fieldName": "Description",
+      "value": "以狂风之力攻击指定3×3固定区域内所有敌人的法术，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 45,
+      "fieldName": "Name",
+      "value": "风震天"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 46,
+      "fieldName": "Description",
+      "value": "从地面向三个方向发射3道直线冰刺以伤害并减速敌人，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 46,
+      "fieldName": "Name",
+      "value": "强力冰沙掌"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 47,
+      "fieldName": "Description",
+      "value": "对大范围（9×9）内的敌人造成雷系伤害的法术，伤害随闪电从落点向外扩散而递减，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 47,
+      "fieldName": "Name",
+      "value": "连环闪电"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 48,
+      "fieldName": "Description",
+      "value": "攻击指定范围内多名敌人的火系法术，随修炼等级提升伤害与波及目标数同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 48,
+      "fieldName": "Name",
+      "value": "流星火雨"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 49,
+      "fieldName": "Description",
+      "value": "牺牲自身生命值以在一段时间内提升全系魔法攻击力的法术，随修炼等级提升加成更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 49,
+      "fieldName": "Name",
+      "value": "以血换魔"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 50,
+      "fieldName": "Description",
+      "value": "制造持续存在的旋风，在一段时间内攻击指定3×3区域内的敌人，随修炼等级提升伤害与持续时间同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 50,
+      "fieldName": "Name",
+      "value": "旋风墙"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 51,
+      "fieldName": "Description",
+      "value": "每当你受到伤害时，攻击你的敌人都会遭到雷电反击。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 51,
+      "fieldName": "Name",
+      "value": "天打雷劈"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 52,
+      "fieldName": "Description",
+      "value": "施放后在固定区域内随机落下惊雷，造成巨额伤害。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 52,
+      "fieldName": "Name",
+      "value": "地狱雷光"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 53,
+      "fieldName": "Description",
+      "value": "在相近目标之间弹射强力火球，随修炼等级提升弹射次数增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 53,
+      "fieldName": "Name",
+      "value": "弹射火球"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 54,
+      "fieldName": "Description",
+      "value": "凝聚体内真气并沿直线爆发，对路径上的敌人造成伤害；自身不带元素属性，配合暗黑石使用方可发挥元素之力。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 54,
+      "fieldName": "Name",
+      "value": "元素飓风"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 55,
+      "fieldName": "Description",
+      "value": "在施法者周围生成强力屏障，在能量耗尽前吸收所承受的所有伤害，随修炼等级提升吸收总量更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 55,
+      "fieldName": "Name",
+      "value": "强化魔法盾"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 56,
+      "fieldName": "Description",
+      "value": "点燃敌人并在一段时间内造成持续火系灼烧伤害，被动适用于所有火系技能，随修炼等级提升伤害与持续时间同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 56,
+      "fieldName": "Name",
+      "value": "烈焰术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 57,
+      "fieldName": "Description",
+      "value": "使敌人暂时陷入麻痹震慑状态，被动适用于所有雷系技能，随修炼等级提升成功率与持续时间同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 57,
+      "fieldName": "Name",
+      "value": "雷电震慑"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 58,
+      "fieldName": "Description",
+      "value": "在相近目标之间弹射强力雷击，每次命中威力递增，随修炼等级提升弹射次数与伤害倍率同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 58,
+      "fieldName": "Name",
+      "value": "聚能雷击"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 59,
+      "fieldName": "Description",
+      "value": "运用体内真气为自己或他人恢复生命值的法术，随修炼等级提升治疗量更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 59,
+      "fieldName": "Name",
+      "value": "治愈术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 60,
+      "fieldName": "Description",
+      "value": "提高攻击准确度的技能，随修炼等级提升准确加成更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 60,
+      "fieldName": "Name",
+      "value": "精神力战法"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 61,
+      "fieldName": "Description",
+      "value": "根据所使用的毒粉类型，在一段时间内削弱敌人防御力或破坏力的法术，随修炼等级提升持续时间更长。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 61,
+      "fieldName": "Name",
+      "value": "施毒术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 62,
+      "fieldName": "Description",
+      "value": "向敌人投掷爆裂符咒，配合暗黑护身符使用时威力更强，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 62,
+      "fieldName": "Name",
+      "value": "灵魂火符"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 63,
+      "fieldName": "Description",
+      "value": "将神圣之力凝聚于掌心掷向敌人，配合神圣护身符使用时威力更强，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 63,
+      "fieldName": "Name",
+      "value": "月魂断玉"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 64,
+      "fieldName": "Description",
+      "value": "暂时隐匿身形，从敌人视线中消失，随修炼等级提升持续时间更长。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 64,
+      "fieldName": "Name",
+      "value": "隐身术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 65,
+      "fieldName": "Description",
+      "value": "运用体内真气提高魔法防御力的法术，随修炼等级提升防御加成与持续时间同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 65,
+      "fieldName": "Name",
+      "value": "幽灵盾"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 66,
+      "fieldName": "Description",
+      "value": "高阶隐身法术，可隐藏3×3固定区域内的所有友方目标，随修炼等级提升持续时间更长。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 66,
+      "fieldName": "Name",
+      "value": "集体隐身术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 67,
+      "fieldName": "Description",
+      "value": "威力强于月魂断玉的神圣法术，随修炼等级提升伤害更高，配合神圣护身符使用时威力更盛。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 67,
+      "fieldName": "Name",
+      "value": "月魂灵波"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 68,
+      "fieldName": "Description",
+      "value": "运用体内真气提高物理防御力的法术，随修炼等级提升防御加成与持续时间同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 68,
+      "fieldName": "Name",
+      "value": "神圣战甲术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 69,
+      "fieldName": "Description",
+      "value": "使用符纸将敌人困在狭小区域内的法术，随修炼等级提升持续时间更长。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 69,
+      "fieldName": "Name",
+      "value": "困魔咒"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 70,
+      "fieldName": "Description",
+      "value": "将身旁的敌人踢飞，随修炼等级提升伤害与击退几率同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 70,
+      "fieldName": "Name",
+      "value": "空拳刀法"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 71,
+      "fieldName": "Description",
+      "value": "使用符纸提升自己或他人的全系魔法攻击力，配合元素护身符使用时还可提升攻击元素，随修炼等级提升持续时间更长。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 71,
+      "fieldName": "Name",
+      "value": "强魔震法"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 72,
+      "fieldName": "Description",
+      "value": "同时治疗5×5固定区域内多名目标的法术，随修炼等级提升治疗量更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 72,
+      "fieldName": "Name",
+      "value": "群体治愈术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 73,
+      "fieldName": "Description",
+      "value": "运用体内真气提升自己或他人的破坏力，随修炼等级提升伤害加成与持续时间同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 73,
+      "fieldName": "Name",
+      "value": "猛虎强势"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 74,
+      "fieldName": "Description",
+      "value": "消耗灵魂护身符复活已阵亡的目标，随修炼等级提升复活成功率更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 74,
+      "fieldName": "Name",
+      "value": "复活术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 75,
+      "fieldName": "Description",
+      "value": "清除目标身上所有的法术与技能效果，不仅可解除中毒与麻痹，也会移除各种能力增益效果。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 75,
+      "fieldName": "Name",
+      "value": "净化术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 76,
+      "fieldName": "Description",
+      "value": "使自身对怪物和其他玩家均处于隐身状态，随修炼等级提升持续时间更长。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 76,
+      "fieldName": "Name",
+      "value": "破隐透视"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 77,
+      "fieldName": "Description",
+      "value": "倾尽残余真气抵挡一次原本会致死的攻击，并恢复少量生命值。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 77,
+      "fieldName": "Name",
+      "value": "回生术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 78,
+      "fieldName": "Description",
+      "value": "提升下一次治愈类法术的治疗量，额外治疗量取决于自身等级与修炼等级。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 78,
+      "fieldName": "Name",
+      "value": "增效治愈术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 79,
+      "fieldName": "Description",
+      "value": "运用体内真气提升自己或他人的吸血能力，随修炼等级提升持续时间与吸血加成同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 79,
+      "fieldName": "Name",
+      "value": "嗜血术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 80,
+      "fieldName": "Description",
+      "value": "灵魂火符的进阶版本，可一次投掷3张爆裂符咒造成巨额伤害，配合暗黑护身符使用时伤害进一步提升。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 80,
+      "fieldName": "Name",
+      "value": "强化灵魂火符"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 81,
+      "fieldName": "Description",
+      "value": "强化施毒术，施放施毒术时有几率波及周围敌人。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 81,
+      "fieldName": "Name",
+      "value": "增效施毒术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 82,
+      "fieldName": "Description",
+      "value": "使用灵魂护身符诅咒目标并制造一个酷似目标的人偶，对人偶造成的伤害将转嫁给该敌人，随修炼等级提升诅咒持续时间更长。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 82,
+      "fieldName": "Name",
+      "value": "诅咒人偶"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 83,
+      "fieldName": "Description",
+      "value": "踢击敌人时主目标原地不动，但其周围的敌人会被击退或承受大量伤害。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 83,
+      "fieldName": "Name",
+      "value": "雷霆震踢"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 84,
+      "fieldName": "Description",
+      "value": "使自身与目标产生灵魂共鸣以提升双方的生命值；但任一方死亡时另一方也会随之死亡，仅在组队状态下可用。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 84,
+      "fieldName": "Name",
+      "value": "灵魂共鸣"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 85,
+      "fieldName": "Description",
+      "value": "在目标身上附着暗黑寄生虫，持续吸取其生命值并最终引爆对周围敌人造成伤害，随修炼等级提升寄生持续时间更长。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 85,
+      "fieldName": "Name",
+      "value": "暗黑寄生"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 86,
+      "fieldName": "Description",
+      "value": "借助符纸的能量提升自身元素防御强度，随修炼等级提升持续时间与加成效果同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 86,
+      "fieldName": "Name",
+      "value": "灵魂契约"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 87,
+      "fieldName": "Description",
+      "value": "提升自身敏捷，随修炼等级提升敏捷加成更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 87,
+      "fieldName": "Name",
+      "value": "柳舞"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 88,
+      "fieldName": "Description",
+      "value": "提升自身准确，随修炼等级提升准确加成更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 88,
+      "fieldName": "Name",
+      "value": "藤舞"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 89,
+      "fieldName": "Description",
+      "value": "提升自身准确与最小破坏力，随修炼等级提升准确与最小破坏加成同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 89,
+      "fieldName": "Name",
+      "value": "苦修"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 90,
+      "fieldName": "Description",
+      "value": "在自身周围制造一团毒云，身处毒云之中时可提高自身闪避率。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 90,
+      "fieldName": "Name",
+      "value": "猛毒云"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 91,
+      "fieldName": "Description",
+      "value": "将最大魔法值按一定比例转化为额外的物理伤害。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 91,
+      "fieldName": "Name",
+      "value": "花开花落"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 92,
+      "fieldName": "Description",
+      "value": "进入隐身状态，在此期间可通过持续消耗生命值来移动、攻击或使用物品；攻击或使用物品会解除隐身，随修炼等级提升生命消耗更少。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 92,
+      "fieldName": "Name",
+      "value": "潜行"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 93,
+      "fieldName": "Description",
+      "value": "将最大魔法值按一定比例转化为额外物理伤害，并使受到花开花落伤害的敌人承受额外伤害。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 93,
+      "fieldName": "Name",
+      "value": "白莲秘术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 94,
+      "fieldName": "Description",
+      "value": "在非潜行状态下攻击怪物时有几率造成额外伤害，随修炼等级提升触发几率与伤害加成同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 94,
+      "fieldName": "Name",
+      "value": "满月之灾"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 95,
+      "fieldName": "Description",
+      "value": "召唤暗黑生物在一段时间内禁锢敌人并窃取其魔法值，随修炼等级提升持续时间更长。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 95,
+      "fieldName": "Name",
+      "value": "亡灵束缚"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 96,
+      "fieldName": "Description",
+      "value": "将最大魔法值按一定比例转化为额外物理伤害，并使受到白莲秘术伤害的敌人承受额外伤害。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 96,
+      "fieldName": "Name",
+      "value": "红莲秘术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 97,
+      "fieldName": "Description",
+      "value": "从炼狱火海召唤恶魔对敌人造成火系伤害，并附带持续火系灼烧伤害，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 97,
+      "fieldName": "Name",
+      "value": "狱火焚身"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 98,
+      "fieldName": "Description",
+      "value": "在潜行状态下，根据修炼等级按固定比例降低生命值消耗。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 98,
+      "fieldName": "Name",
+      "value": "血誓"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 99,
+      "fieldName": "Description",
+      "value": "在潜行状态下攻击可使敌人移动速度降低50%，同时解除潜行状态；随修炼等级提升效果与持续时间同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 99,
+      "fieldName": "Name",
+      "value": "暗影爪击"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 100,
+      "fieldName": "Description",
+      "value": "将最大魔法值按一定比例转化为额外物理伤害，并使受到红莲秘术伤害的敌人承受额外伤害。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 100,
+      "fieldName": "Name",
+      "value": "蔷薇秘术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 101,
+      "fieldName": "Description",
+      "value": "假死欺敌的同时召唤傀儡并进入隐身状态，傀儡受击时会反击造成火系伤害；可在战斗中使用，随修炼等级提升可召唤的傀儡数量增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 101,
+      "fieldName": "Name",
+      "value": "召唤傀儡"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 102,
+      "fieldName": "Description",
+      "value": "在隐身状态下消耗一定比例的当前最大生命值，对敌人造成巨额伤害；发动后10秒内无法使用恢复类药品。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 102,
+      "fieldName": "Name",
+      "value": "因果业杀"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 103,
+      "fieldName": "Description",
+      "value": "使敌人完全受亡灵束缚效果支配而无法施放任何技能，并汲取目标一定比例的魔法值，随修炼等级提升汲取比例更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 103,
+      "fieldName": "Name",
+      "value": "亡灵之触"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 104,
+      "fieldName": "Description",
+      "value": "在潜行状态下攻击怪物时有几率造成额外伤害，随修炼等级提升触发几率与伤害加成同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 104,
+      "fieldName": "Name",
+      "value": "残月斩"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 105,
+      "fieldName": "Description",
+      "value": "在潜行状态下有几率使自身移动速度提高100%，随修炼等级提升触发几率更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 105,
+      "fieldName": "Name",
+      "value": "鬼步"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 106,
+      "fieldName": "Description",
+      "value": "召唤傀儡所唤出的傀儡效果将随所装备的暗黑石而变化；装备暗黑石使用召唤傀儡时会消耗暗黑石充能，随修炼等级提升傀儡效果更强。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 106,
+      "fieldName": "Name",
+      "value": "元素傀儡"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 107,
+      "fieldName": "Description",
+      "value": "脱离战斗时提高生命值与魔法值的自然恢复速度，随修炼等级提升恢复加成更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 107,
+      "fieldName": "Name",
+      "value": "回春术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 108,
+      "fieldName": "Description",
+      "value": "提高因果业杀的命中准确度并使其无视对手一定数值的防御力，随修炼等级提升准确与破防效果同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 108,
+      "fieldName": "Name",
+      "value": "绝意"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 109,
+      "fieldName": "Description",
+      "value": "已从游戏中移除。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 109,
+      "fieldName": "Name",
+      "value": "四季更替"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 110,
+      "fieldName": "Description",
+      "value": "发动因果业杀时，根据修炼等级按固定比例减少生命值消耗。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 110,
+      "fieldName": "Name",
+      "value": "解脱"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 111,
+      "fieldName": "Description",
+      "value": "攻击命中敌人时有几率触发，将物理伤害转化为火系伤害波及周围4名敌人，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 111,
+      "fieldName": "Name",
+      "value": "火焰飞溅"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 112,
+      "fieldName": "Description",
+      "value": "提高自身吸血效果，随修炼等级提升效果更强。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 112,
+      "fieldName": "Name",
+      "value": "血之花"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 113,
+      "fieldName": "Description",
+      "value": "激活后，60秒内施放的下一次闪光斩将造成多段攻击与额外魔法伤害，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 113,
+      "fieldName": "Name",
+      "value": "破茧重生"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 114,
+      "fieldName": "Description",
+      "value": "瞬移至目标身旁并造成伤害，同时有几率使目标昏迷，随修炼等级提升昏迷几率更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 114,
+      "fieldName": "Name",
+      "value": "燕返"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 115,
+      "fieldName": "Description",
+      "value": "开启后按固定比例将最大魔法值转化为生命值，提供相当于所耗魔法值2倍的生命值，随修炼等级提升效果更强。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 115,
+      "fieldName": "Name",
+      "value": "暗黑转化"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 116,
+      "fieldName": "Description",
+      "value": "造成物理伤害并击退周围敌人，对高于自身8级及以上的敌人无效，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 116,
+      "fieldName": "Name",
+      "value": "龙啸震退"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 117,
+      "fieldName": "Description",
+      "value": "提高自身物理防御上限，随修炼等级提升效果更强。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 117,
+      "fieldName": "Name",
+      "value": "魔神降临"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 118,
+      "fieldName": "Description",
+      "value": "提高自身魔法防御上限，随修炼等级提升效果更强。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 118,
+      "fieldName": "Name",
+      "value": "恶魔降临"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 119,
+      "fieldName": "Description",
+      "value": "用黑暗笼罩对手，按一定比例降低其视野亮度与准确度，随修炼等级提升持续时间更长。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 119,
+      "fieldName": "Name",
+      "value": "深渊"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 120,
+      "fieldName": "Description",
+      "value": "对自身周围2格范围内的所有敌人造成巨额伤害。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 120,
+      "fieldName": "Name",
+      "value": "闪光斩"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 121,
+      "fieldName": "Description",
+      "value": "当做出会解除潜行的动作时，可消耗已积蓄的“破茧重生”效果以维持潜行状态；若未持有破茧重生效果则无法触发，随修炼等级提升维持潜行的几率更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 121,
+      "fieldName": "Name",
+      "value": "影遁"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 122,
+      "fieldName": "Description",
+      "value": "有几率闪避对手的元素攻击，随修炼等级提升闪避几率更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 122,
+      "fieldName": "Name",
+      "value": "灵巧闪避"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 123,
+      "fieldName": "Description",
+      "value": "按最大防御力的一定比例提升最小防御力，同时按固定比例降低最大防御力，随修炼等级提升效果更强。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 123,
+      "fieldName": "Name",
+      "value": "疾风步"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 124,
+      "fieldName": "Description",
+      "value": "强化灵魂火符（含强化灵魂火符），施放时有几率波及周围敌人。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 124,
+      "fieldName": "Name",
+      "value": "增效灵魂火符"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 125,
+      "fieldName": "Description",
+      "value": "强化月魂断玉（含月魂灵波），施放时有几率波及周围敌人。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 125,
+      "fieldName": "Name",
+      "value": "增效月魂"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 126,
+      "fieldName": "Description",
+      "value": "强化净化术，施放时有几率波及周围目标。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 126,
+      "fieldName": "Name",
+      "value": "增效净化术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 127,
+      "fieldName": "Description",
+      "value": "强化复活术，施放时有几率波及周围友军。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 127,
+      "fieldName": "Name",
+      "value": "增效复活术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 128,
+      "fieldName": "Description",
+      "value": "引爆自己的召唤物，对周围敌人造成伤害，伤害量取决于召唤物的等级。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 128,
+      "fieldName": "Name",
+      "value": "魔灵自爆"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 129,
+      "fieldName": "Description",
+      "value": "通过牺牲自身破坏力来提升召唤物的攻击伤害，随修炼等级提升召唤物伤害加成更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 129,
+      "fieldName": "Name",
+      "value": "阴阳法环"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 130,
+      "fieldName": "Description",
+      "value": "将体内真气注入符纸召唤强力灵体为你而战，随修炼等级提升召唤灵体的实力更强。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 130,
+      "fieldName": "Name",
+      "value": "召唤骷髅"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 131,
+      "fieldName": "Description",
+      "value": "在原地制造一个静止的自身幻影分身，施放与自身元素亲和一致的魔法攻击技能；施放该法术必须装备暗黑石。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 131,
+      "fieldName": "Name",
+      "value": "镜像分身"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 132,
+      "fieldName": "Description",
+      "value": "将体内真气聚于符纸之上，召唤威猛灵体为你而战；即使已经召唤了神兽或骷髅仍可使用该技能，随修炼等级提升灵体实力更强。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 132,
+      "fieldName": "Name",
+      "value": "召唤强化骷髅"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 133,
+      "fieldName": "Description",
+      "value": "将体内真气聚于符纸之上，召唤神兽为你而战，随修炼等级提升神兽实力更强。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 133,
+      "fieldName": "Name",
+      "value": "召唤神兽"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 134,
+      "fieldName": "Description",
+      "value": "召唤一头硕大而恐怖的恶魔为你而战……呜哦！"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 134,
+      "fieldName": "Name",
+      "value": "召唤魔物"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 135,
+      "fieldName": "Description",
+      "value": "进一步精进恢复类药品的使用技巧，随修炼等级提升恢复更多生命与魔法，可与普通药剂精通叠加生效。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 135,
+      "fieldName": "Name",
+      "value": "强化药剂精通"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 136,
+      "fieldName": "Description",
+      "value": "未使用"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 136,
+      "fieldName": "Name",
+      "value": "空技能"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 137,
+      "fieldName": "Description",
+      "value": "降下密集冰雨反复打击区域内的所有目标，并有几率将其冰冻，随修炼等级提升持续时间更长。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 137,
+      "fieldName": "Name",
+      "value": "暴雪冰雨"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 138,
+      "fieldName": "Description",
+      "value": "施放成功时将施法者周围的所有敌人拉至自己身旁，随修炼等级提升成功率更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 138,
+      "fieldName": "Name",
+      "value": "群体斗转星移"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 139,
+      "fieldName": "Description",
+      "value": "以寒冰法术护体，持续蓄积所承受的伤害后向大范围释放，对敌人造成伤害与减速效果；蓄积伤害量、蓄积几率与持续时间均随修炼等级提升而增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 139,
+      "fieldName": "Name",
+      "value": "寒冰掌"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 140,
+      "fieldName": "Description",
+      "value": "当怪物被暗黑寄生感染时，寄生虫及所有其他毒素都会扩散至周围全部怪物，随修炼等级提升传染伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 140,
+      "fieldName": "Name",
+      "value": "感染术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 141,
+      "fieldName": "Description",
+      "value": "击杀敌人时将溢出的部分剩余伤害传递至周围所有目标，随修炼等级提升传递伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 141,
+      "fieldName": "Name",
+      "value": "屠戮"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 142,
+      "fieldName": "Description",
+      "value": "以致命巨力轰击一片区域，有几率使区域内的敌人暂时陷入昏迷。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 142,
+      "fieldName": "Name",
+      "value": "震地猛击"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 143,
+      "fieldName": "Description",
+      "value": "被动提高所有召唤物的生命值，并可主动为召唤魔物恢复生命值，随修炼等级提升恢复量更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 143,
+      "fieldName": "Name",
+      "value": "魔灵复苏"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 144,
+      "fieldName": "Description",
+      "value": "从天而降召唤烈焰造成大范围巨额伤害，并在落点留下火墙，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 144,
+      "fieldName": "Name",
+      "value": "陨星坠落"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 145,
+      "fieldName": "Description",
+      "value": "增加召唤傀儡的数量并扩大其出现范围，随修炼等级提升召唤数量更多。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 145,
+      "fieldName": "Name",
+      "value": "暗影幻术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 146,
+      "fieldName": "Description",
+      "value": "在一段时间内免疫除内功攻击外的所有攻击，随修炼等级提升持续时间更长。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 146,
+      "fieldName": "Name",
+      "value": "无敌"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 147,
+      "fieldName": "Description",
+      "value": "通过武器挥出强劲剑气远距离斩杀敌人，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 147,
+      "fieldName": "Name",
+      "value": "碎浪斩"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 148,
+      "fieldName": "Description",
+      "value": "降低目标的攻击力、移动速度与攻击速度，使其在失能状态下无法恢复生命值，随修炼等级提升持续时间更长。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 148,
+      "fieldName": "Name",
+      "value": "虚弱术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 149,
+      "fieldName": "Description",
+      "value": "强化虚弱术，施放虚弱术时可同时波及附近目标，随修炼等级提升影响目标数更多。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 149,
+      "fieldName": "Name",
+      "value": "增效虚弱术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 150,
+      "fieldName": "Description",
+      "value": "施放7×7范围的黑暗法阵，令敌人陷入痛苦与恐惧并持续受到伤害，随修炼等级提升持续时间与伤害同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 150,
+      "fieldName": "Name",
+      "value": "暗魂牢狱"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 151,
+      "fieldName": "Description",
+      "value": "造成一定的灵魂伤害，并根据目标特性使其暂时无法攻击或移动，随修炼等级提升伤害与效果持续时间同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 151,
+      "fieldName": "Name",
+      "value": "灼热圣光"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 152,
+      "fieldName": "Description",
+      "value": "提高发挥最大防御力的几率，随修炼等级提升触发几率更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 152,
+      "fieldName": "Name",
+      "value": "防御专精"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 153,
+      "fieldName": "Description",
+      "value": "永久降低所受到的所有物理攻击伤害，随修炼等级提升减免数值更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 153,
+      "fieldName": "Name",
+      "value": "物理免疫"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 154,
+      "fieldName": "Description",
+      "value": "永久降低所受到的所有魔法攻击伤害，随修炼等级提升减免数值更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 154,
+      "fieldName": "Name",
+      "value": "魔法免疫"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 155,
+      "fieldName": "Description",
+      "value": "倾尽全力挥击以暂时削弱目标的防御能力，随修炼等级提升削弱幅度更大。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 155,
+      "fieldName": "Name",
+      "value": "防御重击"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 156,
+      "fieldName": "Description",
+      "value": "向目标投掷飞剑造成伤害；若击杀目标则有几率按比例恢复已消耗的魔法值，飞剑数量、伤害与回蓝比例随修炼等级提升而增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 156,
+      "fieldName": "Name",
+      "value": "元素飞剑"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 157,
+      "fieldName": "Description",
+      "value": "制造大范围狂暴风暴持续伤害范围内的所有目标，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 157,
+      "fieldName": "Name",
+      "value": "狂暴风暴"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 158,
+      "fieldName": "Description",
+      "value": "召唤龙卷风对路径上的所有目标造成伤害，随修炼等级提升龙卷风威力更强。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 158,
+      "fieldName": "Name",
+      "value": "龙卷风"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 159,
+      "fieldName": "Description",
+      "value": "当回生术达到3级或以上时提供更高的生命恢复量，并化作护盾为施法者提供少量攻防加成，随修炼等级提升效果更强。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 159,
+      "fieldName": "Name",
+      "value": "增效回生术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 160,
+      "fieldName": "Description",
+      "value": "向尸体投掷符纸引爆其躯体，对周围区域造成伤害。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 160,
+      "fieldName": "Name",
+      "value": "尸爆术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 161,
+      "fieldName": "Description",
+      "value": "唤醒尸体并驱使亡灵为你作战，需要消耗灵魂护身符。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 161,
+      "fieldName": "Name",
+      "value": "亡灵召唤"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 162,
+      "fieldName": "Description",
+      "value": "挥砍命中时使目标中毒，在10秒内每2秒造成一定比例伤害，最多叠加4层；中毒几率与伤害随修炼等级提升而增加，需要消耗毒药瓶。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 162,
+      "fieldName": "Name",
+      "value": "龙血剧毒"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 163,
+      "fieldName": "Description",
+      "value": "当目标生命值低于30%时获得攻击力加成，随修炼等级提升伤害更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 163,
+      "fieldName": "Name",
+      "value": "致命一击"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 164,
+      "fieldName": "Description",
+      "value": "当生命值低于30%时提升自身物理防御与魔法防御，抗性数值与触发几率均随修炼等级提升而增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 164,
+      "fieldName": "Name",
+      "value": "背水一战"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 165,
+      "fieldName": "Description",
+      "value": "投掷长矛焚烧目标的魔法值，仅在 PvP 中生效，随修炼等级提升燃烧的魔法量更多。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 165,
+      "fieldName": "Name",
+      "value": "魔力焚烧"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 166,
+      "fieldName": "Description",
+      "value": "当生命值低于50%时提升自身吸血效果，随修炼等级提升恢复比例更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 166,
+      "fieldName": "Name",
+      "value": "生命活力"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 167,
+      "fieldName": "Description",
+      "value": "将目标与周围所有目标用锁链相连，阻止彼此远离，随修炼等级提升可连接的目标数与持续时间同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 167,
+      "fieldName": "Name",
+      "value": "狱杀锁链"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 168,
+      "fieldName": "Description",
+      "value": "在一段时间内提高自身暴击几率，随修炼等级提升暴击率加成与持续时间同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 168,
+      "fieldName": "Name",
+      "value": "凝神聚气"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 169,
+      "fieldName": "Description",
+      "value": "永久提升所有双持武器攻击的威力，随修炼等级提升威力更强。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 169,
+      "fieldName": "Name",
+      "value": "双持武器"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 170,
+      "fieldName": "Description",
+      "value": "在3秒内定住大范围内的所有目标使其无法移动，并持续造成伤害，随修炼等级提升影响目标数更多。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 170,
+      "fieldName": "Name",
+      "value": "禁锢术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 171,
+      "fieldName": "Description",
+      "value": "降低火焰飞溅与炼狱炎浪的消耗；3级及以上时增加命中目标数，随修炼等级提升消耗进一步降低。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 171,
+      "fieldName": "Name",
+      "value": "龙波秘术"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 172,
+      "fieldName": "Description",
+      "value": "持续对敌人造成伤害并阻止其任何生命恢复，随修炼等级提升伤害与持续时间同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 172,
+      "fieldName": "Name",
+      "value": "撕裂重伤"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 173,
+      "fieldName": "Description",
+      "value": "在地面布下持续15秒的炼狱火阱，敌人踩中时将在3×3范围内造成伤害，随修炼等级提升伤害与可放置陷阱数同步增加。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 173,
+      "fieldName": "Name",
+      "value": "地狱火阵"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 174,
+      "fieldName": "Description",
+      "value": "所有被锁链相连的目标均会被减速；1级及以上时对主目标造成的伤害将同步传递至所有相连目标；2级及以上时对所有目标持续造成火系伤害；3级及以上时主目标死亡后会在3×3范围内造成爆炸伤害。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 174,
+      "fieldName": "Name",
+      "value": "烈焰锁链"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 175,
+      "fieldName": "Description",
+      "value": "血之花的进阶版本，进一步提高吸血效果，随修炼等级提升效果更强。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 175,
+      "fieldName": "Name",
+      "value": "强化血之花"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 178,
+      "fieldName": "Description",
+      "value": "提高被动舒适度以加快自然恢复，随修炼等级提升数值更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 178,
+      "fieldName": "Name",
+      "value": "休养生息"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 179,
+      "fieldName": "Description",
+      "value": "根据自身魔法值提升刺客的最小与最大破坏力，随修炼等级提升转化比例更高。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 179,
+      "fieldName": "Name",
+      "value": "知识即力量"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 181,
+      "fieldName": "Description",
+      "value": "开启破血狂杀状态下攻击时有几率怒火爆发，对战士周围5×5范围内的所有敌人造成伤害。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 181,
+      "fieldName": "Name",
+      "value": "狂暴之怒"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 182,
+      "fieldName": "Description",
+      "value": "消耗符纸为区域内的玩家施加所有攻击与防御强化增益效果。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 182,
+      "fieldName": "Name",
+      "value": "神道精通"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 183,
+      "fieldName": "Description",
+      "value": "对周围4名敌人造成火系伤害并有几率附加灼烧效果（替代火焰飞溅），同时该技能可获得更高的吸血收益。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 183,
+      "fieldName": "Name",
+      "value": "炼狱炎浪"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 184,
+      "fieldName": "Description",
+      "value": "召唤强力风暴打击5×5区域并向四面八方扩散，进一步攻击被卷入狂风中的敌人。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 184,
+      "fieldName": "Name",
+      "value": "风神之怒"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 185,
+      "fieldName": "Description",
+      "value": "开启铁布衫状态下且生命值低于20%时，战士将依据自身防具防御属性的百分比获得强力格挡增益。"
+    },
+    {
+      "entityType": "MagicInfo",
+      "entityIndex": 185,
+      "fieldName": "Name",
+      "value": "铜墙铁壁"
+    }
+  ]
+}

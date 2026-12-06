@@ -532,6 +532,7 @@ namespace Client.Envir.Translations
 
         private static readonly Dictionary<BuffType, string> ChineseBuffTitles = new()
         {
+            [BuffType.None] = "无",
             [BuffType.Server] = "服务器增益",
             [BuffType.HuntGold] = "赏金",
             [BuffType.Observable] = "允许观战",
