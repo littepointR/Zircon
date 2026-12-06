@@ -103,14 +103,27 @@ namespace Client.Controls
         }
         public override void OnMouseMove(MouseEventArgs e)
         {
-            if (!IsEnabled) return;
+            if (!IsEnabled)
+            {
+                if (Cursor.Current != Cursors.Default)
+                    Cursor.Current = Cursors.Default;
+                return;
+            }
 
-            if (FocusControl != null && FocusControl != this && FocusControl is MapControl)
-                FocusControl.OnMouseMove(e);
-            else if (MouseControl != null && MouseControl != this && (MouseControl.IsMoving || MouseControl.IsResizing))
-                MouseControl.OnMouseMove(e);
-            else
-                base.OnMouseMove(e);
+            BeginHoverCursorResolution();
+            try
+            {
+                if (FocusControl != null && FocusControl != this && FocusControl is MapControl)
+                    FocusControl.OnMouseMove(e);
+                else if (MouseControl != null && MouseControl != this && (MouseControl.IsMoving || MouseControl.IsResizing))
+                    MouseControl.OnMouseMove(e);
+                else
+                    base.OnMouseMove(e);
+            }
+            finally
+            {
+                EndHoverCursorResolution();
+            }
         }
         public override void OnMouseClick(MouseEventArgs e)
         {

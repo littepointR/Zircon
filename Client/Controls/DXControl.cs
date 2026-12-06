@@ -1349,22 +1349,7 @@ BorderInformation = new[]
 
             if (AllowResize)
             {
-                bool left = false, right = false, top = false, bottom = false;
-                if (CanResizeWidth)
-                {
-                    if (p.X - DisplayArea.Left < ResizeBuffer)
-                        left = true;
-                    else if (DisplayArea.Right - p.X < ResizeBuffer)
-                        right = true;
-                }
-
-                if (CanResizeHeight)
-                {
-                    if (p.Y - DisplayArea.Top < ResizeBuffer)
-                        top = true;
-                    else if (DisplayArea.Bottom - p.Y < ResizeBuffer)
-                        bottom = true;
-                }
+                HitTestResizeEdges(p, out bool left, out bool right, out bool top, out bool bottom);
 
                 if (left || right || top || bottom) return true;
             }
@@ -1490,47 +1475,17 @@ BorderInformation = new[]
                 Location = nLocation;
                 Size = nSize;
 
-
+                MirCursor? dragCursor = GetResizeCursor(ResizeLeft, ResizeRight, ResizeUp, ResizeDown);
+                if (dragCursor.HasValue)
+                    SetHoverCursor(dragCursor.Value);
             }
             else if (AllowResize)
             {
-                if (CanResizeWidth)
-                {
-                    if (e.Location.X - DisplayArea.Left < ResizeBuffer)
-                        left = true;
-                    else if (DisplayArea.Right - e.Location.X < ResizeBuffer)
-                        right = true;
-                }
+                HitTestResizeEdges(e.Location, out left, out right, out top, out bottom);
 
-                if (CanResizeHeight)
-                {
-                    if (e.Location.Y - DisplayArea.Top < ResizeBuffer)
-                        top = true;
-                    else if (DisplayArea.Bottom - e.Location.Y < ResizeBuffer)
-                        bottom = true;
-                }
-
-                if (left)
-                {
-                    if (top)
-                        Cursor.Current = Cursors.SizeNWSE;
-                    else if (bottom)
-                        Cursor.Current = Cursors.SizeNESW;
-                    else
-                        Cursor.Current = Cursors.SizeWE;
-                }
-                else if (right)
-                {
-                    if (top)
-                        Cursor.Current = Cursors.SizeNESW;
-                    else if (bottom)
-                        Cursor.Current = Cursors.SizeNWSE;
-                    else
-                        Cursor.Current = Cursors.SizeWE;
-                }
-                else if (top || bottom)
-                    Cursor.Current = Cursors.SizeNS;
-
+                MirCursor? borderCursor = GetResizeCursor(left, right, top, bottom);
+                if (borderCursor.HasValue)
+                    SetHoverCursor(borderCursor.Value);
             }
 
             if (IsMoving)
@@ -1615,48 +1570,18 @@ BorderInformation = new[]
 
             if (AllowResize)
             {
-
-                if (CanResizeWidth)
-                {
-                    if (e.Location.X - DisplayArea.Left < ResizeBuffer)
-                        ResizeLeft = true;
-                    else if (DisplayArea.Right - e.Location.X < ResizeBuffer)
-                        ResizeRight = true;
-                }
-
-                if (CanResizeHeight)
-                {
-                    if (e.Location.Y - DisplayArea.Top < ResizeBuffer)
-                        ResizeUp = true;
-                    else if (DisplayArea.Bottom - e.Location.Y < ResizeBuffer)
-                        ResizeDown = true;
-                }
-
+                HitTestResizeEdges(e.Location, out bool rLeft, out bool rRight, out bool rTop, out bool rBottom);
+                ResizeLeft = rLeft;
+                ResizeRight = rRight;
+                ResizeUp = rTop;
+                ResizeDown = rBottom;
 
                 IsResizing = ResizeLeft || ResizeRight || ResizeUp || ResizeDown;
                 ResizePoint = new Point(e.X, e.Y);
 
-
-                if (ResizeLeft)
-                {
-                    if (ResizeUp)
-                        Cursor.Current = Cursors.SizeNWSE;
-                    else if (ResizeDown)
-                        Cursor.Current = Cursors.SizeNESW;
-                    else
-                        Cursor.Current = Cursors.SizeWE;
-                }
-                else if (ResizeRight)
-                {
-                    if (ResizeUp)
-                        Cursor.Current = Cursors.SizeNESW;
-                    else if (ResizeDown)
-                        Cursor.Current = Cursors.SizeNWSE;
-                    else
-                        Cursor.Current = Cursors.SizeWE;
-                }
-                else if (ResizeUp || ResizeDown)
-                    Cursor.Current = Cursors.SizeNS;
+                MirCursor? downCursor = GetResizeCursor(ResizeLeft, ResizeRight, ResizeUp, ResizeDown);
+                if (downCursor.HasValue)
+                    Cursor.Current = downCursor.Value;
             }
 
             if (!IsResizing && Movable && e.Button.HasFlag(MouseButtons.Left) && (!Modal || DisplayArea.Contains(e.Location)))
@@ -1737,9 +1662,88 @@ BorderInformation = new[]
                 ResizeUp = false;
                 ResizeDown = false;
                 ResizePoint = Point.Empty;
+
+                if (!IsResolvingHoverCursor)
+                    Cursor.Current = Cursors.Default;
             }
 
             LostFocus?.Invoke(this, EventArgs.Empty);
+        }
+
+        private static int _hoverCursorResolutionDepth;
+        private static MirCursor _resolvedHoverCursor = Cursors.Default;
+
+        internal static bool IsResolvingHoverCursor => _hoverCursorResolutionDepth > 0;
+
+        private void HitTestResizeEdges(Point p, out bool left, out bool right, out bool top, out bool bottom)
+        {
+            left = false;
+            right = false;
+            top = false;
+            bottom = false;
+
+            if (CanResizeWidth)
+            {
+                if (p.X - DisplayArea.Left < ResizeBuffer)
+                    left = true;
+                else if (DisplayArea.Right - p.X < ResizeBuffer)
+                    right = true;
+            }
+
+            if (CanResizeHeight)
+            {
+                if (p.Y - DisplayArea.Top < ResizeBuffer)
+                    top = true;
+                else if (DisplayArea.Bottom - p.Y < ResizeBuffer)
+                    bottom = true;
+            }
+        }
+
+        internal static MirCursor? GetResizeCursor(bool left, bool right, bool top, bool bottom)
+        {
+            if (left)
+                return top ? Cursors.SizeNWSE : bottom ? Cursors.SizeNESW : Cursors.SizeWE;
+
+            if (right)
+                return top ? Cursors.SizeNESW : bottom ? Cursors.SizeNWSE : Cursors.SizeWE;
+
+            if (top || bottom)
+                return Cursors.SizeNS;
+
+            return null;
+        }
+
+        internal static void SetHoverCursor(MirCursor cursor)
+        {
+            if (IsResolvingHoverCursor)
+                _resolvedHoverCursor = cursor;
+            else
+                Cursor.Current = cursor;
+        }
+
+        internal static void BeginHoverCursorResolution()
+        {
+            if (_hoverCursorResolutionDepth == 0)
+                _resolvedHoverCursor = Cursors.Default;
+
+            _hoverCursorResolutionDepth++;
+        }
+
+        internal static void EndHoverCursorResolution()
+        {
+            if (_hoverCursorResolutionDepth <= 0)
+                return;
+
+            _hoverCursorResolutionDepth--;
+            if (_hoverCursorResolutionDepth > 0)
+                return;
+
+            MirCursor desired = _resolvedHoverCursor;
+            if (desired == Cursors.Default && MouseControl is DXTextBox textBox && textBox.IsEnabled && textBox.Editable)
+                desired = Cursors.IBeam;
+
+            if (Cursor.Current != desired)
+                Cursor.Current = desired;
         }
 
         public virtual void OnKeyPress(KeyPressEventArgs e)

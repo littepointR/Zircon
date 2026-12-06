@@ -334,12 +334,16 @@ namespace Client
         {
             DXSoundManager.SetWindowFocused(false);
 
+            if (DXControl.FocusControl != null && (DXControl.FocusControl.IsMoving || DXControl.FocusControl.IsResizing))
+                DXControl.FocusControl = null;
+
             if (GameScene.Game != null)
                 GameScene.Game.MapControl.MapButtons = MouseButtons.None;
 
             CEnvir.Shift = false;
             CEnvir.Alt = false;
             CEnvir.Ctrl = false;
+            _host.Cursor = Cursors.Default;
         }
 
         private void OnHostMouseMove(object sender, MouseEventArgs e)

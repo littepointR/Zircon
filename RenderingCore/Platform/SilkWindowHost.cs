@@ -203,6 +203,9 @@ namespace Shared.Rendering
             get => _cursor;
             set
             {
+                if (_cursor == value)
+                    return;
+
                 _cursor = value;
                 ApplyCursor();
             }

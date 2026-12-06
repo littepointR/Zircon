@@ -439,14 +439,14 @@ namespace Client.Controls
             base.OnMouseEnter();
 
             if (CEnvir.Target != null && IsEnabled && Editable)
-                CEnvir.Target.Cursor = Cursors.IBeam;
+                SetHoverCursor(Cursors.IBeam);
         }
 
         public override void OnMouseLeave()
         {
             base.OnMouseLeave();
 
-            if (CEnvir.Target != null)
+            if (!IsResolvingHoverCursor && CEnvir.Target != null)
                 CEnvir.Target.Cursor = Cursors.Default;
         }
 

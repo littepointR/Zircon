@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Net;
 using System.Net.Sockets;
 using System.Numerics;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,8 @@ using Silk.NET.Input;
 using Xunit;
 using C = Library.Network.ClientPackets;
 using S = Library.Network.ServerPackets;
+using UiCursor = Shared.Rendering.UI.Cursor;
+using UiCursors = Shared.Rendering.UI.Cursors;
 using UiMouseButtons = Shared.Rendering.UI.MouseButtons;
 using UiMouseEventArgs = Shared.Rendering.UI.MouseEventArgs;
 
@@ -400,6 +403,140 @@ namespace Zircon.UnitTests
             {
                 listener.Stop();
             }
+        }
+
+        [Fact]
+        public void DXScene_CursorResetsToDefaultAfterLeavingResizeEdgeAndPreservesIBeamOverTextBox()
+        {
+            EnsureClientTranslationsRegistered();
+            bool prevFullScreen = Config.FullScreen;
+            Config.FullScreen = false;
+            TargetForm prevTarget = CEnvir.Target;
+            DXScene prevScene = DXControl.ActiveScene;
+            DXControl prevFocus = DXControl.FocusControl;
+            DXControl prevMouse = DXControl.MouseControl;
+            DXTextBox prevTextBox = DXTextBox.ActiveTextBox;
+
+            TargetForm target = null;
+            TestScene scene = null;
+            try
+            {
+                target = new TargetForm();
+                CEnvir.Target = target;
+                scene = new TestScene(new Size(1024, 768));
+                DXControl.ActiveScene = scene;
+
+                DXControl resizablePanel = new()
+                {
+                    Parent = scene,
+                    Location = new Point(50, 50),
+                    Size = new Size(300, 120),
+                    AllowResize = true,
+                    CanResizeWidth = true,
+                    CanResizeHeight = true,
+                };
+                DXTextBox textBox = new()
+                {
+                    Parent = resizablePanel,
+                    Location = new Point(20, 30),
+                    Size = new Size(140, 24),
+                    Editable = true,
+                };
+                DXControl mapSurface = new()
+                {
+                    Parent = scene,
+                    Location = new Point(500, 100),
+                    Size = new Size(300, 300),
+                };
+
+                // Top-left corner and right edge of resizable panel show diagonal/horizontal resize cursors.
+                scene.OnMouseMove(new UiMouseEventArgs(UiMouseButtons.None, 0, 52, 52, 0));
+                Assert.Equal(UiCursors.SizeNWSE, target.Cursor);
+                Assert.Equal(UiCursors.SizeNWSE, UiCursor.Current);
+
+                scene.OnMouseMove(new UiMouseEventArgs(UiMouseButtons.None, 0, 348, 100, 0));
+                Assert.Equal(UiCursors.SizeWE, target.Cursor);
+
+                // Moving inward inside the same panel (without triggering OnMouseLeave) must reset to Default.
+                scene.OnMouseMove(new UiMouseEventArgs(UiMouseButtons.None, 0, 320, 100, 0));
+                Assert.Equal(UiCursors.Default, target.Cursor);
+                Assert.Same(resizablePanel, DXControl.MouseControl);
+
+                // Moving onto an editable DXTextBox sets IBeam and keeps it across stationary frame ticks.
+                scene.OnMouseMove(new UiMouseEventArgs(UiMouseButtons.None, 0, 100, 88, 0));
+                Assert.Same(textBox, DXControl.MouseControl);
+                Assert.Equal(UiCursors.IBeam, target.Cursor);
+                scene.OnMouseMove(new UiMouseEventArgs(UiMouseButtons.None, 0, 100, 88, 0));
+                Assert.Equal(UiCursors.IBeam, target.Cursor);
+
+                // Moving directly from textBox onto resize edge must not be clobbered by OnMouseLeave.
+                scene.OnMouseMove(new UiMouseEventArgs(UiMouseButtons.None, 0, 348, 100, 0));
+                Assert.Equal(UiCursors.SizeWE, target.Cursor);
+
+                // Dragging resize preserves resize cursor even outside panel, then resets when finished/moving onto map.
+                scene.OnMouseDown(new UiMouseEventArgs(UiMouseButtons.Left, 1, 348, 100, 0));
+                Assert.True(resizablePanel.IsResizing);
+                scene.OnMouseMove(new UiMouseEventArgs(UiMouseButtons.Left, 0, 420, 100, 0));
+                Assert.Equal(UiCursors.SizeWE, target.Cursor);
+                scene.OnMouseUp(new UiMouseEventArgs(UiMouseButtons.Left, 1, 420, 100, 0));
+                Assert.False(resizablePanel.IsResizing);
+                Assert.Equal(UiCursors.Default, target.Cursor);
+
+                // Moving across another resize edge then onto the map surface restores Default.
+                scene.OnMouseMove(new UiMouseEventArgs(UiMouseButtons.None, 0, 200, 52, 0));
+                Assert.Equal(UiCursors.SizeNS, target.Cursor);
+                scene.OnMouseMove(new UiMouseEventArgs(UiMouseButtons.None, 0, 600, 200, 0));
+                Assert.Same(mapSurface, DXControl.MouseControl);
+                Assert.Equal(UiCursors.Default, target.Cursor);
+            }
+            finally
+            {
+                UiCursor.Current = UiCursors.Default;
+                DXControl.FocusControl = null;
+                DXControl.MouseControl = null;
+                DXTextBox.ActiveTextBox = null;
+                DXControl.ActiveScene = prevScene;
+                scene?.Dispose();
+                target?.Dispose();
+                Config.FullScreen = prevFullScreen;
+                CEnvir.Target = prevTarget;
+                DXControl.FocusControl = prevFocus;
+                DXControl.MouseControl = prevMouse;
+                DXTextBox.ActiveTextBox = prevTextBox;
+            }
+        }
+
+        [Fact]
+        public void SilkWindowHost_SwitchesNativeGlfwStandardCursorBackToArrowFromResizeCursors()
+        {
+            if (!OperatingSystem.IsWindows())
+                return;
+
+            using SilkWindowHost host = new();
+            host.ClientSize = new Size(640, 480);
+            host.EnsureCreated();
+
+            FieldInfo mouseField = typeof(SilkWindowHost).GetField("_primaryMouse", BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.NotNull(mouseField);
+            IMouse mouse = Assert.IsAssignableFrom<IMouse>(mouseField.GetValue(host));
+            Assert.NotNull(mouse.Cursor);
+
+            Assert.True(mouse.Cursor.IsSupported(StandardCursor.Arrow));
+            Assert.True(mouse.Cursor.IsSupported(StandardCursor.HResize));
+            Assert.True(mouse.Cursor.IsSupported(StandardCursor.VResize));
+            Assert.True(mouse.Cursor.IsSupported(StandardCursor.NwseResize));
+            Assert.True(mouse.Cursor.IsSupported(StandardCursor.NeswResize));
+            Assert.True(mouse.Cursor.IsSupported(StandardCursor.IBeam));
+
+            host.Cursor = UiCursors.SizeWE;
+            Assert.Equal(StandardCursor.HResize, mouse.Cursor.StandardCursor);
+
+            host.Cursor = UiCursors.SizeNWSE;
+            Assert.Equal(StandardCursor.NwseResize, mouse.Cursor.StandardCursor);
+
+            host.Cursor = UiCursors.Default;
+            Assert.Equal(StandardCursor.Arrow, mouse.Cursor.StandardCursor);
+            Assert.Equal(UiCursors.Default, UiCursor.Current);
         }
 
         [DllImport("user32.dll")]
