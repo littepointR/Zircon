@@ -432,7 +432,7 @@ namespace Client.Scenes.Views
                     label = new DXLabel
                     {
                         AutoSize = false,
-                        Text = "You have died, Click here to revive in town.",
+                        Text = CEnvir.Language.ChatTabRevivePrompt,
                         Outline = false,
                         SeparateBackground = true,
                         DrawFormat = TextFormatFlags.WordBreak | TextFormatFlags.WordEllipsis,

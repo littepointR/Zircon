@@ -1,5 +1,6 @@
 using Client.Controls;
 using Client.Envir;
+using Client.Envir.Translations;
 using Client.Models;
 using Client.UserModels;
 using Library;
@@ -1525,7 +1526,7 @@ namespace Client.Scenes.Views
             UserQuest = GameScene.Game.QuestLog.FirstOrDefault(x => x.Quest == QuestInfo);
 
             TrackBox.Visible = false;
-            QuestNameLabel.Text = $"[{QuestInfo.QuestType}] {QuestInfo.QuestName}";
+            QuestNameLabel.Text = $"[{ClientLocalization.GetEnumDescription(QuestInfo.QuestType)}] {QuestInfo.QuestName}";
 
             Color colour = Color.White;
 
@@ -2467,7 +2468,7 @@ namespace Client.Scenes.Views
             ItemCell.ItemGrid[0] = Info.Reward != null ? new ClientUserItem(Info.Reward, Info.RewardAmount) : null;
             ItemCell.GrayScale = true;
             NoRewardImage.Visible = Info.Reward == null;
-            GradeLabel.Text = $"[{Info.Grade}]";
+            GradeLabel.Text = $"[{ClientLocalization.GetEnumDescription(Info.Grade)}]";
             GradeLabel.OutlineColour = Info.OutlineColour;
         }
 
@@ -2495,11 +2496,11 @@ namespace Client.Scenes.Views
 
                 if (!string.IsNullOrEmpty(Info.Task))
                 {
-                    RequirementLabel.Text = $"{Info.Task}: Complete";
+                    RequirementLabel.Text = string.Format(CEnvir.Language.MilestoneTaskCompleteFormat, Info.Task);
                 }
                 else
                 {
-                    RequirementLabel.Text = "Complete";
+                    RequirementLabel.Text = CEnvir.Language.CommonComplete;
                 }
             }
             else if (started)
@@ -2516,11 +2517,11 @@ namespace Client.Scenes.Views
                 {
                     if (!string.IsNullOrWhiteSpace(Info.Task))
                     {
-                        RequirementLabel.Text = $"{Info.Task}: {currentCount}/{totalCount}";
+                        RequirementLabel.Text = string.Format(CEnvir.Language.MilestoneTaskProgressFormat, Info.Task, currentCount, totalCount);
                     }
                     else
                     {
-                        RequirementLabel.Text = $"Tasks: {currentCount}/{totalCount}";
+                        RequirementLabel.Text = string.Format(CEnvir.Language.MilestoneTasksProgressFormat, currentCount, totalCount);
                     }
                 }
                 else
@@ -2531,11 +2532,11 @@ namespace Client.Scenes.Views
                     }
                     else if (currentCount > 0)
                     {
-                        RequirementLabel.Text = "In Progress";
+                        RequirementLabel.Text = CEnvir.Language.MilestoneStatusInProgress;
                     }
                     else
                     {
-                        RequirementLabel.Text = "Not Started";
+                        RequirementLabel.Text = CEnvir.Language.MilestoneStatusNotStarted;
                     }
                 }
             }

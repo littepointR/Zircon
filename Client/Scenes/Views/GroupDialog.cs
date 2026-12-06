@@ -450,7 +450,7 @@ namespace Client.Scenes.Views
 
                 if (lfg != null)
                 {
-                    window.EnableButton.Label.Text = "Update";
+                    window.EnableButton.Label.Text = CEnvir.Language.GroupDialogLFGUpdateButton;
 
                     window.NameTextBox.TextBox.Text = lfg.GroupName;
                     window.CountNumberBox.Value = lfg.MaxCount;
@@ -459,7 +459,7 @@ namespace Client.Scenes.Views
                 }
                 else
                 {
-                    window.EnableButton.Label.Text = "Enable";
+                    window.EnableButton.Label.Text = CEnvir.Language.GroupDialogLFGEnableButton;
                     window.DisableButton.Enabled = false;
                 }
             };
@@ -477,7 +477,7 @@ namespace Client.Scenes.Views
 
             LFGNameLabel = new DXLabel
             {
-                Text = "Group Name",
+                Text = CEnvir.Language.GroupDialogLFGNameHeader,
                 Parent = this,
                 IsControl = false,
                 Size = new Size(101, 20),
@@ -489,7 +489,7 @@ namespace Client.Scenes.Views
 
             LFGStatusLabel = new DXLabel
             {
-                Text = "Status",
+                Text = CEnvir.Language.GroupDialogLFGStatusHeader,
                 Parent = this,
                 IsControl = false,
                 Size = new Size(95, 20),
@@ -1199,7 +1199,7 @@ namespace Client.Scenes.Views
             HasFooter = true;
             DropShadow = true;
 
-            TitleLabel.Text = "Looking For Group";
+            TitleLabel.Text = CEnvir.Language.GroupDialogLFGTitle;
 
             Parent = ActiveScene;
             MessageBoxList.Add(this);
@@ -1209,7 +1209,7 @@ namespace Client.Scenes.Views
                 AutoSize = false,
                 Location = new Point(10, 35),
                 Parent = this,
-                Text = "Enter the name, size and type of your desired group. Group notifications will last for 1 hour or until you disable it.",
+                Text = CEnvir.Language.GroupDialogLFGDescription,
                 DrawFormat = TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak | TextFormatFlags.HorizontalCenter
             };
             Label.Size = new Size(300, DXLabel.GetHeight(Label, 300).Height);
@@ -1237,13 +1237,13 @@ namespace Client.Scenes.Views
             _ = new DXListBoxItem
             {
                 Parent = TypeComboBox.ListBox,
-                Label = { Text = "PvE" },
+                Label = { Text = CEnvir.Language.GroupDialogLFGPvE },
                 Item = "PvE"
             };
             _ = new DXListBoxItem
             {
                 Parent = TypeComboBox.ListBox,
-                Label = { Text = "PvP" },
+                Label = { Text = CEnvir.Language.GroupDialogLFGPvP },
                 Item = "PvP"
             };
             TypeComboBox.ListBox.SelectItem(TypeValue);
@@ -1269,7 +1269,7 @@ namespace Client.Scenes.Views
                 Size = new Size(80, DefaultHeight),
                 LabelStyle = ButtonLabelStyle.Gold,
                 Parent = this,
-                Label = { Text = "Enable" },
+                Label = { Text = CEnvir.Language.GroupDialogLFGEnableButton },
             };
             EnableButton.MouseClick += (o, e) => Dispose();
 
@@ -1279,7 +1279,7 @@ namespace Client.Scenes.Views
                 Size = new Size(80, DefaultHeight),
                 LabelStyle = ButtonLabelStyle.Gold,
                 Parent = this,
-                Label = { Text = "Disable" }
+                Label = { Text = CEnvir.Language.GroupDialogLFGDisableButton }
             };
             DisableButton.MouseClick += (o, e) =>
             {

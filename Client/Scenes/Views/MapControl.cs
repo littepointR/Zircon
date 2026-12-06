@@ -882,7 +882,7 @@ namespace Client.Scenes.Views
                 {
 
                     GameScene.Game.OutputTime = CEnvir.Now.AddSeconds(1);
-                    GameScene.Game.ReceiveChat(string.Format(CEnvir.Language.GameSceneThrowTooFar, "Shuriken"), MessageType.Hint);
+                    GameScene.Game.ReceiveChat(string.Format(CEnvir.Language.GameSceneThrowTooFar, CEnvir.Language.WeaponShurikenName), MessageType.Hint);
 
                     Stop();
 

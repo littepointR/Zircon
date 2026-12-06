@@ -418,7 +418,7 @@ namespace Client.Scenes.Views
             for (int i = 0; i < GuildStorage.Length; i++)
                 GuildStorage[i] = null;
 
-            TitleLabel.Text = "Guild";
+            TitleLabel.Text = CEnvir.Language.GuildDialogTitle;
 
             NoticeTextBox.TextBox.Text = string.Empty;
 
@@ -1315,7 +1315,7 @@ namespace Client.Scenes.Views
             };
             EditDefaultMemberButton.MouseClick += (o, e) =>
             {
-                GameScene.Game.GuildMemberBox.MemberNameLabel.Text = "Default Member";
+                GameScene.Game.GuildMemberBox.MemberNameLabel.Text = CEnvir.Language.GuildDefaultMemberLabel;
                 GameScene.Game.GuildMemberBox.RankTextBox.TextBox.Text = GuildInfo.DefaultRank;
                 GameScene.Game.GuildMemberBox.Permission = GuildInfo.DefaultPermission;
                 GameScene.Game.GuildMemberBox.MemberIndex = 0;
@@ -1428,7 +1428,7 @@ namespace Client.Scenes.Views
             new DXListBoxItem
             {
                 Parent = ItemTypeComboBox.ListBox,
-                Label = { Text = $"All" },
+                Label = { Text = CEnvir.Language.CommonAll },
                 Item = null
             };
 
@@ -1665,7 +1665,7 @@ namespace Client.Scenes.Views
         {
             StyleTab = new DXTab
             {
-                TabButton = { Label = { Text = "Style" } },
+                TabButton = { Label = { Text = CEnvir.Language.GuildStyleTabLabel } },
                 Parent = GuildTabs,
                 BackColour = Color.Empty,
                 Location = new Point(0, 23)
@@ -1692,7 +1692,7 @@ namespace Client.Scenes.Views
 
             new DXLabel
             {
-                Text = "Colour",
+                Text = CEnvir.Language.GuildStyleColourLabel,
                 Parent = StyleColourPanel,
                 Font = new Font(Config.FontName, CEnvir.FontSize(10F), FontStyle.Bold),
                 ForeColour = Constants.PrimaryColour,
@@ -1716,7 +1716,7 @@ namespace Client.Scenes.Views
                 Location = new Point(125, 34),
                 ButtonType = ButtonType.SmallButton,
                 Size = new Size(80, SmallButtonHeight),
-                Label = { Text = "Save" },
+                Label = { Text = CEnvir.Language.CommonSave },
             };
             StyleColourButton.MouseClick += (o, e) =>
             {
@@ -1733,7 +1733,7 @@ namespace Client.Scenes.Views
 
             new DXLabel
             {
-                Text = "Flag",
+                Text = CEnvir.Language.GuildStyleFlagLabel,
                 Parent = StyleFlagPanel,
                 Font = new Font(Config.FontName, CEnvir.FontSize(10F), FontStyle.Bold),
                 ForeColour = Constants.PrimaryColour,
@@ -1750,7 +1750,7 @@ namespace Client.Scenes.Views
                 Location = new Point(5, StyleFlagPanel.Size.Height - 23),
                 ButtonType = ButtonType.SmallButton,
                 Size = new Size(60, SmallButtonHeight),
-                Label = { Text = "Previous" },
+                Label = { Text = CEnvir.Language.GuildStylePreviousButton },
             };
             StyleFlagPreviousButton.MouseClick += (o, e) =>
             {
@@ -1767,7 +1767,7 @@ namespace Client.Scenes.Views
                 Location = new Point(StyleFlagPanel.Size.Width - 65, StyleFlagPanel.Size.Height - 23),
                 ButtonType = ButtonType.SmallButton,
                 Size = new Size(60, SmallButtonHeight),
-                Label = { Text = "Next" },
+                Label = { Text = CEnvir.Language.GuildStyleNextButton },
             };
             StyleFlagNextButton.MouseClick += (o, e) =>
             {
@@ -1832,7 +1832,7 @@ namespace Client.Scenes.Views
                 ButtonType = ButtonType.Default,
                 Size = new Size(120, DefaultHeight),
                 LabelStyle = ButtonLabelStyle.Gold,
-                Label = { Text = "Open/Close Gates" },
+                Label = { Text = CEnvir.Language.GuildCastleToggleGatesButton },
                 Enabled = false,
                 Visible = true
             };
@@ -1848,7 +1848,7 @@ namespace Client.Scenes.Views
                 ButtonType = ButtonType.Default,
                 Size = new Size(100, DefaultHeight),
                 LabelStyle = ButtonLabelStyle.Gold,
-                Label = { Text = "Repair Gates" },
+                Label = { Text = CEnvir.Language.GuildCastleRepairGatesButton },
                 Enabled = false,
                 Visible = true
             };
@@ -1872,7 +1872,7 @@ namespace Client.Scenes.Views
                 ButtonType = ButtonType.Default,
                 Size = new Size(100, DefaultHeight),
                 LabelStyle = ButtonLabelStyle.Gold,
-                Label = { Text = "Repair Guards" },
+                Label = { Text = CEnvir.Language.GuildCastleRepairGuardsButton },
                 Enabled = false,
                 Visible = true
             };
@@ -2598,7 +2598,7 @@ namespace Client.Scenes.Views
 
             if (MemberInfo.LastOnline == DateTime.MaxValue)
             {
-                OnlineLabel.Text = "Online";
+                OnlineLabel.Text = CEnvir.Language.CommonOnline;
                 OnlineLabel.ForeColour = Color.Green;
             }
             else
@@ -3112,7 +3112,7 @@ namespace Client.Scenes.Views
             if (Castle == null) return;
 
             CastleNameLabel.Text = Castle.Name;
-            ItemLabel.Text = Castle.Item?.ItemName ?? "None";
+            ItemLabel.Text = Castle.Item?.ItemName ?? CEnvir.Language.GuildCastlePanelNoneText;
         }
 
         #endregion

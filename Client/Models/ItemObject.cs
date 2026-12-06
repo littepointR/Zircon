@@ -45,13 +45,13 @@ namespace Client.Models
 
             if (info.Item.Info.ItemEffect == ItemEffect.ItemPart)
             {
-                Title = "[Part]";
+                Title = CEnvir.Language.ItemTagPart;
             }
 
             Name = Item.Count > 1 ? $"{itemInfo.ItemName} ({Item.Count})" : itemInfo.ItemName;
 
             if ((Item.Flags & UserItemFlags.QuestItem) == UserItemFlags.QuestItem)
-                Title = "(Quest)";
+                Title = CEnvir.Language.ItemTagQuest;
 
             switch (itemInfo.Rarity)
             {

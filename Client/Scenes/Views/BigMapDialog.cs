@@ -1,5 +1,6 @@
 using Client.Controls;
 using Client.Envir;
+using Client.Envir.Translations;
 using Client.Models;
 using Client.UserModels;
 using Library;
@@ -156,7 +157,7 @@ namespace Client.Scenes.Views
             if (map == null || map.MiniMap == 0)
             {
                 if (sendMessage)
-                    GameScene.Game.ReceiveChat("No map available.", MessageType.System);
+                    GameScene.Game.ReceiveChat(CEnvir.Language.BigMapNoMapAvailable, MessageType.System);
 
                 return false;
             }
@@ -526,7 +527,7 @@ namespace Client.Scenes.Views
                 NPCRows[i].DisplayText = entry == null
                     ? string.Empty
                     : entry.IsHeading
-                        ? entry.Category.ToString()
+                        ? ClientLocalization.GetEnumDescription(entry.Category)
                         : GetNPCDisplayName(entry.NPC);
                 NPCRows[i].Selected = entry?.NPC != null && entry.NPC == SelectedNPC;
                 NPCRows[i].Visible = i < visibleRows;

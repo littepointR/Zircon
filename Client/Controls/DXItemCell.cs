@@ -1065,7 +1065,7 @@ namespace Client.Controls
 
                 if (Item?.Count > 1)
                 {
-                    DXItemAmountWindow window = new DXItemAmountWindow("Amount", Item);
+                    DXItemAmountWindow window = new DXItemAmountWindow(CEnvir.Language.ItemAmountWindowTitle, Item);
 
                     window.ConfirmButton.MouseClick += (o, e) =>
                     {
@@ -1150,7 +1150,7 @@ namespace Client.Controls
                             default:
                                 if (Item.Count > 1 && !skipCount)
                                 {
-                                    DXItemAmountWindow window = new DXItemAmountWindow("Amount", Item);
+                                    DXItemAmountWindow window = new DXItemAmountWindow(CEnvir.Language.ItemAmountWindowTitle, Item);
 
                                     window.ConfirmButton.MouseClick += (o, e) =>
                                     {
@@ -1878,7 +1878,7 @@ namespace Client.Controls
                     {
                         if (Item == null || (GridType != GridType.Inventory && GridType != GridType.Storage && GridType != GridType.PartsStorage && GridType != GridType.GuildStorage && GridType != GridType.CompanionInventory) || Item.Count <= 1) return;
 
-                        DXItemAmountWindow window = new DXItemAmountWindow("Item Split", Item);
+                        DXItemAmountWindow window = new DXItemAmountWindow(CEnvir.Language.ItemSplitWindowTitle, Item);
 
                         window.ConfirmButton.MouseClick += (o, e1) =>
                         {

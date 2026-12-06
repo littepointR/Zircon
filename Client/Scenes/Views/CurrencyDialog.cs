@@ -1,5 +1,6 @@
 using Client.Controls;
 using Client.Envir;
+using Client.Envir.Translations;
 using Client.UserModels;
 using Library;
 using System;
@@ -60,7 +61,7 @@ namespace Client.Scenes.Views
             {
                 List<ClientUserCurrency> list;
 
-                var category = bind.Info.Category.ToString();
+                var category = ClientLocalization.GetEnumDescription(bind.Info.Category);
 
                 if (!BindTree.TreeList.TryGetValue(category, out list))
                     BindTree.TreeList[category] = list = new List<ClientUserCurrency>();
@@ -535,7 +536,7 @@ namespace Client.Scenes.Views
             AmountLabel = new DXLabel
             {
                 Parent = this,
-                Text = "Amount",
+                Text = CEnvir.Language.ItemAmountWindowTitle,
                 IsControl = false,
                 ForeColour = Color.Aquamarine
             };

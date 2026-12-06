@@ -1,3 +1,4 @@
+using Client.Scenes.Views;
 using Client.UserModels;
 using Library;
 using System;
@@ -5,6 +6,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
+using Shared.Rendering.UI;
 
 namespace Client.Envir.Translations
 {
@@ -291,6 +293,159 @@ namespace Client.Envir.Translations
             [GuildPermission.StartWar] = "开启行会战"
         };
 
+        private static readonly Dictionary<ChatMode, string> ChineseChatModes = new()
+        {
+            [ChatMode.Local] = "当前",
+            [ChatMode.Whisper] = "私聊",
+            [ChatMode.Group] = "组队",
+            [ChatMode.Guild] = "行会",
+            [ChatMode.Shout] = "喊话",
+            [ChatMode.Global] = "全服",
+            [ChatMode.Observer] = "观察"
+        };
+
+        private static readonly Dictionary<OnlineState, string> ChineseOnlineStates = new()
+        {
+            [OnlineState.Online] = "在线",
+            [OnlineState.Busy] = "忙碌",
+            [OnlineState.Away] = "离开",
+            [OnlineState.Offline] = "离线"
+        };
+
+        private static readonly Dictionary<MagicSchool, string> ChineseMagicSchools = new()
+        {
+            [MagicSchool.None] = "无",
+            [MagicSchool.Passive] = "被动",
+            [MagicSchool.Active] = "主动",
+            [MagicSchool.Toggle] = "开关",
+            [MagicSchool.Fire] = "火系",
+            [MagicSchool.Ice] = "冰系",
+            [MagicSchool.Lightning] = "雷系",
+            [MagicSchool.Wind] = "风系",
+            [MagicSchool.Holy] = "神圣",
+            [MagicSchool.Dark] = "暗黑",
+            [MagicSchool.Phantom] = "幻影",
+            [MagicSchool.Physical] = "物理",
+            [MagicSchool.Atrocity] = "残暴",
+            [MagicSchool.Kill] = "杀戮",
+            [MagicSchool.Assassination] = "刺杀",
+            [MagicSchool.Horse] = "骑术",
+            [MagicSchool.Discipline] = "修炼"
+        };
+
+        private static readonly Dictionary<MagicProperty, string> ChineseMagicProperties = new()
+        {
+            [MagicProperty.None] = "无",
+            [MagicProperty.Active] = "主动",
+            [MagicProperty.Passive] = "被动",
+            [MagicProperty.Augmentation] = "强化",
+            [MagicProperty.Toggle] = "开关",
+            [MagicProperty.Charge] = "蓄力"
+        };
+
+        private static readonly Dictionary<InstanceType, string> ChineseInstanceTypes = new()
+        {
+            [InstanceType.Player] = "单人副本",
+            [InstanceType.Group] = "组队副本",
+            [InstanceType.Guild] = "行会副本",
+            [InstanceType.Castle] = "城堡副本"
+        };
+
+        private static readonly Dictionary<CurrencyCategory, string> ChineseCurrencyCategories = new()
+        {
+            [CurrencyCategory.Basic] = "基础货币",
+            [CurrencyCategory.Player] = "玩家货币",
+            [CurrencyCategory.Event] = "活动货币",
+            [CurrencyCategory.Map] = "地图货币",
+            [CurrencyCategory.Other] = "其他货币"
+        };
+
+        private static readonly Dictionary<NPCCategory, string> ChineseNPCCategories = new()
+        {
+            [NPCCategory.None] = "无",
+            [NPCCategory.Store] = "商店",
+            [NPCCategory.Equipment] = "装备",
+            [NPCCategory.Storage] = "仓库",
+            [NPCCategory.Transaction] = "交易",
+            [NPCCategory.Teleportation] = "传送",
+            [NPCCategory.Helper] = "助手",
+            [NPCCategory.Event] = "活动",
+            [NPCCategory.Common] = "综合"
+        };
+
+        private static readonly Dictionary<QuestType, string> ChineseQuestTypes = new()
+        {
+            [QuestType.General] = "普通任务",
+            [QuestType.Daily] = "日常任务",
+            [QuestType.Weekly] = "周常任务",
+            [QuestType.Repeatable] = "可重复",
+            [QuestType.Story] = "主线任务",
+            [QuestType.Account] = "账号任务"
+        };
+
+        private static readonly Dictionary<MilestoneGrade, string> ChineseMilestoneGrades = new()
+        {
+            [MilestoneGrade.Low] = "初级",
+            [MilestoneGrade.Medium] = "中级",
+            [MilestoneGrade.High] = "高级"
+        };
+
+        private static readonly Dictionary<RefineType, string> ChineseRefineTypes = new()
+        {
+            [RefineType.None] = "无",
+            [RefineType.Durability] = "持久",
+            [RefineType.DC] = "破坏",
+            [RefineType.SpellPower] = "自然/灵魂",
+            [RefineType.Fire] = "火元素",
+            [RefineType.Ice] = "冰元素",
+            [RefineType.Lightning] = "雷元素",
+            [RefineType.Wind] = "风元素",
+            [RefineType.Holy] = "神圣元素",
+            [RefineType.Dark] = "暗黑元素",
+            [RefineType.Phantom] = "幻影元素",
+            [RefineType.Reset] = "重置",
+            [RefineType.Health] = "生命",
+            [RefineType.Mana] = "魔法",
+            [RefineType.AC] = "防御",
+            [RefineType.MR] = "魔防",
+            [RefineType.Accuracy] = "准确",
+            [RefineType.Agility] = "敏捷",
+            [RefineType.DCPercent] = "破坏%",
+            [RefineType.SPPercent] = "法术%",
+            [RefineType.HealthPercent] = "生命%",
+            [RefineType.ManaPercent] = "魔法%"
+        };
+
+        private static readonly Dictionary<RefineQuality, string> ChineseRefineQualities = new()
+        {
+            [RefineQuality.Rush] = "仓促",
+            [RefineQuality.Quick] = "快速",
+            [RefineQuality.Standard] = "标准",
+            [RefineQuality.Careful] = "精细",
+            [RefineQuality.Precise] = "完美"
+        };
+
+        private static readonly Dictionary<TimeOfDay, string> ChineseTimesOfDay = new()
+        {
+            [TimeOfDay.Dawn] = "黎明",
+            [TimeOfDay.Day] = "白天",
+            [TimeOfDay.Dusk] = "黄昏",
+            [TimeOfDay.Night] = "夜晚"
+        };
+
+        private static readonly Dictionary<string, string> ChineseKeyBindCategories = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["Windows"] = "窗口",
+            ["Menus"] = "菜单",
+            ["Functions"] = "功能",
+            ["Actions"] = "操作",
+            ["Items"] = "物品",
+            ["Magic"] = "技能",
+            ["Spells"] = "技能",
+            ["Chat"] = "聊天",
+            ["Misc"] = "其他"
+        };
+
         private static readonly Dictionary<KeyBindAction, string> ChineseKeyBindActions = new()
         {
             [KeyBindAction.None] = "无",
@@ -371,7 +526,8 @@ namespace Client.Envir.Translations
             [KeyBindAction.CurrencyWindow] = "货币窗口",
             [KeyBindAction.FilterDropWindow] = "掉落过滤窗口",
             [KeyBindAction.MenuWindow] = "菜单窗口",
-            [KeyBindAction.HelpWindow] = "帮助窗口"
+            [KeyBindAction.HelpWindow] = "帮助窗口",
+            [KeyBindAction.UNUSED] = "未绑定"
         };
 
         private static readonly Dictionary<BuffType, string> ChineseBuffTitles = new()
@@ -481,10 +637,38 @@ namespace Client.Envir.Translations
                         return text;
                     case Element element when ChineseElements.TryGetValue(element, out string text):
                         return text;
-                    case GuildPermission guildPermission when ChineseGuildPermissions.TryGetValue(guildPermission, out string text):
-                        return text;
+                    case GuildPermission guildPermission:
+                        return FormatGuildPermission(guildPermission, chinese: true);
                     case KeyBindAction keyBindAction when ChineseKeyBindActions.TryGetValue(keyBindAction, out string text):
                         return text;
+                    case ChatMode chatMode when ChineseChatModes.TryGetValue(chatMode, out string text):
+                        return text;
+                    case OnlineState onlineState when ChineseOnlineStates.TryGetValue(onlineState, out string text):
+                        return text;
+                    case MagicSchool magicSchool when ChineseMagicSchools.TryGetValue(magicSchool, out string text):
+                        return text;
+                    case MagicProperty magicProperty when ChineseMagicProperties.TryGetValue(magicProperty, out string text):
+                        return text;
+                    case InstanceType instanceType when ChineseInstanceTypes.TryGetValue(instanceType, out string text):
+                        return text;
+                    case CurrencyCategory currencyCategory when ChineseCurrencyCategories.TryGetValue(currencyCategory, out string text):
+                        return text;
+                    case NPCCategory npcCategory when ChineseNPCCategories.TryGetValue(npcCategory, out string text):
+                        return text;
+                    case QuestType questType when ChineseQuestTypes.TryGetValue(questType, out string text):
+                        return text;
+                    case MilestoneGrade milestoneGrade when ChineseMilestoneGrades.TryGetValue(milestoneGrade, out string text):
+                        return text;
+                    case RefineType refineType when ChineseRefineTypes.TryGetValue(refineType, out string text):
+                        return text;
+                    case RefineQuality refineQuality when ChineseRefineQualities.TryGetValue(refineQuality, out string text):
+                        return text;
+                    case TimeOfDay timeOfDay when ChineseTimesOfDay.TryGetValue(timeOfDay, out string text):
+                        return text;
+                    case SpellKey spellKey:
+                        return spellKey == SpellKey.None
+                            ? "无"
+                            : $"技能\n{((int)spellKey)}";
                     case RequiredClass requiredClass:
                         return FormatRequiredClassChinese(requiredClass);
                     case MirClass mirClass:
@@ -493,7 +677,168 @@ namespace Client.Envir.Translations
                         return CEnvir.Language.GetGenderName(mirGender);
                 }
             }
+            else if (value is GuildPermission englishPermission)
+            {
+                return FormatGuildPermission(englishPermission, chinese: false);
+            }
 
+            MemberInfo member = value.GetType().GetMember(value.ToString()).FirstOrDefault();
+            return member?.GetCustomAttribute<DescriptionAttribute>()?.Description ?? value.ToString();
+        }
+
+        public static string GetKeyBindCategory(string category)
+        {
+            if (string.IsNullOrEmpty(category))
+                return string.Empty;
+
+            if (CEnvir.Language is ChineseMessages && ChineseKeyBindCategories.TryGetValue(category, out string translated))
+                return translated;
+
+            return category;
+        }
+
+        public static string FormatKeyCombination(bool ctrl, bool alt, bool shift, Keys key, bool emptyIfNone = false)
+        {
+            string text = string.Empty;
+            if (ctrl)
+                text += "Ctrl + ";
+            if (alt)
+                text += "Alt + ";
+            if (shift)
+                text += "Shift + ";
+
+            if (emptyIfNone && key == Keys.None)
+                return text;
+
+            return text + GetKeyName(key);
+        }
+
+        public static string GetKeyName(Keys key)
+        {
+            bool chinese = CEnvir.Language is ChineseMessages;
+            switch (key)
+            {
+                case Keys.None:
+                    return chinese ? "无" : "None";
+                case Keys.Back:
+                    return chinese ? "退格" : "Backspace";
+                case Keys.Space:
+                    return chinese ? "空格" : "Space";
+                case Keys.Return:
+                    return chinese ? "回车" : "Enter";
+                case Keys.Escape:
+                    return "Esc";
+                case Keys.Capital:
+                    return chinese ? "大写锁定" : "Cap Lock";
+                case Keys.Scroll:
+                    return chinese ? "滚动锁定" : "Scroll Lock";
+                case Keys.NumLock:
+                    return chinese ? "数字锁定" : "Num Lock";
+                case Keys.Prior:
+                    return chinese ? "上翻页" : "Page Up";
+                case Keys.Next:
+                    return chinese ? "下翻页" : "Page Down";
+                case Keys.Insert:
+                    return chinese ? "插入" : "Insert";
+                case Keys.Delete:
+                    return chinese ? "删除" : "Delete";
+                case Keys.Multiply:
+                    return chinese ? "小键盘 *" : "Num Pad *";
+                case Keys.Add:
+                    return chinese ? "小键盘 +" : "Num Pad +";
+                case Keys.Subtract:
+                    return chinese ? "小键盘 -" : "Num Pad -";
+                case Keys.Decimal:
+                    return chinese ? "小键盘 ." : "Num Pad .";
+                case Keys.Divide:
+                    return chinese ? "小键盘 /" : "Num Pad /";
+                case Keys.OemSemicolon:
+                    return ";";
+                case Keys.Oemplus:
+                    return "=";
+                case Keys.Oemcomma:
+                    return ",";
+                case Keys.OemMinus:
+                    return "-";
+                case Keys.OemPeriod:
+                    return ".";
+                case Keys.OemQuestion:
+                    return "/";
+                case Keys.Oemtilde:
+                    return "'";
+                case Keys.OemOpenBrackets:
+                    return "[";
+                case Keys.OemCloseBrackets:
+                    return "]";
+                case Keys.OemQuotes:
+                    return "#";
+                case Keys.Oem8:
+                    return "`";
+                case Keys.OemBackslash:
+                    return "\\";
+                case Keys.D1:
+                    return "1";
+                case Keys.D2:
+                    return "2";
+                case Keys.D3:
+                    return "3";
+                case Keys.D4:
+                    return "4";
+                case Keys.D5:
+                    return "5";
+                case Keys.D6:
+                    return "6";
+                case Keys.D7:
+                    return "7";
+                case Keys.D8:
+                    return "8";
+                case Keys.D9:
+                    return "9";
+                case Keys.D0:
+                    return "0";
+                default:
+                    return key.ToString();
+            }
+        }
+
+        private static string FormatGuildPermission(GuildPermission permission, bool chinese)
+        {
+            if (permission == GuildPermission.None)
+                return chinese ? ChineseGuildPermissions[GuildPermission.None] : GuildPermission.None.ToString();
+            if (permission == GuildPermission.Leader)
+                return chinese ? ChineseGuildPermissions[GuildPermission.Leader] : GuildPermission.Leader.ToString();
+
+            GuildPermission[] ordered =
+            [
+                GuildPermission.EditNotice,
+                GuildPermission.AddMember,
+                GuildPermission.RemoveMember,
+                GuildPermission.Storage,
+                GuildPermission.FundsRepair,
+                GuildPermission.FundsMerchant,
+                GuildPermission.FundsMarket,
+                GuildPermission.StartWar
+            ];
+
+            List<string> labels = new();
+            foreach (GuildPermission flag in ordered)
+            {
+                if ((permission & flag) == flag)
+                {
+                    labels.Add(chinese && ChineseGuildPermissions.TryGetValue(flag, out string zh)
+                        ? zh
+                        : GetSingleEnumDescription(flag));
+                }
+            }
+
+            if (labels.Count > 0)
+                return string.Join(chinese ? "、" : ", ", labels);
+
+            return permission.ToString();
+        }
+
+        private static string GetSingleEnumDescription(Enum value)
+        {
             MemberInfo member = value.GetType().GetMember(value.ToString()).FirstOrDefault();
             return member?.GetCustomAttribute<DescriptionAttribute>()?.Description ?? value.ToString();
         }

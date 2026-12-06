@@ -548,10 +548,10 @@ namespace Client
 
         public static void CreateScreenShot()
         {
-            string text = $"Date: {CEnvir.Now.ToShortDateString()}{Environment.NewLine}";
-            text += $"Time: {CEnvir.Now.TimeOfDay:hh\\:mm\\:ss}{Environment.NewLine}";
+            string text = $"{string.Format(CEnvir.Language.ScreenshotDateFormat, CEnvir.Now.ToShortDateString())}{Environment.NewLine}";
+            text += $"{string.Format(CEnvir.Language.ScreenshotTimeFormat, CEnvir.Now.TimeOfDay)}{Environment.NewLine}";
             if (GameScene.Game != null)
-                text += $"Player: {MapObject.User.Name}{Environment.NewLine}";
+                text += $"{string.Format(CEnvir.Language.ScreenshotPlayerFormat, MapObject.User.Name)}{Environment.NewLine}";
 
             string path = Path.Combine(AppContext.BaseDirectory, "Screenshots");
             Directory.CreateDirectory(path);

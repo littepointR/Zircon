@@ -4029,7 +4029,7 @@ namespace Client.Models
         public override void UpdateQuests()
         {
             if (GameScene.Game.HasQuest(MonsterInfo, GameScene.Game.MapControl.MapInfo)) //Todo Optimize by variable.
-                Title = "(Quest)";
+                Title = CEnvir.Language.ItemTagQuest;
             else
                 Title = string.Empty;
         }

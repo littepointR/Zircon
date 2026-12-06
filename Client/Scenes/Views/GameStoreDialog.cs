@@ -1,5 +1,6 @@
 using Client.Controls;
 using Client.Envir;
+using Client.Envir.Translations;
 using Client.Models;
 using Client.UserModels;
 using Library;
@@ -375,7 +376,7 @@ namespace Client.Scenes.Views
         {
             DXTreeNode node = new DXTreeNode(text, new GameStoreTreeFilter(category));
             foreach (ItemType type in items.Where(x => matches(x.Item.ItemType)).Select(x => x.Item.ItemType).Distinct().OrderBy(x => x.ToString()))
-                node.Children.Add(new DXTreeNode(type.ToString(), new GameStoreTreeFilter(category, type)));
+                node.Children.Add(new DXTreeNode(ClientLocalization.GetEnumDescription(type), new GameStoreTreeFilter(category, type)));
 
             if (node.Children.Count > 0)
                 nodes.Add(node);

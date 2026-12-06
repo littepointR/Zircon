@@ -161,7 +161,7 @@ namespace Client.Scenes.Views
                 TabButton =
                 {
                     Movable = true, AllowDragOut = true,
-                    Label = { Text = $"Window {ListBox.Controls.Count - 1}" }
+                    Label = { Text = string.Format(CEnvir.Language.ChatOptionsDefaultWindowName, ListBox.Controls.Count - 1) }
                 }
             };
 
@@ -193,7 +193,7 @@ namespace Client.Scenes.Views
             };
 
 
-            panel.Text = $"Window {ListBox.Controls.Count - 1}";
+            panel.Text = string.Format(CEnvir.Language.ChatOptionsDefaultWindowName, ListBox.Controls.Count - 1);
 
             panel.RemoveButton.MouseClick += (o1, e1) =>
             {
@@ -251,7 +251,7 @@ namespace Client.Scenes.Views
             chatTab.Panel.HideTabCheckBox.Checked = true;
             chatTab.Panel.FadeOutCheckBox.Checked = true;
 
-            chatTab.Panel.Text = $"Chat {ListBox.Controls.Count - 1}";
+            chatTab.Panel.Text = string.Format(CEnvir.Language.ChatOptionsDefaultChatName, ListBox.Controls.Count - 1);
 
             ChatTab systemTab = AddNewTab(null);
 
@@ -273,7 +273,7 @@ namespace Client.Scenes.Views
             systemTab.Panel.HideTabCheckBox.Checked = true;
             systemTab.Panel.FadeOutCheckBox.Checked = true;
 
-            systemTab.Panel.Text = $"System";
+            systemTab.Panel.Text = CEnvir.Language.ChatOptionsDefaultSystemName;
         }
         #endregion
 

@@ -833,7 +833,7 @@ namespace Client.Scenes.Views
 
         public void Refresh()
         {
-            LevelLabel.Text = "Lv. " + GameScene.Game.Companion.Level.ToString();
+            LevelLabel.Text = string.Format(CEnvir.Language.CommonLevelPrefixFormat, GameScene.Game.Companion.Level);
 
             Info = Globals.CompanionLevelInfoList.Binding.First(x => x.Level == GameScene.Game.Companion.Level);
 

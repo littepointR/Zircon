@@ -48,7 +48,7 @@ namespace Client.Scenes.Views
 
         public CaptionDialog()
         {
-            TitleLabel.Text = @"Caption";
+            TitleLabel.Text = CEnvir.Language.CaptionDialogTitle;
 
             HasFooter = true;
             Movable = true;
@@ -58,7 +58,7 @@ namespace Client.Scenes.Views
             label = new DXLabel
             {
                 Parent = this,
-                Text = "Caption:",
+                Text = CEnvir.Language.CaptionDialogLabel,
             };
 
             CaptionText = new DXTextBox
@@ -74,7 +74,7 @@ namespace Client.Scenes.Views
             {
                 Parent = this,
                 Text = "[?]",
-                Hint = $"Caption.\nAccepted characters: a-z A-Z 0-9.\nLength: between {Globals.MinCaptionLength} and {Globals.MaxCaptionLength} characters.\nAvoid harmful and racist words.",
+                Hint = string.Format(CEnvir.Language.CaptionDialogHelpHint, Globals.MinCaptionLength, Globals.MaxCaptionLength),
             };
 
             ChangeButton = new DXButton
@@ -82,7 +82,7 @@ namespace Client.Scenes.Views
                 ButtonType = ButtonType.SmallButton,
                 Parent = this,
                 Size = new Size(60, SmallButtonHeight),
-                Label = { Text = "Change" },
+                Label = { Text = CEnvir.Language.CommonChange },
             };
             ChangeButton.MouseClick += (o, e) =>
             {

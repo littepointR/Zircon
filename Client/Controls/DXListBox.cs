@@ -1,3 +1,4 @@
+using Client.Envir;
 using System;
 using System.Drawing;
 
@@ -246,7 +247,7 @@ namespace Client.Controls
             Label = new DXLabel
             {
                 Parent = this,
-                Text = "List Box Item",
+                Text = CEnvir.Language.CommonDefaultListBoxItem,
                 IsControl = false
             };
         }

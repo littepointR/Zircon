@@ -519,7 +519,8 @@ namespace Client.Controls
                     Parent = this,
                     Location = new Point(1, Lines.Count * 22),
                     Size = new Size(Size.Width - 17, 20),
-                    HeaderLabel = { Text = pair.Key }
+                    CategoryKey = pair.Key,
+                    HeaderLabel = { Text = ClientLocalization.GetKeyBindCategory(pair.Key) }
                 };
                 header.ExpandButton.MouseClick += (o, e) => ListChanged();
                 header.MouseWheel += ScrollBar.DoMouseWheel;
@@ -527,8 +528,8 @@ namespace Client.Controls
 
                 bool expanded;
 
-                if (!ExpandedInfo.TryGetValue(header.HeaderLabel.Text, out expanded))
-                    ExpandedInfo[header.HeaderLabel.Text] = expanded = true;
+                if (!ExpandedInfo.TryGetValue(pair.Key, out expanded))
+                    ExpandedInfo[pair.Key] = expanded = true;
 
                 header.Expanded = expanded;
 
@@ -654,13 +655,14 @@ namespace Client.Controls
         public void OnExpandedChanged(bool oValue, bool nValue)
         {
             ExpandButton.Index = Expanded ? 4871 : 4870;
-            KeyBindTree.ExpandedInfo[HeaderLabel.Text] = Expanded;
+            KeyBindTree.ExpandedInfo[CategoryKey ?? HeaderLabel.Text] = Expanded;
 
             ExpandedChanged?.Invoke(this, EventArgs.Empty);
         }
 
         #endregion
 
+        public string CategoryKey;
         public DXButton ExpandButton;
         public DXLabel HeaderLabel;
 
@@ -871,33 +873,8 @@ namespace Client.Controls
 
         public void RefreshKeyLabel()
         {
-            string text = "";
-            if (KeyBindInfo.Control1)
-                text += "Ctrl + ";
-
-            if (KeyBindInfo.Alt1)
-                text += "Alt + ";
-
-            if (KeyBindInfo.Shift1)
-                text += "Shift + ";
-
-            text += CEnvir.GetText(KeyBindInfo.Key1);
-
-            KeyLabel1.Text = text;
-
-            text = "";
-            if (KeyBindInfo.Control2)
-                text += "Ctrl + ";
-
-            if (KeyBindInfo.Alt2)
-                text += "Alt + ";
-
-            if (KeyBindInfo.Shift2)
-                text += "Shift + ";
-
-            text += CEnvir.GetText(KeyBindInfo.Key2);
-
-            KeyLabel2.Text = text;
+            KeyLabel1.Text = ClientLocalization.FormatKeyCombination(KeyBindInfo.Control1, KeyBindInfo.Alt1, KeyBindInfo.Shift1, KeyBindInfo.Key1, emptyIfNone: true);
+            KeyLabel2.Text = ClientLocalization.FormatKeyCombination(KeyBindInfo.Control2, KeyBindInfo.Alt2, KeyBindInfo.Shift2, KeyBindInfo.Key2, emptyIfNone: true);
         }
 
         #region IDisposable

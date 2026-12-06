@@ -223,27 +223,27 @@ namespace Client.Envir
 
             Connection?.Process();
 
-            string debugText = $"FPS: {FPSCount}";
+            string debugText = string.Format(CEnvir.Language.DebugFpsFormat, FPSCount);
 
             if (DXControl.MouseControl != null)
-                debugText += $", Mouse Control: {DXControl.MouseControl.GetType().Name}";
+                debugText += string.Format(CEnvir.Language.DebugMouseControlFormat, DXControl.MouseControl.GetType().Name);
 
             if (DXControl.FocusControl != null)
-                debugText += $", Focus Control: {DXControl.FocusControl.GetType().Name}";
+                debugText += string.Format(CEnvir.Language.DebugFocusControlFormat, DXControl.FocusControl.GetType().Name);
 
-            debugText += $", Mouse: {CEnvir.MouseLocation}";
+            debugText += string.Format(CEnvir.Language.DebugMouseFormat, CEnvir.MouseLocation);
 
             if (GameScene.Game != null)
             {
                 if (DXControl.MouseControl is MapControl)
-                    debugText += $", Co Ords: {GameScene.Game.MapControl.MapLocation}";
+                    debugText += string.Format(CEnvir.Language.DebugCoordsFormat, GameScene.Game.MapControl.MapLocation);
 
-                debugText += $", Objects: {GameScene.Game.MapControl.Objects.Count}";
+                debugText += string.Format(CEnvir.Language.DebugObjectsFormat, GameScene.Game.MapControl.Objects.Count);
 
                 if (MapObject.MouseObject != null)
-                    debugText += $", Mouse Object: {MapObject.MouseObject.Name}";
+                    debugText += string.Format(CEnvir.Language.DebugMouseObjectFormat, MapObject.MouseObject.Name);
             }
-            debugText += $", DPS: {DPSCount}";
+            debugText += string.Format(CEnvir.Language.DebugDpsFormat, DPSCount);
 
             string connectionText = string.Empty;
 
@@ -268,7 +268,7 @@ namespace Client.Envir
                 else
                     received = $"{Connection.TotalBytesReceived:#,##0}B";
 
-                connectionText = $"Ping: {Connection.Ping}, Sent: {sent}, Received: {received}";
+                connectionText = string.Format(CEnvir.Language.DebugPingFormat, Connection.Ping, sent, received);
             }
 
             if (Config.FullScreen || Config.Borderless)
@@ -521,34 +521,14 @@ namespace Client.Envir
 
             if (bind == null)
             {
-                return Keys.None.ToString();
+                return ClientLocalization.GetKeyName(Keys.None);
             }
 
-            string text = "";
-            if (bind.Control1)
-                text += "Ctrl + ";
-
-            if (bind.Alt1)
-                text += "Alt + ";
-
-            if (bind.Shift1)
-                text += "Shift + ";
-
-            text += CEnvir.GetText(bind.Key1);
+            string text = ClientLocalization.FormatKeyCombination(bind.Control1, bind.Alt1, bind.Shift1, bind.Key1, emptyIfNone: true);
 
             if (bind.Key2 != Keys.None)
             {
-                text += ", ";
-                if (bind.Control2)
-                    text += "Ctrl + ";
-
-                if (bind.Alt2)
-                    text += "Alt + ";
-
-                if (bind.Shift2)
-                    text += "Shift + ";
-
-                text += CEnvir.GetText(bind.Key2);
+                text += ", " + ClientLocalization.FormatKeyCombination(bind.Control2, bind.Alt2, bind.Shift2, bind.Key2, emptyIfNone: true);
             }
 
             return text;
@@ -1024,79 +1004,7 @@ namespace Client.Envir
         }
         public static string GetText(Keys key)
         {
-            switch (key)
-            {
-                case Keys.None:
-                    return string.Empty;
-                case Keys.Back:
-                    return "Backspace";
-                case Keys.Capital:
-                    return "Cap Lock";
-                case Keys.Scroll:
-                    return "Scroll Lock";
-                case Keys.NumLock:
-                    return "Num Lock";
-                case Keys.Prior:
-                    return "Page Up";
-                case Keys.Next:
-                    return "Page Down";
-                case Keys.Multiply:
-                    return "Num Pad *";
-                case Keys.Add:
-                    return "Num Pad +";
-                case Keys.Subtract:
-                    return "Num Pad -";
-                case Keys.Decimal:
-                    return "Num Pad .";
-                case Keys.Divide:
-                    return "Num Pad /";
-                case Keys.OemSemicolon:
-                    return ";";
-                case Keys.Oemplus:
-                    return "=";
-                case Keys.Oemcomma:
-                    return ",";
-                case Keys.OemMinus:
-                    return "-";
-                case Keys.OemPeriod:
-                    return ".";
-                case Keys.OemQuestion:
-                    return "/";
-                case Keys.Oemtilde:
-                    return "'";
-                case Keys.OemOpenBrackets:
-                    return "[";
-                case Keys.OemCloseBrackets:
-                    return "]";
-                case Keys.OemQuotes:
-                    return "#";
-                case Keys.Oem8:
-                    return "`";
-                case Keys.OemBackslash:
-                    return "\\";
-                case Keys.D1:
-                    return "1";
-                case Keys.D2:
-                    return "2";
-                case Keys.D3:
-                    return "3";
-                case Keys.D4:
-                    return "4";
-                case Keys.D5:
-                    return "5";
-                case Keys.D6:
-                    return "6";
-                case Keys.D7:
-                    return "7";
-                case Keys.D8:
-                    return "8";
-                case Keys.D9:
-                    return "9";
-                case Keys.D0:
-                    return "0";
-                default:
-                    return key.ToString();
-            }
+            return key == Keys.None ? string.Empty : ClientLocalization.GetKeyName(key);
         }
 
         public static bool IsCurrencyItem(ItemInfo info)

@@ -255,7 +255,7 @@ namespace Client.Scenes.Views
             Size = new Size(260, 650 - 90);
             HasFooter = true;
             DropShadow = true;
-            TitleLabel.Text = "Change";
+            TitleLabel.Text = CEnvir.Language.CommonChange;
             CloseButton.MouseClick += (o, e) => Close();
 
             ChangeButton = new DXButton
@@ -287,7 +287,7 @@ namespace Client.Scenes.Views
             {
                 Parent = panel,
                 Font = new Font(Config.FontName, CEnvir.FontSize(9F), FontStyle.Bold),
-                Text = "Select Class",
+                Text = CEnvir.Language.NewCharacterSelectClassLabel,
             };
             label.Location = new Point((panel.Size.Width - label.Size.Width) / 2, 0);
 
@@ -366,7 +366,7 @@ namespace Client.Scenes.Views
             {
                 Parent = panel,
                 Font = new Font(Config.FontName, CEnvir.FontSize(9F), FontStyle.Bold),
-                Text = "Select Gender",
+                Text = CEnvir.Language.NewCharacterSelectGenderLabel,
             };
             label.Location = new Point((panel.Size.Width - label.Size.Width) / 2, 0);
 
@@ -424,7 +424,7 @@ namespace Client.Scenes.Views
             {
                 Parent = panel,
                 Font = new Font(Config.FontName, CEnvir.FontSize(9F), FontStyle.Bold),
-                Text = "Customization",
+                Text = CEnvir.Language.NewCharacterCustomizationLabel,
             };
             label.Location = new Point((panel.Size.Width - label.Size.Width) / 2, 0);
 
@@ -444,7 +444,7 @@ namespace Client.Scenes.Views
             HairTypeLabel = new DXLabel
             {
                 Parent = panel,
-                Text = "Hair Type:",
+                Text = CEnvir.Language.NewCharacterHairTypeLabel,
             };
             HairTypeLabel.Location = new Point(HairNumberBox.Location.X - HairTypeLabel.Size.Width - 5, (HairNumberBox.Size.Height - HairTypeLabel.Size.Height) / 2 + HairNumberBox.Location.Y);
 
@@ -458,7 +458,7 @@ namespace Client.Scenes.Views
             HairColourLabel = new DXLabel
             {
                 Parent = panel,
-                Text = "Hair Colour:",
+                Text = CEnvir.Language.NewCharacterHairColorLabel,
             };
             HairColourLabel.Location = new Point(HairNumberBox.Location.X - HairColourLabel.Size.Width - 5, (HairColour.Size.Height - HairColourLabel.Size.Height) / 2 + HairColour.Location.Y);
 
@@ -472,7 +472,7 @@ namespace Client.Scenes.Views
             ArmourColourLabel = new DXLabel
             {
                 Parent = panel,
-                Text = "Armour Colour:",
+                Text = CEnvir.Language.NewCharacterArmourColorLabel,
             };
             ArmourColourLabel.Location = new Point(HairNumberBox.Location.X - ArmourColourLabel.Size.Width - 5, (ArmourColour.Size.Height - ArmourColourLabel.Size.Height) / 2 + ArmourColour.Location.Y);
 
@@ -493,7 +493,7 @@ namespace Client.Scenes.Views
             {
                 Parent = previewPanel,
                 Font = new Font(Config.FontName, CEnvir.FontSize(9F), FontStyle.Bold),
-                Text = "Preview",
+                Text = CEnvir.Language.NewCharacterPreviewLabel,
             };
             label.Location = new Point((panel.Size.Width - label.Size.Width) / 2, 0);
 
@@ -514,7 +514,7 @@ namespace Client.Scenes.Views
             CharacterNameTextBoxLabel = new DXLabel
             {
                 Parent = this,
-                Text = "Name:",
+                Text = CEnvir.Language.NewCharacterCharacterNameLabel,
             };
             CharacterNameTextBoxLabel.Location = new Point(CharacterNameTextBox.Location.X - CharacterNameTextBoxLabel.Size.Width - 5, (CharacterNameTextBox.Size.Height - CharacterNameTextBoxLabel.Size.Height) / 2 + CharacterNameTextBox.Location.Y);
 
@@ -523,7 +523,7 @@ namespace Client.Scenes.Views
                 Visible = false,
                 Parent = this,
                 Text = "[?]",
-                Hint = $"Character Name.\nAccepted characters: a-z A-Z 0-9.\nLength: between {Globals.MinCharacterNameLength} and {Globals.MaxCharacterNameLength} characters.\nCan use previous names on same account.",
+                Hint = string.Format(CEnvir.Language.NewCharacterCharacterNameHelpHint, Globals.MinCharacterNameLength, Globals.MaxCharacterNameLength),
             };
             CharacterNameHelpLabel.Location = new Point(CharacterNameTextBox.Location.X + CharacterNameTextBox.Size.Width + 2, (CharacterNameTextBox.Size.Height - CharacterNameHelpLabel.Size.Height) / 2 + CharacterNameTextBox.Location.Y);
 

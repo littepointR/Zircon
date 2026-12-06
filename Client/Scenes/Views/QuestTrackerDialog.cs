@@ -194,7 +194,7 @@ namespace Client.Scenes.Views
 
                 if (userQuest.IsComplete)
                 {
-                    label.Text += " (Complete)";
+                    label.Text += CEnvir.Language.QuestTrackerCompleteTag;
                 }
 
                 Lines.Add(label);
@@ -203,7 +203,7 @@ namespace Client.Scenes.Views
                 {
                     DXLabel label1 = new DXLabel
                     {
-                        Text = $"Goto {quest.FinishNPC.NPCName} in {quest.FinishNPC.RegionName}",
+                        Text = string.Format(CEnvir.Language.QuestTrackerGotoNpcFormat, quest.FinishNPC.NPCName, quest.FinishNPC.RegionName),
                         Parent = TextPanel,
                         ForeColour = Color.White,
                         Outline = true,

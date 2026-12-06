@@ -428,7 +428,7 @@ namespace Client.Scenes.Views
                 pair.Value.ForeColour = Functions.Lerp(Color.White, Color.CadetBlue, rate);
             }
 
-            Hint = Icons.Count > 0 ? null : "Buff Area";
+            Hint = Icons.Count > 0 ? null : CEnvir.Language.BuffAreaHint;
         }
         #endregion
 

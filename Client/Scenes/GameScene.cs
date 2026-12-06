@@ -1348,7 +1348,7 @@ namespace Client.Scenes
             if (e.Control && e.Shift && e.KeyCode == Keys.F12)
             {
                 MapControl.ShadowPixelShaderEnabled = !MapControl.ShadowPixelShaderEnabled;
-                ReceiveChat($"Shadow pixel shader: {(MapControl.ShadowPixelShaderEnabled ? "ON" : "OFF")}", MessageType.System);
+                ReceiveChat(string.Format(CEnvir.Language.ShadowShaderStatus, MapControl.ShadowPixelShaderEnabled ? CEnvir.Language.CommonOn : CEnvir.Language.CommonOff), MessageType.System);
                 e.Handled = true;
                 return;
             }
@@ -1817,9 +1817,9 @@ namespace Client.Scenes
 
             string itemName = displayInfo.ItemName;
             if (MouseItem.Info.ItemEffect == ItemEffect.ItemPart)
-                itemName += " - [Part]";
+                itemName += $" - {CEnvir.Language.ItemTagPart}";
 
-            builder.AddHeader(itemName, Color.Yellow, displayInfo.Rarity.ToString(), GetItemLabelRarityColour(displayInfo.Rarity));
+            builder.AddHeader(itemName, Color.Yellow, ClientLocalization.GetEnumDescription(displayInfo.Rarity), GetItemLabelRarityColour(displayInfo.Rarity));
 
             builder.StartSection();
             AddItemLabelMetadata(builder, displayInfo);
@@ -1873,9 +1873,9 @@ namespace Client.Scenes
                         builder.StartSection();
 
                         if (CEnvir.Now >= MouseItem.NextSpecialRepair)
-                            builder.AddLine("Can Special Repair", Color.LimeGreen);
+                            builder.AddLine(CEnvir.Language.ItemLabelCanSpecialRepair, Color.LimeGreen);
                         else
-                            builder.AddLine($"Special Repair in {Functions.ToString(MouseItem.NextSpecialRepair - CEnvir.Now, true)}", Color.Red);
+                            builder.AddLine(string.Format(CEnvir.Language.ItemLabelSpecialRepairIn, Functions.ToString(MouseItem.NextSpecialRepair - CEnvir.Now, true)), Color.Red);
                         break;
                 }
             }
@@ -1883,7 +1883,7 @@ namespace Client.Scenes
             if ((MouseItem.Flags & UserItemFlags.Expirable) == UserItemFlags.Expirable)
             {
                 builder.StartSection();
-                builder.AddLine($"Expires in {Functions.ToString(MouseItem.ExpireTime, true)}", Color.Chocolate);
+                builder.AddLine(string.Format(CEnvir.Language.ItemLabelExpiresIn, Functions.ToString(MouseItem.ExpireTime, true)), Color.Chocolate);
             }
 
             if (itemStats[Stat.ItemReviveTime] > 0)
@@ -1892,9 +1892,9 @@ namespace Client.Scenes
 
                 builder.StartSection();
                 if (CEnvir.Now >= value)
-                    builder.AddLine("Revival ready", Color.LimeGreen);
+                    builder.AddLine(CEnvir.Language.ItemLabelRevivalReady, Color.LimeGreen);
                 else
-                    builder.AddLine($"Revival ready in {Functions.ToString(value - CEnvir.Now, true)}", Color.Red);
+                    builder.AddLine(string.Format(CEnvir.Language.ItemLabelRevivalReadyIn, Functions.ToString(value - CEnvir.Now, true)), Color.Red);
             }
 
             if (MouseItem.Info.Set != null)
@@ -1916,32 +1916,32 @@ namespace Client.Scenes
             if ((MouseItem.Flags & UserItemFlags.Marriage) == UserItemFlags.Marriage)
             {
                 builder.StartSection();
-                builder.AddLine("Wedding Ring.", Color.MediumOrchid);
+                builder.AddLine(CEnvir.Language.ItemLabelWeddingRing, Color.MediumOrchid);
             }
 
             if ((MouseItem.Flags & UserItemFlags.GameMaster) == UserItemFlags.GameMaster)
             {
                 builder.StartSection();
-                builder.AddLine("Created by a Game Master.", Color.LightSeaGreen);
+                builder.AddLine(CEnvir.Language.ItemLabelGMCreated, Color.LightSeaGreen);
             }
 
             if (NPCItemFragmentBox.IsVisible && MouseItem.CanFragment())
             {
                 builder.StartSection();
-                builder.AddLine($"Fragment Cost: {MouseItem.FragmentCost():#,##0}", Color.MediumAquamarine);
-                builder.AddLine($"Fragments: {(MouseItem.Info.Rarity == Rarity.Common ? "Fragment" : "Fragment (II)")} x{MouseItem.FragmentCount():#,##0}", Color.MediumAquamarine);
+                builder.AddLine(string.Format(CEnvir.Language.ItemLabelFragmentCost, $"{MouseItem.FragmentCost():#,##0}"), Color.MediumAquamarine);
+                builder.AddLine(string.Format(CEnvir.Language.ItemLabelFragmentsGain, MouseItem.Info.Rarity == Rarity.Common ? CEnvir.Language.ItemLabelFragmentI : CEnvir.Language.ItemLabelFragmentII, $"{MouseItem.FragmentCount():#,##0}"), Color.MediumAquamarine);
             }
 
             if (CEnvir.Now < MouseItem.NextReset)
             {
                 builder.StartSection();
-                builder.AddLine($"Reset Available in {Functions.ToString(MouseItem.NextReset - CEnvir.Now, true)}", Color.Red);
+                builder.AddLine(string.Format(CEnvir.Language.ItemLabelResetAvailableIn, Functions.ToString(MouseItem.NextReset - CEnvir.Now, true)), Color.Red);
             }
 
             if ((MouseItem.Flags & UserItemFlags.Locked) == UserItemFlags.Locked)
             {
                 builder.StartSection();
-                builder.AddIconLine("Locked: Prevents accidentally selling or throwing away\n[Middle Mouse Button] or [Scroll Lock] to Unlock.", Color.FromArgb(150, 135, 105), LibraryFile.GameInter, 370);
+                builder.AddIconLine(CEnvir.Language.ItemLabelLockedHint, Color.FromArgb(150, 135, 105), LibraryFile.GameInter, 370);
             }
 
             builder.Complete();
@@ -2039,7 +2039,7 @@ namespace Client.Scenes
 
             ItemLabelBuilder builder = new ItemLabelBuilder();
             builder.AddHeader(MouseMagic.Name, Color.Yellow, null, Color.Empty);
-            builder.AddLine($"<{MouseMagic.Property}>", Color.Yellow);
+            builder.AddLine($"<{ClientLocalization.GetEnumDescription(MouseMagic.Property)}>", Color.Yellow);
 
             ClientUserMagic magic;
             bool disciplineSkill = false;
@@ -2064,23 +2064,23 @@ namespace Client.Scenes
                 }
                 else
                 {
-                    text = $"Max Level";
+                    text = CEnvir.Language.MagicLabelMaxLevel;
                 }
 
-                builder.AddLine($"Current Level: {level}    Experience: {text}", Color.LimeGreen);
+                builder.AddLine(string.Format(CEnvir.Language.MagicLabelCurrentLevelExp, level, text), Color.LimeGreen);
             }
             else
             {
-                builder.AddLine($"Not learned", Color.Red);
+                builder.AddLine(CEnvir.Language.MagicLabelNotLearned, Color.Red);
             }
 
             builder.StartSection();
-            builder.AddLine($"Rank 1 Requirement: Level {MouseMagic.NeedLevel1}    Experience: {MouseMagic.Experience1:#,##0}", User.Level < MouseMagic.NeedLevel1 ? Color.Red : Color.White);
-            builder.AddLine($"Rank 2 Requirement: Level {MouseMagic.NeedLevel2}    Experience: {MouseMagic.Experience2:#,##0}", User.Level < MouseMagic.NeedLevel2 ? Color.Red : Color.White);
-            builder.AddLine($"Rank 3 Requirement: Level {MouseMagic.NeedLevel3}    Experience: {MouseMagic.Experience3:#,##0}", User.Level < MouseMagic.NeedLevel3 ? Color.Red : Color.White);
+            builder.AddLine(string.Format(CEnvir.Language.MagicLabelRankRequirement, 1, MouseMagic.NeedLevel1, $"{MouseMagic.Experience1:#,##0}"), User.Level < MouseMagic.NeedLevel1 ? Color.Red : Color.White);
+            builder.AddLine(string.Format(CEnvir.Language.MagicLabelRankRequirement, 2, MouseMagic.NeedLevel2, $"{MouseMagic.Experience2:#,##0}"), User.Level < MouseMagic.NeedLevel2 ? Color.Red : Color.White);
+            builder.AddLine(string.Format(CEnvir.Language.MagicLabelRankRequirement, 3, MouseMagic.NeedLevel3, $"{MouseMagic.Experience3:#,##0}"), User.Level < MouseMagic.NeedLevel3 ? Color.Red : Color.White);
 
             if (!disciplineSkill)
-                builder.AddLine($"Rank 4+ Requirement: Books", magic?.Level < 3 ? Color.Red : Color.White);
+                builder.AddLine(CEnvir.Language.MagicLabelRank4Requirement, magic?.Level < 3 ? Color.Red : Color.White);
 
             if (!string.IsNullOrEmpty(MouseMagic.Description))
             {
@@ -3359,7 +3359,7 @@ namespace Client.Scenes
                         if (CEnvir.Now >= OutputTime)
                         {
                             OutputTime = CEnvir.Now.AddSeconds(1);
-                            ReceiveChat($"Unable to cast {magic.Info.Name}, You do not have enough Mana.", MessageType.Hint);
+                            ReceiveChat(string.Format(CEnvir.Language.GameSceneNotEnoughManaCast, magic.Info.Name), MessageType.Hint);
                         }
                         return;
                     }
@@ -4186,7 +4186,9 @@ namespace Client.Scenes
         {
             if (User == null) return;
 
-            MainPanel.ExperienceBar.Hint = User.MaxExperience > 0 ? $"(Experience) {User.Experience / User.MaxExperience:#,##0.00%}" : "(Experience) Max";
+            MainPanel.ExperienceBar.Hint = User.MaxExperience > 0
+                ? string.Format(CEnvir.Language.MainPanelExperienceBarHint, $"{User.Experience / User.MaxExperience:#,##0.00%}")
+                : CEnvir.Language.MainPanelExperienceBarMaxHint;
         }
         public void HealthChanged()
         {
@@ -4423,13 +4425,13 @@ namespace Client.Scenes
             switch (task.Task)
             {
                 case QuestTaskType.KillMonster:
-                    builder.AppendFormat("Kill {0} ", task.Amount);
+                    builder.AppendFormat(CEnvir.Language.QuestTaskKillFormat, task.Amount);
                     break;
                 case QuestTaskType.GainItem:
-                    builder.AppendFormat("Collect {0} {1}", task.Amount, task.ItemParameter?.ItemName);
+                    builder.AppendFormat(CEnvir.Language.QuestTaskCollectFormat, task.Amount, task.ItemParameter?.ItemName);
                     break;
                 case QuestTaskType.VisitRegion:
-                    builder.AppendFormat("Goto {0} in {1}", task.RegionParameter?.Description, task.RegionParameter?.Map.PlayerDescription);
+                    builder.AppendFormat(CEnvir.Language.QuestTaskGotoFormat, task.RegionParameter?.Description, task.RegionParameter?.Map.PlayerDescription);
                     break;
             }
 
@@ -4437,7 +4439,7 @@ namespace Client.Scenes
             {
                 if (task.Task == QuestTaskType.GainItem && task.MonsterDetails.Count > 0)
                 {
-                    builder.Append(" from ");
+                    builder.Append(CEnvir.Language.QuestTaskFromConnector);
                 }
 
                 bool needComma = false;
@@ -4452,14 +4454,14 @@ namespace Client.Scenes
                     }
 
                     if (needComma)
-                        builder.Append(" or ");
+                        builder.Append(CEnvir.Language.QuestTaskOrConnector);
 
                     needComma = true;
 
                     builder.Append(monster.Monster.MonsterName);
 
                     if (monster.Map != null)
-                        builder.AppendFormat(" in {0}", monster.Map.PlayerDescription);
+                        builder.AppendFormat(CEnvir.Language.QuestTaskInMapFormat, monster.Map.PlayerDescription);
                 }
             }
             else
@@ -4468,7 +4470,7 @@ namespace Client.Scenes
                 {
                     if (task.MonsterDetails.Count > 0)
                     {
-                        builder.Append(" from ");
+                        builder.Append(CEnvir.Language.QuestTaskFromConnector);
                         builder.Append(task.MobDescription);
                     }
                 }
@@ -4481,7 +4483,7 @@ namespace Client.Scenes
             if (userQuest != null)
             {
                 if (userTask != null && userTask.Completed)
-                    builder.Append(" (Completed)");
+                    builder.Append(CEnvir.Language.QuestTaskCompletedTag);
                 else
                 {
                     if (task.Task != QuestTaskType.VisitRegion)
